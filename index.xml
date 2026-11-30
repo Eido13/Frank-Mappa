@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<index version="1" name="Frank Mappa">
+  <category name="MIDI">
+    <reapack name="Frank_Mappa_5.6.1.jsfx" type="effect" desc="Frank Mappa">
+      <version name="5.6.4" author="Eido">
+        <changelog>Initial public ReaPack release.</changelog>
+        <source type="effect" file="Frank_Mappa_5.6.1.jsfx" hash="12208cde2d3cf06b223db6542d09201942494892e29516fb1aaf8b315488957cbb51">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Effects/Frank_Mappa_5.6.1.jsfx</source>
+        <source type="effect" file="Mappa_5.6.1_Arturia_Preset_Sender.jsfx" hash="12201e48faf7a0bc54ea0d6349b7d7f5a2c6cde9d1069f411743e9bd20ca1df06509">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Effects/Mappa_5.6.1_Arturia_Preset_Sender.jsfx</source>
+        <source type="script" file="Frank_Mappa_5.6.1_Arturia_Browser_Bridge.applescript" platform="darwin" hash="12208874a05ccd7afc9eef0438d9ab8c5bb443dea51af853d43e2216c90c3a04f0c8">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Scripts/Frank_Mappa_5.6.1_Arturia_Browser_Bridge.applescript</source>
+        <source type="script" file="Frank_Mappa_5.6.1_Arturia_Preset_Diagnostic.lua" hash="12201673f9b4badc1b3a9577107e3f026fe587498dce362bef2065330a0e1d91e123">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Scripts/Frank_Mappa_5.6.1_Arturia_Preset_Diagnostic.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_control.lua" hash="122094b270a53648dace09530a6bde2bb3a27a92a8aaf762c75113a1aa782bb4cf04">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Scripts/Frank_Mappa_5.6.1_control.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_recording_helper.lua" main="main" hash="122028e6f388d28b5b3ff4b1044b833c8dccada611750c130d5512dd18827c677530">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Scripts/Frank_Mappa_5.6.1_recording_helper.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_setup.lua" main="main" hash="1220efbddc9bb13bf31cbee13694709f22bf8ae5d3c3c1b909f1b3d71c9b1bfc8a9c">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Scripts/Frank_Mappa_5.6.1_setup.lua</source>
+        <source type="data" file="Frank-Mappa/Owners-Manual.pdf" hash="12202ba02729a6e624b1df40aaad763f03555216e1b4cc41bc7dde50f864324bce73">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Data/Frank-Mappa/Owners-Manual.pdf</source>
+      </version>
+    </reapack>
+  </category>
+</index>

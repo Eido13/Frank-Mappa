@@ -1,0 +1,17 @@
+desc:Mappa 5.6.4 Arturia Preset Sender
+tags:MIDI
+slider1:0<0,127,1>Playlist MSB
+slider2:0<0,127,1>Song LSB
+slider3:0<0,127,1>Program
+slider4:0<0,1,1>Send once
+@init
+sent=0;
+@block
+slider4>=1 && !sent ? (
+ midisend(0,$xB0,0,slider1);
+ midisend(0,$xB0,32,slider2);
+ midisend(0,$xC0,slider3,0);
+ sent=1;
+);
+slider4<1 ? sent=0;
+while(midirecv(offset,msg1,msg2,msg3))(midisend(offset,msg1,msg2,msg3););

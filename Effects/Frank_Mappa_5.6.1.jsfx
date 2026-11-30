@@ -1,0 +1,1884 @@
+desc:Frank Mappa 5.6.4
+tags:MIDI routing
+slider1:1<1,128,1>-Notes per instrument
+slider2:0<0,1,1{Note count,Repeated pitch}>-Trigger
+slider3:0<0,1,1{Sequential,Random}>-Order
+slider4:65535<1,65535,1>-Channel mask
+slider5:0<0,1,1{No,Yes}>-Reset / panic
+slider6:0<0,1,1{Off,On}>-Chord Hold
+slider7:0<0,1,1{Off,On}>-Channel Lock
+slider8:1<1,6,1{1,2,3,4,5,Cluster}>-Harmony voices
+slider9:0<0,28,1{Thirds,Quartal,Fifths,Octaves,Major triad,Minor triad,Random Diatonic,Random Chromatic,Minor sixth,Major sixth,Flat ninth,Major ninth,Minor third,Major third,Tritone,Minor seventh,Major seventh,Jazz shell (dominant),Jazz shell (major),Jazz shell (minor),Jazz altered,Jazz upper structure,Whole tone,Diminished,Chromatic clusters,Twelve-tone row,Open fifths / ninths,Suspended,Pentatonic}>-Harmony type
+slider10:0<0,11,1{C,C#,D,D#,E,F,F#,G,G#,A,A#,B}>-Key
+slider11:0<0,10,1{Major,Natural Minor,Chromatic,Harmonic Minor,Melodic Minor,Dorian,Phrygian,Lydian,Mixolydian,Locrian,Harmonic Major}>-Scale
+slider12:1<0,3,1{Same channel,Spread,Fixed voices (same-channel fallback),Fixed voices (spread fallback)}>-Harmony routing
+slider13:0<0,2,1{Mappa,Chord,Split}>-Performance mode
+slider14:60<0,127,1>-Split note
+slider15:0<0,1,1{Above,Below}>-Harmony direction
+slider16:100<0,100,1>-Hold Volume (%)
+slider17:0<0,1,1{Idle,Prepare}>-Prepare Recording
+slider18:2<1,16,1>-Instrument track count
+slider19:1<0,1,1{Off,On}>-Prepare ensemble for recording
+slider20:30<0,100,1>-Cluster Spread (ms)
+slider21:1<0,1,1{Off,On}>-Ostinato latch
+slider22:0<0,8,1{3/4 Classic Waltz,3/4 Jazz Waltz,4/4 Swing,4/4 Bossa Nova,5/4 Jazz 3+2,5/4 Alternate 2+3,6/4 Flow 3+3,7/4 Progressive 4+3,7/4 Alternate 3+2+2}>-Ostinato pattern
+slider23:0<0,1,1{Off,On}>-Ostinato chord lock
+slider24:0<0,16,1>-Global solo channel (0 off/auto for legacy locks)
+slider25:0<-48,48,1>-Global rhythmic transpose
+slider26:1<1,12,1>-Modulation interval
+slider27:0<0,1,1{Off,On}>-Rhythmic sequencer
+slider28:4<1,64,1>-Subdivision denominator
+slider29:0<0,2,1{Straight,Dotted,Tuplet}>-Rhythm type
+slider30:5<1,32,1>-Tuplet notes
+slider31:4<1,32,1>-Tuplet time
+slider32:1<1,32,1>-Nested notes
+slider33:1<1,32,1>-Nested time
+slider34:0<0,5,1{Up,Down,Up Down,Played order,Random,Chord}>-Arpeggio
+slider35:75<1,99,1>-Gate percent
+slider36:0<0,1,1{Off,On}>-Sequencer Hold
+slider37:0<0,1,1{Off,On}>-Sequencer Latch
+slider38:0<0,19,1{Off,Legacy Major,Legacy Dorian,Legacy Harmonic minor,Legacy Altered,Legacy Barry Harris major 6/dim,Legacy Barry Harris minor 6/dim,Legacy Major drop 2,Legacy Dorian drop 2,Legacy Diminished,Static Chords,Diatonic sevenths,Major 6 Diminished,Minor 6 Diminished,Dominant 7 Diminished,Dominant 7 Flat 5 Diminished,Diatonic triads,Diatonic ninths,Diatonic elevenths,Diatonic thirteenths}>-Chord mode
+slider39:0<0,1,1{Off,On}>-One note chord latch
+slider40:1<0,3,1{Off,Slight,Mild,Very exaggerated}>-Generated dynamics
+slider41:100<0,100,1>-Sequence Volume (%)
+slider42:4<0,64,1>-Loop measures
+slider43:4<1,15,1>-Loop meter numerator
+slider44:0<0,1,1{Quarter,Eighth}>-Loop meter denominator
+slider45:100<0,100,1>-Loop Volume (%)
+slider46:0<0,1,1{Off,On}>-Loop quantize
+slider47:2<0,6,1{Quarter,Eighth,Sixteenth,Thirty-second,Quarter triplet,Eighth triplet,Sixteenth triplet}>-Loop quantize grid
+slider48:100<0,100,1>-Loop quantize strength (%)
+slider49:1<0,1,1{Off,On}>-Loop transport sync
+slider50:0<0,1,1{Forward,Reverse}>-Loop direction
+slider51:1<0,2,1{Half,Normal,Double}>-Loop speed
+slider52:100<0,100,1>-Ostinato Volume (%)
+slider53:100<1,100,1>-Solo / Live Volume (%)
+slider54:100<1,100,1>-Master Volume (%)
+slider55:0<0,34,1{Static chord,I VI II V,II V I,Standard blues,Minor blues,Minor turnaround,I IV V I,I V VI IV,Chromatic mediants,Modal shifts,Jazz blues,Bossa turnaround,Major thirds cycle,Minor ii V i,Minor i iv V i,Minor i bVI bVII,Quick change blues,Bird blues,Rhythm changes A,Backdoor turnaround,Tritone turnaround,Dorian vamp,Phrygian vamp,Lydian vamp,Mixolydian vamp,Samba jazz,Andalusian cadence,Montuno minor,Minor funk,Neo soul,Gospel changes,Diminished cycle,Whole tone cycle,Quartal cycle,Nonfunctional shifts}>-Ostinato progression
+slider56:0<0,11,1{C,C#,D,Eb,E,F,F#,G,Ab,A,Bb,B}>-Progression key
+slider57:0<0,5,1{Native,4,8,12,16,32}>-Progression bars
+slider58:1<0,2,1{Half Time,Normal,Double Time}>-Ostinato speed
+slider59:0<0,1,1{Off,On}>-Ostinato enable
+slider60:0<0,32,1>-Sequencer meter numerator (0 = host)
+slider61:2<0,4,1{Whole,Half,Quarter,Eighth,Sixteenth}>-Sequencer meter denominator
+slider62:0<0,32,1{Major,Minor,Diminished,Augmented,Major 6,Minor 6,Dominant 7,Major 7,Minor 7,Minor-major 7,Half-diminished 7,Diminished 7,Dominant 9,Major 9,Minor 9,Dominant 11,Major 11,Minor 11,Dominant 13,Major 13,Minor 13,7 b9,7 #9,7 #11,7 b13,7 b5,7 #5,7 b9 b13,7 #9 #11,Major 7 #11,6/9,Sus4,7 sus4}>-Static chord
+slider63:0<0,6,1{Root,1st,2nd,3rd,4th,5th,6th}>-Chord inversion
+slider64:4<3,7,1>-Chord voice limit
+options:gmem=FrankMappa561
+in_pin:none
+out_pin:none
+@init
+
+// Performance capture: separate from internal loop storage; actual output only.
+perf_tag=1; perf_active=0; perf_n=0; perf_req=gmem[30]; gmem[31]=0; gmem[32]=0;
+iso_sounding=435000; iso_solo_refs=437048; memset(iso_sounding,0,2048); memset(iso_solo_refs,0,128); iso_pass=0;
+mix_owner=434200; mix_last=434220; mix_base=434240;
+memset(mix_owner,0,16); memset(mix_last,-1,16); memset(mix_base,127,16);
+function perf_capture_event(o,m,d,tag) local(t,b) (
+ perf_active && !native_silent ? (
+  perf_n<180000 ? (
+   t=max(0,beat_position+o*max(1,tempo)/(60*srate)-perf_start);
+   b=210000+perf_n*4; gmem[b]=t;gmem[b+1]=m;gmem[b+2]=d;gmem[b+3]=tag;perf_n+=1;
+  ) : (gmem[35]=1;);
+ );
+);
+function mix_apply(o,c) local(v) (
+ v=floor(mix_base[c]*slider54/100+0.5);
+ v!=mix_last[c] ? (
+  !native_silent ? (midisend(o,176+c,7+256*v); perf_capture_event(o,176+c,7+256*v,1););
+  mix_last[c]=v;
+ );
+);
+function perf_send_raw(o,m,d) local(v,g,c,k,a) (
+ c=m&15;
+ (m&240)==176 && (d&127)==7 ? (mix_base[c]=(d>>8)&127; mix_last[c]=floor(mix_base[c]*slider54/100+0.5); d=7+256*mix_last[c];);
+ (m&240)==144 && (d>>8)>0 ? (mix_owner[c]=perf_tag; mix_apply(o,c););
+ (m&240)==144 && (d>>8)>0 ? (g=(c==global_ch && iso_pass ? slider53 : 100)/100; v=floor(((d>>8)&127)*g+0.5); d=(d&127)+256*max(1,v););
+ perf_capture_event(o,m,d,perf_tag);
+ !native_silent ? (midisend(o,m,d); k=m&240; a=c*128+(d&127); k==144 && (d>>8)>0 ? iso_sounding[a]=1 : (k==128 || k==144) ? iso_sounding[a]=0 : k==176 && ((d&127)==120 || (d&127)==123) ? memset(iso_sounding+c*128,0,128););
+);
+function perf_send(o,m,d) ( (m&15)!=global_ch || iso_pass ? perf_send_raw(o,m,d); );
+// Looper event storage and live/playback ownership.
+lbuf=6900000; l_live=7300000; l_loop=7302048; l_cap=7304096;
+l_pedal_live=7306144; l_pedal_loop=7306160; l_pedal_cap=7306176; l_sustained=7306200;
+l_live_velocity=7308400;
+l_boundary_attack_block=7311000;
+l_boundary_attack_velocity=7313048;
+l_rate=1; l_speed=1; l_length=16; l_ack=gmem[19];
+l_max=65536; l_first_voice=7097000;
+function loop_capture_reset(epoch) (
+ memset(l_cap,0,2048); memset(l_pedal_cap,0,16);
+ l_open=0; l_epoch=epoch; l_full=0; l_tail_capture=0;
+);
+function loop_store(t,m,d) (
+ lbuf[l_n*3]=t; lbuf[l_n*3+1]=m; lbuf[l_n*3+2]=d; l_n+=1;
+);
+function loop_capture(o,m,d) local(t,k,c,a,down,pedal,change) (
+ l_capture_enabled && !native_silent && (l_state==1 || l_state==3 || l_tail_capture) ? (
+  t=l_phase+o*l_bps;
+  // REAPER and a MIDI input can round a fractional downbeat to adjacent samples.
+  abs(t)<=l_bps*0.5+0.000000001 ? t=0;
+  k=m&240; c=m&15; a=c*128+(d&127);
+  down=k==144 && (d>>8)>0; pedal=k==176 && (d&127)==64;
+  down ? (
+   !l_tail_capture && t>=0 && (l_state==3 || t<l_length) ? (
+    l_n+l_open+2<=l_max ? (loop_store(l_epoch+t,m,d); l_cap[a]+=1; l_open+=1;) : l_full=1;
+   );
+  ) : (k==128 || k==144) ? (
+   l_cap[a]>0 ? (loop_store(l_epoch+t,m,d); l_cap[a]-=1; l_open-=1;);
+  ) : pedal && t>=0 && ((!l_tail_capture && (l_state==3 || t<l_length)) || l_pedal_cap[c]>=64) ? (
+   change=((d>>8)>=64)-(l_pedal_cap[c]>=64);
+   l_n+l_open+1+change<=l_max ? (
+    loop_store(l_epoch+t,m,d); l_pedal_cap[c]=d>>8; l_open+=change;
+   ) : l_full=1;
+  ) : !l_tail_capture && t>=0 && (l_state==3 || t<l_length) && k>=160 && k<=224 &&
+      !(k==176 && ((d&127)==64 || (d&127)==120 || (d&127)==123)) ? (
+   l_n+l_open<l_max ? loop_store(l_epoch+t,m,d) : l_full=1;
+  );
+ );
+);
+function loop_close_capture(t) local(a,c) (
+ a=0; loop(2048,
+  loop(l_cap[a],loop_store(t,128+floor(a/128),a%128););
+  a+=1;
+ );
+ c=0; loop(16,l_pedal_cap[c]>=64 ? loop_store(t,176+c,64); c+=1;);
+ memset(l_cap,0,2048); memset(l_pedal_cap,0,16); l_open=0; l_tail_capture=0;
+);
+function loop_capture_channel_end(o,c) local(p,a) (
+ l_capture_enabled && (l_state==1 || l_state==3 || l_tail_capture) ? (
+  p=0; loop(128,
+   a=c*128+p;
+   loop(l_cap[a],loop_capture(o,128+c,p););
+   p+=1;
+  );
+ );
+);
+function loop_other(a) (
+ l_live[a]>0 || (floor(a/128)==global_ch && iso_solo_refs[a%128]>0);
+);
+function loop_capture_boundary(o) local(c,a,v) (
+ l_capture_enabled && l_seed_capture && l_state==1 &&
+ l_phase+o*l_bps>=-l_bps*0.5-0.000000001 ? (
+  l_seed_capture=0;
+  c=0; loop(16,
+   l_pedal_live[c]>=64 ? (
+    loop_store(0,176+c,64+256*l_pedal_live[c]);
+    l_pedal_cap[c]=l_pedal_live[c]; l_open+=1;
+   );
+   c+=1;
+  );
+  a=0; loop(2048,
+   v=l_live_velocity[a];
+   v>0 && loop_other(a) ? (
+    loop_store(0,144+floor(a/128),a%128+256*v);
+    l_cap[a]+=1; l_open+=1;
+   );
+   a+=1;
+  );
+ );
+);
+function loop_send(o,m,d) local(previous,pass) (
+ previous=perf_tag; pass=iso_pass; perf_tag=2; iso_pass=0;
+ perf_send_raw(o,m,d);
+ perf_tag=previous; iso_pass=pass;
+);
+function loop_release(o) local(a) (
+ memset(l_voices,0,l_play_n);
+ a=0; loop(2048,
+  l_loop[a]>0 && !loop_other(a) ? loop_send(o,128+floor(a/128),a%128);
+  l_loop[a]=0; a+=1;
+ );
+ memset(l_pedal_loop,0,16); memset(l_sustained,0,2048);
+);
+function loop_stop() (
+ loop_release(0);
+ l_state==1 ? (
+  !l_fixed ? l_length=min(l_length,max(l_bar,(floor(l_phase/l_bar)+1)*l_bar));
+  loop_close_capture(max(0,min(l_phase,l_length-0.00000001)));
+ );
+ l_state==3 || l_tail_capture ? loop_close_capture(l_epoch+l_phase);
+ l_ack=gmem[19];
+ l_state=0; l_dub_pending=0; l_queued=0; l_wait=0; l_target_valid=0; l_count_dub=0; l_cmd_dirty=1;
+);
+function live_pedal(o,m,d) local(c) (
+ c=m&15; l_pedal_live[c]=d>>8;
+ perf_send(o,m,d);
+);
+// Pair each note with its recorded release before folding the playback time.
+l_qtime=7500000; l_duration=8100000; l_starts=8170000; l_note_id=8170100; l_voices=8240000; l_rev_id=8310000;
+l_pair=7166000; l_tail=7232000; l_head=7234048;
+function loop_time(t) local(p) (
+ p=t-l_length*floor(t/l_length);
+ min(p,l_length-p)<=0.000000001 ? 0 : p;
+);
+function loop_quantize() local(i,t,m,d,a,k,v,g,target,j,delta) (
+ g=slider47<4 ? 1/(2^slider47) : (2/3)/(2^(slider47-4));
+ memset(l_head,-1,2048); memset(l_tail,-1,2048);
+ i=0; loop(l_play_n,
+  t=lbuf[i*3]; m=lbuf[i*3+1]; d=lbuf[i*3+2]; a=(m&15)*128+(d&127); k=m&240; v=(d>>8)&127;
+  l_qtime[i]=loop_time(t); l_duration[i]=-1; l_note_id[i]=-1;
+  k==144 && v>0 ? (
+   target=floor(l_qtime[i]/g+0.5)*g;
+   slider46 ? l_qtime[i]=loop_time(l_qtime[i]+(target-l_qtime[i])*slider48/100);
+   l_note_id[i]=i; l_pair[i]=-1; l_tail[a]>=0 ? l_pair[l_tail[a]]=i : l_head[a]=i; l_tail[a]=i;
+  ) : (k==128 || k==144) ? (
+   j=l_head[a]; j>=0 ? (
+    l_head[a]=l_pair[j]; l_head[a]<0 ? l_tail[a]=-1;
+    delta=max(0,t-lbuf[j*3]);
+    // A note held for a full turn would otherwise overlap every repeat forever.
+    // Keep the captured MIDI intact and make room for the next playback attack.
+    delta=min(delta,l_length-min(l_length*0.5,max(0.000001,l_hostbps*2)));
+    l_duration[j]=delta; l_note_id[i]=j;
+    l_qtime[i]=loop_time(l_qtime[j]+delta);
+   );
+  ); i+=1;
+ );
+);
+// Stable iterative merge sort of event indexes; separate from all mapping RAM.
+l_order=10000; l_sorttmp=150000; // isolated sort buffers, each supports 131072 events
+function event_time(i,rev) (rev?l_rev[i*3]:l_qtime[i]);
+function wrapped_release(i,rev,t) local(m,d,id) (
+ m=rev?l_rev[i*3+1]:lbuf[i*3+1];
+ d=rev?l_rev[i*3+2]:lbuf[i*3+2];
+ (m&240)==128 || ((m&240)==144 && !(d>>8)) ? (
+  id=rev?l_rev_id[i]:l_note_id[i];
+  id>=0 && l_duration[id]>t;
+ ) : 0;
+);
+function event_before(a,b,rev) local(ta,tb) (
+ ta=event_time(a,rev); tb=event_time(b,rev);
+ // End the previous turn's notes before new attacks at the same time.
+ ta<tb || (ta==tb && wrapped_release(a,rev,ta)>=wrapped_release(b,rev,tb));
+);
+function sort_events(rev,n) local(i,w,k,a,b,ae,be,j) (
+ i=0; loop(n,l_order[i]=i;i+=1;); w=1;
+ while(w<n)(
+ k=0; while(k<n)(
+ a=k; ae=min(k+w,n); b=ae; be=min(k+2*w,n); j=k;
+ while(j<be)(
+ a<ae && (b>=be || event_before(l_order[a],l_order[b],rev)) ? (l_sorttmp[j]=l_order[a];a+=1;) : (l_sorttmp[j]=l_order[b];b+=1;);j+=1;
+ ); k+=2*w;
+ ); memcpy(l_order,l_sorttmp,n); w*=2;
+ ); l_sorted_rev=rev;
+);
+// Reverse paired note intervals and reflect pedal transitions.
+l_rev=7600000;
+function reverse_cache() local(i,m,d,k,c,v,t,u,start) (
+ l_rn=0; memset(l_starts,0,16); i=l_play_n-1;
+ loop(l_play_n,
+  m=lbuf[i*3+1]; d=lbuf[i*3+2];
+  (m&240)==176 && (d&127)==64 && !l_starts[m&15] ? l_starts[m&15]=i+1;
+  i-=1;
+ );
+ i=0; loop(l_play_n,
+  m=lbuf[i*3+1]; d=lbuf[i*3+2]; k=m&240; c=m&15;
+  l_duration[i]>=0 ? (
+   t=l_qtime[i]; u=l_duration[i];
+   start=loop_time(l_length-t-u);
+   l_rev_id[l_rn]=i; l_rev[l_rn*3]=start; l_rev[l_rn*3+1]=m; l_rev[l_rn*3+2]=d; l_rn+=1;
+   l_rev_id[l_rn]=i; l_rev[l_rn*3]=loop_time(start+u); l_rev[l_rn*3+1]=128+c; l_rev[l_rn*3+2]=d&127; l_rn+=1;
+  ) : k==176 && (d&127)==64 ? (
+   v=l_starts[c]>0 ? lbuf[(l_starts[c]-1)*3+2] : 64;
+   l_rev[l_rn*3]=loop_time(l_length-l_qtime[i]); l_rev[l_rn*3+1]=m; l_rev[l_rn*3+2]=v; l_rn+=1;
+   l_starts[c]=i+1;
+  ) : k>=160 && k<=224 ? (
+   l_rev[l_rn*3]=loop_time(l_length-l_qtime[i]); l_rev[l_rn*3+1]=m; l_rev[l_rn*3+2]=d; l_rn+=1;
+  ); i+=1;
+ );
+);
+function loop_refresh() (
+ loop_quantize(); reverse_cache(); sort_events(l_reverse,l_reverse?l_rn:l_play_n);
+ l_qn=l_play_n; l_qon=slider46; l_qgrid=slider47; l_qstrength=slider48; l_qlength=l_length; l_cmd_dirty=0;
+);
+function loop_segment(lo,hi,base) local(i,t,m,d,a,k,v,o,n,j,left,right,mid,c,id) (
+ n=l_reverse?l_rn:l_play_n; l_sorted_rev!=l_reverse ? sort_events(l_reverse,n);
+ left=0; right=n;
+ while(left<right)(mid=floor((left+right)/2); event_time(l_order[mid],l_reverse)<lo ? left=mid+1 : right=mid;);
+ j=left;
+ while(j<n && event_time(l_order[j],l_reverse)<hi)(
+  i=l_order[j]; t=event_time(i,l_reverse);
+  m=l_reverse?l_rev[i*3+1]:lbuf[i*3+1]; d=l_reverse?l_rev[i*3+2]:lbuf[i*3+2];
+  k=m&240; c=m&15; a=c*128+(d&127); v=(d>>8)&127;
+  id=l_reverse?l_rev_id[i]:l_note_id[i];
+  o=min(samplesblock-1,max(0,floor(base+(t-lo)/l_bps+0.00001)));
+  slider45>0 ? (
+   k==144 && v>0 ? (
+    l_duration[id]>=0 ? (
+    // Use the same boundary as the paired release's folded time.
+    l_voices[id]==0 ? l_first_voice[id]=l_render_cycle+floor((t+l_duration[id]+0.000000001)/l_length);
+    !loop_other(a) && l_loop[a]==0 ? loop_send(o,m,(d&127)+256*max(1,floor(v*slider45/100)));
+    l_loop[a]+=1; l_voices[id]+=1;
+    );
+   ) : (k==128 || k==144) ? (
+    id>=0 && l_voices[id]>0 && l_render_cycle>=l_first_voice[id] ? (
+     l_voices[id]-=1;
+     l_pedal_loop[c]>=64 ? l_sustained[a]+=1 : (
+      l_loop[a]-=1;
+      l_loop[a]==0 && !loop_other(a) ? loop_send(o,m,d);
+     );
+    );
+   ) : k==176 && (d&127)==64 ? (
+    l_pedal_loop[c]>=64 && v<64 ? (
+     a=c*128; loop(128,
+      l_sustained[a]>0 ? (
+       l_loop[a]-=l_sustained[a]; l_sustained[a]=0;
+       l_loop[a]==0 && !loop_other(a) ? loop_send(o,128+c,a%128);
+      );
+      a+=1;
+     );
+    );
+    l_pedal_loop[c]=v;
+   ) : loop_send(o,m,d);
+  );
+  j+=1;
+ );
+);
+// Interleave loop playback and monitored events at MIDI sample offsets.
+function loop_until(o) local(t,edge) (
+ l_render && o>l_rendered ? (
+  t=l_phase+o*l_bps;
+  edge=(l_length-l_phase)/l_bps;
+  l_render_cycle=l_cycle;
+  l_rendered<edge ? loop_segment(l_phase+l_rendered*l_bps,min(l_length,t),l_rendered);
+  l_render_cycle=l_cycle+1;
+  t>l_length ? loop_segment(max(0,l_phase+l_rendered*l_bps-l_length),t-l_length,max(edge,l_rendered));
+  l_rendered=o;
+ );
+);
+function live_send(o,m,d) local(k,a,v,c,p_reset) (
+ loop_capture_boundary(o);
+ loop_until(o); k=m&240; c=m&15; a=c*128+(d&127); v=(d>>8)&127;
+ k==144 && v>0 ? (
+  l_live[a]+=1;
+  l_live[a]==1 && c!=global_ch ? (
+   l_live_velocity[a]=v;
+   loop_capture(o,m,d); l_loop[a]==0 ? perf_send(o,m,d);
+  );
+ ) : (k==128 || k==144) ? (
+  l_live[a]>0 ? (
+   l_live[a]-=1;
+   l_live[a]==0 && c!=global_ch ? (
+    loop_capture(o,m,d); l_loop[a]==0 ? perf_send(o,m,d);
+   );
+  );
+ ) : k==176 && (d&127)==64 ? (
+  c!=global_ch ? (loop_capture(o,m,d); live_pedal(o,m,d););
+ ) : (
+  k==176 && ((d&127)==120 || (d&127)==123) ? (
+   loop_capture_channel_end(o,c); memset(l_live+c*128,0,128);
+  );
+  c!=global_ch ? loop_capture(o,m,d);
+  // A channel-wide reset would also cut the immutable loop.
+  k==176 && ((d&127)==120 || (d&127)==123) && (l_state>=2 || l_tail_capture) ? (
+   p_reset=0; loop(128,
+    a=c*128+p_reset;
+    iso_sounding[a] && !l_loop[a] ? perf_send(o,128+c,p_reset);
+    p_reset+=1;
+   );
+  ) : perf_send(o,m,d);
+ );
+);
+function iso_send(o,m,d) local(k,p,v,a,recorded) (
+ loop_capture_boundary(o);
+ loop_until(o); k=m&240; p=d&127; v=(d>>8)&127; a=(m&15)*128+p; iso_pass=1;
+ k==144 && v>0 ? (
+  iso_solo_refs[p]+=1;
+  iso_solo_refs[p]==1 ? (
+   recorded=p+256*max(1,floor(v*slider53/100+0.5));
+   l_live_velocity[a]=recorded>>8;
+   loop_capture(o,m,recorded); l_loop[a]==0 ? perf_send(o,m,d);
+  );
+ ) : (k==128 || k==144) ? (
+  iso_solo_refs[p]>0 ? (
+   iso_solo_refs[p]-=1;
+   iso_solo_refs[p]==0 ? (loop_capture(o,m,d); l_loop[a]==0 ? perf_send(o,m,d););
+  );
+ ) : k==176 && p==64 ? (loop_capture(o,m,d); live_pedal(o,m,d);) : (loop_capture(o,m,d); perf_send(o,m,d););
+ iso_pass=0;
+);
+function iso_take(c,o) local(p,a,owned) (
+ loop_capture_channel_end(o,c);
+ l_pedal_live[c]>=64 ? loop_capture(o,176+c,64);
+ iso_pass=1; live_pedal(o,176+c,64);
+ p=0; loop(128,
+  a=c*128+p;
+  l_loop[a]>0 ? owned=1 : iso_sounding[a] ? perf_send(o,128+c,p);
+  p+=1;
+ );
+ !owned ? perf_send(o,176+c,123);
+ iso_pass=0;
+ memset(l_live+c*128,0,128); memset(iso_solo_refs,0,128); mix_last[c]=-1;
+);
+
+ext_noinit=1;
+deck_seen=gmem[64];
+ext_tail_size=-1; // Keep processing pending MIDI releases through silence.
+expr=411200; last_expr=411220;
+memset(expr,127,16); memset(last_expr,-1,16);
+counts=0; queue=500000; due=2600000; vel=4700000; clock=0; pending_count=0; seen=400000; held=401000; refs=402000; down=405000; captured=408000; reserved=411000;
+random_pool=411100; tone_row=411140; tone_pos=0;
+tone_row[0]=0; tone_row[1]=1; tone_row[2]=4; tone_row[3]=2; tone_row[4]=7; tone_row[5]=3; tone_row[6]=9; tone_row[7]=5; tone_row[8]=11; tone_row[9]=6; tone_row[10]=10; tone_row[11]=8; 
+active=-1; used=0; received=0;
+memset(counts,0,2048);
+memset(seen,0,128);
+function eligible(c,mask) (c>=0 && c<16 && (slider4 & (1<<c)) && !reserved[c] && c!=seq_solo_ch && c!=global_ch && !(slider24==c+1) && !(mask & (1<<c))); 
+function pick(start,mask) local(i,c,n,j,result) (
+ result=-1; n=0; i=0;
+ loop(16, eligible(i,mask) && i!=start ? n+=1; i+=1;);
+ slider3 && n>0 ? (
+ j=floor(rand(n)); i=0; loop(16, eligible(i,mask) && i!=start ? (j==0 ? result=i; j-=1;); i+=1;);
+ ) : (c=start; loop(16,c=(c+1)%16; result<0 && eligible(c,mask) ? result=c;)); result;
+);
+function choose() (active=pick(active,0););
+function dynamic_velocity(v) local(a) (a=slider40==1?5:slider40==2?12:slider40==3?30:0; max(1,min(127,v+(a>0?floor(rand(2*a+1))-a:0))););
+function emit_on(c,p,v,o) local(a) (a=c*128+p; refs[a]==0 ? live_send(o,144+c,p+256*v); refs[a]+=1;);
+function emit_off(c,p,o) local(a) (a=c*128+p; refs[a]>0 ? (refs[a]-=1; refs[a]==0 ? live_send(o,128+c,p);););
+function schedule_on(slot,c,p,v,o,delay) local(t) (
+ slot[0]=c*128+p; t=slot-queue; due[t]=clock+o+delay; vel[t]=v;
+ delay<=0 ? (due[t]=-1; emit_on(c,p,v,o);) : (pending_count+=1;);
+);
+function flush_until(limit) local(k,j,t,a,o,best,bt) (
+ best=0; while(pending_count>0 && best>=0)(
+ best=-1; bt=clock+limit;
+ k=0; loop(2048, j=0; loop(counts[k]*16, t=k*1024+j; a=queue[t]; a>=0 && due[t]>=0 && due[t]<=bt ? (best=t; bt=due[t];); j+=1;); k+=1;);
+ best>=0 ? (a=queue[best]; o=max(0,bt-clock); emit_on(floor(a/128),a%128,vel[best],o); due[best]=-1; pending_count-=1;);
+ );
+);
+function release_input(k,offset) local(n,v,t,a,i) (
+ n=counts[k]; n>0 ? (
+ v=0; loop(16, t=k*1024+v; a=queue[t]; a>=0 ? (due[t]>=0 ? (pending_count-=1; due[t]=-1;) : slider6 && captured[k] ? held[a]+=1 : emit_off(floor(a/128),a%128,offset);); v+=1;);
+ i=0; loop((n-1)*16,t=k*1024+i; queue[t]=queue[t+16]; due[t]=due[t+16]; vel[t]=vel[t+16]; i+=1;); captured[k]=max(0,captured[k]-1); counts[k]-=1; down[k]-=1; totaldown=max(0,totaldown-1); down[k]==0 ? captured[k]=0;
+ );
+);
+function harmony_scale_mask(scale) (
+ scale==1 ? 1453 : scale==2 ? 4095 : scale==3 ? 2477 : scale==4 ? 2733 : scale==5 ? 1709 : scale==6 ? 1451 : scale==7 ? 2773 : scale==8 ? 1717 : scale==9 ? 1387 : scale==10 ? 2485 : 2741;
+);
+function random_harmony(p,tonic,scale) local(i,q,dir,scale_mask,n,j,tmp) (
+ dir=slider15 ? -1 : 1; scale_mask=harmony_scale_mask(scale);
+ n=0; i=1;
+ loop(12,
+  q=p+dir*i;
+  q>=0 && q<=127 && (slider9==7 || scale==2 || (scale_mask & (1<<((q-tonic+120)%12)))) ? (random_pool[n]=q; n+=1;);
+  i+=1;
+ );
+ random_n=n; i=0; loop(n, j=i+floor(rand(n-i)); tmp=random_pool[i]; random_pool[i]=random_pool[j]; random_pool[j]=tmp; i+=1;);
+ i=0; loop(min(n,voices-1), j=i+1; loop(max(0,min(n,voices-1)-j), abs(random_pool[j]-p)<abs(random_pool[i]-p) ? (tmp=random_pool[i]; random_pool[i]=random_pool[j]; random_pool[j]=tmp;); j+=1;); i+=1;);
+
+);
+function pitch_for(p,v,tonic,scale) local(q,s,mask,steps,dir,idx,delta) (
+ q=p; dir=slider15 ? -1 : 1; v>0 ? (
+ slider9==0 ? (scale==2 ? q=p+dir*4*v : (mask=harmony_scale_mask(scale); steps=2*v; while(steps>0 && q>=0 && q<=127)(q+=dir; (mask & (1<<((q-tonic+120)%12))) ? steps-=1;);)) :
+ slider9==1 ? q=p+dir*5*v : slider9==2 ? q=p+dir*7*v : slider9==3 ? q=p+dir*12*v : slider9==4 ? q=p+dir*(v%3==1?4+12*floor(v/3):v%3==2?7+12*floor(v/3):12*floor(v/3)) : slider9==5 ? q=p+dir*(v%3==1?3+12*floor(v/3):v%3==2?7+12*floor(v/3):12*floor(v/3)) : slider9==8 ? q=p+dir*(8*v) : slider9==9 ? q=p+dir*(9*v) : slider9==10 ? q=p+dir*(13*v) : slider9==11 ? q=p+dir*(14*v) : slider9==12 ? q=p+dir*(3*v) : slider9==13 ? q=p+dir*(4*v) : slider9==14 ? q=p+dir*(6*v) : slider9==15 ? q=p+dir*(10*v) : slider9==16 ? q=p+dir*(11*v) : slider9==17 ? q=p+dir*(v%3==1?4+24*floor(v/3):v%3==2?10+24*floor(v/3):24*floor(v/3)) : slider9==18 ? q=p+dir*(v%3==1?4+24*floor(v/3):v%3==2?11+24*floor(v/3):24*floor(v/3)) : slider9==19 ? q=p+dir*(v%3==1?3+24*floor(v/3):v%3==2?10+24*floor(v/3):24*floor(v/3)) : slider9==20 ? q=p+dir*(v%3==1?4+24*floor(v/3):v%3==2?13+24*floor(v/3):24*floor(v/3)) : slider9==21 ? q=p+dir*(v%3==1?9+24*floor(v/3):v%3==2?14+24*floor(v/3):24*floor(v/3)) : slider9==22 ? q=p+dir*(2*v) : slider9==23 ? q=p+dir*(3*v) : slider9==24 ? q=p+dir*(1*v) : slider9==25 ? (idx=(tone_pos+v)%12; delta=(tone_row[idx]-tone_row[tone_pos]+12)%12; q=p+dir*delta;) : slider9==26 ? q=p+dir*(7*v) : slider9==27 ? q=p+dir*(v%3==1?5+24*floor(v/3):v%3==2?7+24*floor(v/3):24*floor(v/3)) : slider9==28 ? q=p+dir*(v%3==1?2+24*floor(v/3):v%3==2?7+24*floor(v/3):24*floor(v/3)) : q=p;
+ ); q;
+);
+ost_keys=411300; ost_notes=411440; ost_channels=411580; ost_played=411600; ost_latched=411620; ost_capture=411760; ost_deadline=-1; ost219_ui=0; ost_running=0; last_ost_play=0;
+solo_refs=412000; lock_notes=412160; solo_ch=-1; lock_active=0; ost_delay=0;
+arp_keys=420000; arp_vel=420128; arp_order=420256; arp_out=426000; arp_list=420512; arp_seq=0; arp_step=0; arp_next=0; arp_end=-1; arp_nout=0;
+arp_last_chord=421128;memset(arp_last_chord,0,128);arp_physical=421000; arp_pressed=0; arp_hold_prev=0; seq_solo_ch=-1; seq_solo_refs=424000; seq_locked=0;
+function global_solo_toggle() (slider24>0?(solo_choice=slider24;slider24=0;):(solo_choice<1 || !(slider4&(1<<(solo_choice-1)))?(solo_choice=0;si=0;loop(16,solo_choice==0 && (slider4&(1<<si))?solo_choice=si+1;si+=1;););slider24=solo_choice;);sliderchange(2^23););
+function mixer_change(param,value) local(slot) (
+ slider(param)=value;
+ sliderchange(2^(param-1));
+ slot=param==53?0:param==41?1:param==52?2:param==45?3:param==16?4:5;
+ gmem[2]==1 && gmem[8]==1 ? (gmem[70+slot]=value;gmem[76+slot]+=1;);
+);
+function request_loop_button(cmd,deck) (
+  slider49 && (cmd==1 || (cmd==2 && !l_state && !l_wait && !(play_state&1))) && gmem[2]==1 ? (
+   gmem[14]=cmd;gmem[15]+=1;
+  ) : deck ? (l_deck_cmd=cmd;) : (l_ui_cmd=cmd;l_ui_seq+=1;);
+  (cmd==4 || cmd==5 || cmd==7) && gmem[2]==1 ? (gmem[14]=cmd==5?0:cmd;gmem[15]+=1;);
+);
+function seq_clear(o) local(i) (i=0; loop(128,seq_solo_refs[i]>0 && seq_solo_ch>=0 ? emit_off(seq_solo_ch,i,o); seq_solo_refs[i]=0; i+=1;); seq_solo_ch=-1; seq_locked=0;);
+// Scale selection belongs to this sequencer instance. All 64 host slots
+// already have project and envelope identities, so append to serialized state.
+seq_scale_masks=428100;
+seq_scale_masks[0]=2741;
+seq_scale_masks[1]=1453;
+seq_scale_masks[2]=4095;
+seq_scale_masks[3]=2477;
+seq_scale_masks[4]=2733;
+seq_scale_masks[5]=1709;
+seq_scale_masks[6]=1451;
+seq_scale_masks[7]=2773;
+seq_scale_masks[8]=1717;
+seq_scale_masks[9]=1387;
+seq_scale_masks[10]=2485;
+seq_step_seen=428128;
+function sequencer_pitch(p) local(mask,d,low,high,result) (
+ mask=seq_scale_masks[seq_scale]; d=0; result=-1;
+ while(result<0 && d<12)(
+  low=p-d; high=p+d;
+  low>=0 && (mask & (1<<((low-seq_key+12)%12))) ? result=low :
+  high<=127 && (mask & (1<<((high-seq_key+12)%12))) ? result=high;
+  d+=1;
+ );
+ result;
+);
+function arp_off(o) local(i,a,perf_prev) ( perf_prev=perf_tag; perf_tag=4; i=0; loop(arp_nout,a=arp_out[i]; emit_off(floor(a/128),a%128,o); i+=1;); arp_nout=0; arp_end=-1; perf_tag=perf_prev;);
+// Static rows contain a count followed by intervals in retention order.
+chord_static=425160;
+chord_static[0]=3; chord_static[1]=0; chord_static[2]=4; chord_static[3]=7;
+chord_static[8]=3; chord_static[9]=0; chord_static[10]=3; chord_static[11]=7;
+chord_static[16]=3; chord_static[17]=0; chord_static[18]=3; chord_static[19]=6;
+chord_static[24]=3; chord_static[25]=0; chord_static[26]=4; chord_static[27]=8;
+chord_static[32]=4; chord_static[33]=0; chord_static[34]=4; chord_static[35]=9; chord_static[36]=7;
+chord_static[40]=4; chord_static[41]=0; chord_static[42]=3; chord_static[43]=9; chord_static[44]=7;
+chord_static[48]=4; chord_static[49]=0; chord_static[50]=4; chord_static[51]=10; chord_static[52]=7;
+chord_static[56]=4; chord_static[57]=0; chord_static[58]=4; chord_static[59]=11; chord_static[60]=7;
+chord_static[64]=4; chord_static[65]=0; chord_static[66]=3; chord_static[67]=10; chord_static[68]=7;
+chord_static[72]=4; chord_static[73]=0; chord_static[74]=3; chord_static[75]=11; chord_static[76]=7;
+chord_static[80]=4; chord_static[81]=0; chord_static[82]=3; chord_static[83]=6; chord_static[84]=10;
+chord_static[88]=4; chord_static[89]=0; chord_static[90]=3; chord_static[91]=6; chord_static[92]=9;
+chord_static[96]=5; chord_static[97]=4; chord_static[98]=10; chord_static[99]=14; chord_static[100]=0; chord_static[101]=7;
+chord_static[104]=5; chord_static[105]=4; chord_static[106]=11; chord_static[107]=14; chord_static[108]=0; chord_static[109]=7;
+chord_static[112]=5; chord_static[113]=3; chord_static[114]=10; chord_static[115]=14; chord_static[116]=0; chord_static[117]=7;
+chord_static[120]=6; chord_static[121]=4; chord_static[122]=10; chord_static[123]=17; chord_static[124]=0; chord_static[125]=14; chord_static[126]=7;
+chord_static[128]=6; chord_static[129]=4; chord_static[130]=11; chord_static[131]=17; chord_static[132]=0; chord_static[133]=14; chord_static[134]=7;
+chord_static[136]=6; chord_static[137]=3; chord_static[138]=10; chord_static[139]=17; chord_static[140]=0; chord_static[141]=14; chord_static[142]=7;
+chord_static[144]=7; chord_static[145]=4; chord_static[146]=10; chord_static[147]=21; chord_static[148]=0; chord_static[149]=14; chord_static[150]=17; chord_static[151]=7;
+chord_static[152]=7; chord_static[153]=4; chord_static[154]=11; chord_static[155]=21; chord_static[156]=0; chord_static[157]=14; chord_static[158]=17; chord_static[159]=7;
+chord_static[160]=7; chord_static[161]=3; chord_static[162]=10; chord_static[163]=21; chord_static[164]=0; chord_static[165]=14; chord_static[166]=17; chord_static[167]=7;
+chord_static[168]=5; chord_static[169]=4; chord_static[170]=10; chord_static[171]=13; chord_static[172]=0; chord_static[173]=7;
+chord_static[176]=5; chord_static[177]=4; chord_static[178]=10; chord_static[179]=15; chord_static[180]=0; chord_static[181]=7;
+chord_static[184]=6; chord_static[185]=4; chord_static[186]=10; chord_static[187]=18; chord_static[188]=0; chord_static[189]=14; chord_static[190]=7;
+chord_static[192]=6; chord_static[193]=4; chord_static[194]=10; chord_static[195]=20; chord_static[196]=0; chord_static[197]=14; chord_static[198]=7;
+chord_static[200]=4; chord_static[201]=4; chord_static[202]=10; chord_static[203]=6; chord_static[204]=0;
+chord_static[208]=4; chord_static[209]=4; chord_static[210]=10; chord_static[211]=8; chord_static[212]=0;
+chord_static[216]=6; chord_static[217]=4; chord_static[218]=10; chord_static[219]=13; chord_static[220]=20; chord_static[221]=0; chord_static[222]=7;
+chord_static[224]=6; chord_static[225]=4; chord_static[226]=10; chord_static[227]=15; chord_static[228]=18; chord_static[229]=0; chord_static[230]=7;
+chord_static[232]=6; chord_static[233]=4; chord_static[234]=11; chord_static[235]=18; chord_static[236]=0; chord_static[237]=14; chord_static[238]=7;
+chord_static[240]=5; chord_static[241]=4; chord_static[242]=9; chord_static[243]=14; chord_static[244]=0; chord_static[245]=7;
+chord_static[248]=3; chord_static[249]=0; chord_static[250]=5; chord_static[251]=7;
+chord_static[256]=4; chord_static[257]=0; chord_static[258]=5; chord_static[259]=10; chord_static[260]=7;
+// Disjoint scratch arrays. The allocator keeps the existing 16-slot per-note layout.
+chord_scale=425432; chord_work=425440; chord_out=425448;
+// Principal chords and their common diminished seventh interleave in each row.
+chord_scale_data=425456;
+chord_scale_data[0]=0; chord_scale_data[1]=2; chord_scale_data[2]=4; chord_scale_data[3]=5; chord_scale_data[4]=7; chord_scale_data[5]=8; chord_scale_data[6]=9; chord_scale_data[7]=11;
+chord_scale_data[8]=0; chord_scale_data[9]=2; chord_scale_data[10]=3; chord_scale_data[11]=5; chord_scale_data[12]=7; chord_scale_data[13]=8; chord_scale_data[14]=9; chord_scale_data[15]=11;
+chord_scale_data[16]=0; chord_scale_data[17]=2; chord_scale_data[18]=4; chord_scale_data[19]=5; chord_scale_data[20]=7; chord_scale_data[21]=8; chord_scale_data[22]=10; chord_scale_data[23]=11;
+chord_scale_data[24]=0; chord_scale_data[25]=2; chord_scale_data[26]=4; chord_scale_data[27]=5; chord_scale_data[28]=6; chord_scale_data[29]=8; chord_scale_data[30]=10; chord_scale_data[31]=11;
+chord_scale_data[32]=0; chord_scale_data[33]=2; chord_scale_data[34]=4; chord_scale_data[35]=5; chord_scale_data[36]=7; chord_scale_data[37]=9; chord_scale_data[38]=11;
+chord_scale_data[40]=0; chord_scale_data[41]=2; chord_scale_data[42]=3; chord_scale_data[43]=5; chord_scale_data[44]=7; chord_scale_data[45]=8; chord_scale_data[46]=10;
+chord_scale_data[48]=0; chord_scale_data[49]=2; chord_scale_data[50]=3; chord_scale_data[51]=5; chord_scale_data[52]=7; chord_scale_data[53]=8; chord_scale_data[54]=11;
+chord_scale_data[56]=0; chord_scale_data[57]=2; chord_scale_data[58]=3; chord_scale_data[59]=5; chord_scale_data[60]=7; chord_scale_data[61]=9; chord_scale_data[62]=11;
+chord_scale_data[64]=0; chord_scale_data[65]=2; chord_scale_data[66]=3; chord_scale_data[67]=5; chord_scale_data[68]=7; chord_scale_data[69]=9; chord_scale_data[70]=10;
+chord_scale_data[72]=0; chord_scale_data[73]=1; chord_scale_data[74]=3; chord_scale_data[75]=5; chord_scale_data[76]=7; chord_scale_data[77]=8; chord_scale_data[78]=10;
+chord_scale_data[80]=0; chord_scale_data[81]=2; chord_scale_data[82]=4; chord_scale_data[83]=6; chord_scale_data[84]=7; chord_scale_data[85]=9; chord_scale_data[86]=11;
+chord_scale_data[88]=0; chord_scale_data[89]=2; chord_scale_data[90]=4; chord_scale_data[91]=5; chord_scale_data[92]=7; chord_scale_data[93]=9; chord_scale_data[94]=10;
+chord_scale_data[96]=0; chord_scale_data[97]=1; chord_scale_data[98]=3; chord_scale_data[99]=5; chord_scale_data[100]=6; chord_scale_data[101]=8; chord_scale_data[102]=10;
+chord_scale_data[104]=0; chord_scale_data[105]=2; chord_scale_data[106]=4; chord_scale_data[107]=5; chord_scale_data[108]=7; chord_scale_data[109]=8; chord_scale_data[110]=11;
+function chord_scale_degree(degree,n) (
+ chord_scale[degree%n]+12*floor(degree/n);
+);
+// White keys encode scale degrees independently of the selected tonic.
+function white_degree(p) local(pc) (
+ pc=p%12;
+ pc==0?0:pc==2?1:pc==4?2:pc==5?3:pc==7?4:pc==9?5:pc==11?6:-1;
+);
+function chord_prepare_white(p,cap,shift,white,tonic,scale) local(mode,limit,b,n,i,j,idx,rel,degree,delta,q,inv,period,cycle,root) (
+ mode=floor(slider38);
+ limit=min(cap,floor(slider64));
+ period=mode>=12 && mode<=15 ? 8 : 7;
+ b=chord_scale_data+8*(period==8 ? mode-12 : 4+(scale==2?0:scale>2?scale-1:scale));
+ memcpy(chord_scale,b,period);
+ // Harris uses eight successive white keys, anchored at MIDI note 60.
+ cycle=7*(floor(p/12)-5)+white;
+ degree=cycle-period*floor(cycle/period);
+ root=60+12*floor(cycle/period)+tonic+chord_scale[degree];
+ rel=chord_scale[degree];
+ mode==10 ? (
+  b=chord_static+8*floor(slider62); n=min(limit,b[0]);
+  memcpy(chord_work,b+1,n);
+ ) : period==8 ? (
+  n=min(limit,4); i=0;
+   loop(n,
+    // Keep the bass and defining third/seventh or sixth in three-note voicings.
+    idx=i;
+    n==3 && degree%2==0 ? (
+     idx=degree==0 ? (i==2?3:i) :
+         degree==2 ? i : degree==4 ? (i==2?3:i) : (i==2?2:i);
+     mode==15 ? idx=i;
+    );
+    chord_work[i]=chord_scale_degree(degree+2*idx,8)-rel;
+    i+=1;
+   );
+  ) : (
+   n=min(limit,mode==16?3:mode==17?5:mode==18?6:mode==19?7:4);
+   i=0;
+   loop(n,
+    idx=i;
+    mode!=16 && n==3 ? idx=i==2?3:i;
+    mode>=17 && n<mode-12 ? (
+     // For an extended chord, retain its highest extension, third and seventh first.
+     idx=i==0 ? 1 : i==1 ? 3 : i==2 ? mode-13 : i==3 ? 0 : i;
+    );
+    chord_work[i]=chord_scale_degree(degree+2*idx,7)-rel;
+    i+=1;
+   );
+ );
+ // Select a voicing first, then invert by moving bass voices above the top.
+ i=1; loop(n-1,
+  q=chord_work[i]; j=i;
+  while(j>0 && chord_work[j-1]>q)(chord_work[j]=chord_work[j-1];j-=1;);
+  chord_work[j]=q; i+=1;
+ );
+ inv=min(n-1,floor(slider63));
+ loop(inv,
+  q=chord_work[0]; q+=12*(1+floor((chord_work[n-1]-q)/12));
+  i=0; loop(n-1,chord_work[i]=chord_work[i+1];i+=1;);
+  chord_work[n-1]=q;
+ );
+ // Move the entire voicing by octaves at the MIDI boundaries.
+ delta=root+12*chord_octave;
+ q=delta+shift+chord_work[n-1]; q>127 ? delta-=12*ceil((q-127)/12);
+ q=delta+shift+chord_work[0]; q<0 ? delta+=12*ceil(-q/12);
+ i=0; loop(n,chord_out[i]=delta+chord_work[i];i+=1;);
+ n;
+);
+function chord_prepare(p,cap,shift,tonic,scale) local(white) (
+ white=white_degree(p);
+ white<0 ? 0 : chord_prepare_white(p,cap,shift,white,tonic,scale);
+);
+function legacy_chord_pitch(p,v,tonic) local(mask,rel,q,steps,idx,mode) (
+ mode=slider38; rel=(p-tonic+120)%12;
+ mask=mode==2||mode==8?1709:mode==3?2477:mode==4?1371:mode==6?1453:2741;
+ mode==9 ? q=p+3*v : mode==5||mode==6 ? (
+  ((mode==5?657:649) & (1<<rel)) ? (q=p;steps=v;loop(12,steps>0?(q+=1;((mode==5?657:649)&(1<<((q-tonic+120)%12)))?steps-=1;););) : q=p+3*v;
+ ) : (
+  idx=v; mode==7||mode==8 ? idx=v==0?2:v==1?0:v==2?1:3;
+  q=p; steps=2*idx; loop(24,steps>0?(q+=1;(mask&(1<<((q-tonic+120)%12)))?steps-=1;););
+  (mode==7||mode==8)&&v==0 ? q-=12;
+ ); q;
+);
+function chord_pitch(p,v,tonic) (
+ slider38>=10 ? chord_out[v] : legacy_chord_pitch(p,v,tonic);
+);
+// Enumerate instruments in channel order for each voice. Extra voices use the first.
+function fixed_chord_channel(voice) local(c,n,first,result) (
+ c=0;n=0;first=-1;result=-1;
+ while(c<16 && result<0)(
+  eligible(c,0) ? (
+   first<0 ? first=c;
+   n==voice ? result=c;
+   n+=1;
+  );
+  c+=1;
+ );
+ result<0 ? first : result;
+);
+function chord_channel(base,cursor,mask,v,cluster,p) local(c) (
+ slider38 && slider12>=2 && !(slider13==2 && p>=slider14) ? fixed_chord_channel(v) : (
+  c=v==0 || (!(slider12%2) && !cluster && (!slider38 || slider38>=10))
+    ? base : pick(cursor,mask);
+  c<0 && slider38>=10 ? base : c;
+ );
+);
+// Independent sustained chord and solo voice ownership.
+cl_notes=425000; cl_solo_refs=425016; cl_n=0; cl_root=-1; cl_solo=-1; cl_active=0;
+function cl_off(o) local(i,a) (i=0;loop(cl_n,a=cl_notes[i];emit_off(floor(a/128),a%128,o);i+=1;);cl_n=0;);
+function cl_solo_off(o) local(i) (i=0;loop(128,while(cl_solo_refs[i]>0)(emit_off(cl_solo,i,o);cl_solo_refs[i]-=1;);i+=1;););
+function cl_play(o) local(i,c,q,v) (
+ cl_off(o);
+ v=slider38>=10 ? chord_prepare(cl_root,7,slider25,slider10,slider11) : 4;
+ i=0;c=0;loop(16, i<v && (slider38<10 || slider12) && c!=cl_solo && c!=global_ch && (slider4&(1<<c)) && !reserved[c] ? (q=chord_pitch(cl_root,i,slider10)+slider25;q>=0&&q<=127?(emit_on(c,q,dynamic_velocity(cl_velocity),o);cl_notes[cl_n]=c*128+q;cl_n+=1;);i+=1;);c+=1;);
+ // For new chords, use the first eligible channel for remaining voices.
+ slider38>=10 && i<v ? (
+  c=0;
+  while(c<16 && (c==cl_solo || c==global_ch || !(slider4&(1<<c)) || reserved[c]))(c+=1;);
+  c<16 ? loop(v-i,
+   q=chord_pitch(cl_root,i,slider10)+slider25; emit_on(c,q,dynamic_velocity(cl_velocity),o);
+   cl_notes[cl_n]=c*128+q;cl_n+=1;i+=1;
+  );
+ );
+);
+function cl_clear(o) (cl_off(o);cl_solo_off(o);cl_active=0;cl_solo=-1;cl_root=-1;slider39=0;sliderchange(2^38););
+function arp_note(p,v,o) local(i,c,q,mask,cursor,base,voices,perf_prev,tonic,scale) ( perf_prev=perf_tag; perf_tag=4; 
+ !eligible(active,0) ? (choose();used=0;memset(seen,0,128););
+ !slider7 ? (slider2==0 ? (used>=slider1 ? (choose();used=0;);) : (seen[p] ? (choose();used=0;memset(seen,0,128););seen[p]=1;));
+ // With Scale enabled, all tonal choices come from the Sequencer.
+ tonic=seq_scale_on?seq_key:slider10;scale=seq_scale_on?seq_scale:slider11;
+ base=active; cursor=base; mask=0; voices=slider38>=10?chord_prepare(seq_scale_on && white_degree(p)<0?p-1:p,4,slider25,tonic,scale):slider38?4:slider8==6?16:slider8; (slider9==6||slider9==7) ? random_harmony(p,tonic,scale); i=0;
+ loop(voices, q=slider38?chord_pitch(p,i,tonic):(slider9==6||slider9==7)&&i>0 ? (i<=random_n?random_pool[i-1]:-1):pitch_for(p,i,tonic,scale); q+=slider25; c=chord_channel(base,cursor,mask,i,!slider38&&slider8==6,p); c>=0&&q>=0&&q<=127&&arp_nout<2048 ? (
+  seq_scale_on ? q=sequencer_pitch(q);
+  slider41>0 && (!seq_scale_on || !seq_step_seen[c*128+q]) ? (
+   seq_scale_on ? seq_step_seen[c*128+q]=1;
+   emit_on(c,q,max(1,min(127,floor((slider38?dynamic_velocity(v):v)*slider41/100+0.5))),o);arp_out[arp_nout]=c*128+q;arp_nout+=1;);mask|=1<<c;cursor=c;);i+=1;);
+ !slider7&&(slider12%2)&&slider1==1&&slider2==0 ? active=cursor; used+=1;received+=1; slider9==25 ? tone_pos=(tone_pos+1)%12;
+ perf_tag=perf_prev;);
+function arp_tick(o) local(i,j,n,p,tmp,idx,period) (
+ seq_scale_on ? memset(seq_step_seen,0,2048);
+ n=0;i=0;loop(128,(slider36 ? arp_last_chord[i] : arp_physical[i])>0?(arp_list[n]=i;n+=1;);i+=1;);
+ slider34==3 ? (i=0;loop(n,j=i+1;loop(n-i-1,arp_order[arp_list[j]]<arp_order[arp_list[i]]?(tmp=arp_list[i];arp_list[i]=arp_list[j];arp_list[j]=tmp;);j+=1;);i+=1;););
+ n>0 ? (slider34==5 ? (i=0;loop(n,p=arp_list[i];arp_note(p,arp_vel[p],o);i+=1;);) : (period=max(1,2*n-2);idx=slider34==1?n-1-arp_step%n:slider34==2?min(arp_step%period,period-arp_step%period):slider34==4?floor(rand(n)):arp_step%n;p=arp_list[idx];arp_note(p,arp_vel[p],o););arp_step+=1;);
+);
+// The helper publishes actual project measure boundaries in QN, ahead of playback.
+function arp_host_boundary(q) local(bank,n,i,b,result) (
+ result=-1; bank=gmem[50];
+ gmem[2]==1 && bank>0 ? (
+  bank=200000+64*(bank%2); n=min(48,max(0,gmem[bank]));
+  n>1 && q>=gmem[bank+1]-0.00001 ? (
+   i=1; loop(n,b=gmem[bank+i]; result<0 && b>=q ? result=b; i+=1;);
+  );
+ ); result;
+);
+function arp_until(limit) local(o,guard,event_at) (
+ guard=0;
+ while(arp_enabled && guard<4096 && (arp_next<=clock+limit || arp_bar_at<=clock+limit || (arp_end>=0 && arp_end<=clock+limit)))(
+  guard+=1;
+  arp_bar_at<=arp_next && (arp_end<0 || arp_bar_at<=arp_end) ? (
+   o=max(0,floor(arp_bar_at-clock)); arp_off(o);
+   arp_grid=arp_requested; arp_meter=arp_meter_requested;
+   arp_period=max(1,arp_grid/arp_bps); arp_step=0;
+   arp_next=arp_bar_at;
+   arp_old_boundary=arp_bar_beat;
+   arp_map_next=arp_host && slider60==0 ? arp_host_boundary(arp_bar_beat+0.00001) : -1;
+   arp_bar_beat=arp_map_next>arp_old_boundary?arp_map_next:arp_old_boundary+arp_meter;
+   arp_bar_at+=(arp_bar_beat-arp_old_boundary)/arp_bps; arp_wait=0;
+  ) : arp_end>=0 && arp_end<=arp_next ? arp_off(max(0,floor(arp_end-clock))) : (
+   o=max(0,floor(arp_next-clock)); !arp_wait ? arp_tick(o);
+   arp_nout>0 ? arp_end=arp_next+max(1,floor(arp_period*slider35/100)); arp_next+=arp_period;
+  );
+ );
+);
+solo_gain_ch=-1; solo_gain_last=-1; solo_gain_base=127;
+solo_choice=0; global_ch=-1; global_counts=430000; global_pitches=440000;
+function global_release_inputs(o,first,count) local(k,v,p,n) (
+ k=first; loop(count,
+  n=global_counts[k];
+  n>0 ? (
+   v=0; loop(16,
+    p=global_pitches[k*16+v];
+    p>=0 ? loop(n,iso_send(o,128+global_ch,p););
+    v+=1;
+   );
+   global_counts[k]=0;
+  );
+  k+=1;
+ );
+);
+function global_clear(o) (global_release_inputs(o,0,2048););
+function global_note(k,p,velocity,o) local(v,q,n) (
+ n=global_counts[k]; n==0 ? (
+ voices=cl_active ? 1 : slider38>=10 ? chord_prepare(p,(slider27 || ost_running)?4:7,0,slider10,slider11)
+  : slider38 ? 4 : slider8==6 ? 16 : slider8;
+ slider13==2 && p>=slider14 ? voices=1;
+ (slider9==6 || slider9==7) && voices>1 ? random_harmony(p,slider10,slider11);
+ v=0;loop(16,q=-1;v<voices?(q=cl_active || (slider38>=10 && slider13==2 && p>=slider14)?p:slider38?chord_pitch(p,v,slider10):(slider9==6 || slider9==7) && v>0 ? (v<=random_n?random_pool[v-1]:-1):pitch_for(p,v,slider10,slider11););global_pitches[k*16+v]=(q>=0 && q<=127)?q:-1;v+=1;);
+ slider9==25 ? tone_pos=(tone_pos+1)%12;
+ );
+ v=0;loop(16,q=global_pitches[k*16+v];q>=0?iso_send(o,144+global_ch,q+256*velocity);v+=1;);global_counts[k]+=1;
+);
+function global_off(k,o) local(v,q) (
+ global_counts[k]>0?(v=0;loop(16,q=global_pitches[k*16+v];q>=0?iso_send(o,128+global_ch,q);v+=1;);global_counts[k]-=1;);
+);
+function solo_clear(o) local(i,j) (i=0; loop(128, j=solo_refs[i]; j>0 && solo_ch>=0 ? live_send(o,128+solo_ch,i); solo_refs[i]=0; i+=1;); solo_ch=-1;);
+function ost_release(o) local(i,perf_prev) ( perf_prev=perf_tag; perf_tag=3; 
+ i=0; loop(16, ost_played[i]>0 ? (live_send(o,128+i,ost_played[i]-1); ost_played[i]=0;); i+=1;); ost_sounding=0;
+ perf_tag=perf_prev;);
+function ost_progression(b,m) local(k,j,len,span,bar,root,q) (
+ bar=max(0,ost_bar_index);
+ ost_a55==1 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=0;); j==1?(root=9;q=1;); j==2?(root=2;q=1;); j==3?(root=7;q=2;););
+ ost_a55==2 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=2;q=1;); j==1?(root=7;q=2;); j==2?(root=0;q=0;); j==3?(root=0;q=0;););
+ ost_a55==3 ? (len=12; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=2;); j==1?(root=0;q=2;); j==2?(root=0;q=2;); j==3?(root=0;q=2;); j==4?(root=5;q=2;); j==5?(root=5;q=2;); j==6?(root=0;q=2;); j==7?(root=0;q=2;); j==8?(root=7;q=2;); j==9?(root=5;q=2;); j==10?(root=0;q=2;); j==11?(root=7;q=2;););
+ ost_a55==4 ? (len=12; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=1;); j==1?(root=0;q=1;); j==2?(root=0;q=1;); j==3?(root=0;q=1;); j==4?(root=5;q=1;); j==5?(root=5;q=1;); j==6?(root=0;q=1;); j==7?(root=0;q=1;); j==8?(root=8;q=1;); j==9?(root=7;q=2;); j==10?(root=0;q=1;); j==11?(root=7;q=2;););
+ ost_a55==5 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=1;); j==1?(root=8;q=0;); j==2?(root=2;q=3;); j==3?(root=7;q=2;););
+ ost_a55==6 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=0;); j==1?(root=5;q=0;); j==2?(root=7;q=2;); j==3?(root=0;q=0;););
+ ost_a55==7 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=0;); j==1?(root=7;q=2;); j==2?(root=9;q=1;); j==3?(root=5;q=0;););
+ ost_a55==8 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=1;); j==1?(root=3;q=1;); j==2?(root=8;q=0;); j==3?(root=7;q=2;););
+ ost_a55==9 ? (len=2; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=1;); j==1?(root=1;q=1;););
+ ost_a55==10 ? (len=12; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=2;); j==1?(root=5;q=2;); j==2?(root=0;q=2;); j==3?(root=0;q=2;); j==4?(root=5;q=2;); j==5?(root=6;q=3;); j==6?(root=0;q=2;); j==7?(root=9;q=2;); j==8?(root=2;q=1;); j==9?(root=7;q=2;); j==10?(root=0;q=2;); j==11?(root=7;q=2;););
+ ost_a55==11 ? (len=8; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=0;); j==1?(root=0;q=0;); j==2?(root=9;q=1;); j==3?(root=9;q=1;); j==4?(root=2;q=1;); j==5?(root=7;q=2;); j==6?(root=0;q=0;); j==7?(root=7;q=2;););
+ ost_a55==12 ? (len=6; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span);
+j==0?(root=0;q=0;); j==1?(root=3;q=2;); j==2?(root=8;q=0;); j==3?(root=11;q=2;); j==4?(root=4;q=0;); j==5?(root=7;q=2;););
+ ost_a55==13 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=2;q=3;);j==1?(root=7;q=9;);j==2?(root=0;q=5;);j==3?(root=0;q=1;););
+ ost_a55==14 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=1;);j==1?(root=5;q=1;);j==2?(root=7;q=9;);j==3?(root=0;q=1;););
+ ost_a55==15 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=1;);j==1?(root=8;q=6;);j==2?(root=10;q=12;);j==3?(root=0;q=1;););
+ ost_a55==16 ? (len=12; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=2;);j==1?(root=5;q=2;);j==2?(root=0;q=2;);j==3?(root=0;q=2;);j==4?(root=5;q=2;);j==5?(root=5;q=2;);j==6?(root=0;q=2;);j==7?(root=0;q=2;);j==8?(root=7;q=2;);j==9?(root=5;q=2;);j==10?(root=0;q=2;);j==11?(root=7;q=2;););
+ ost_a55==17 ? (len=12; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=0;);j==1?(root=4;q=3;);j==2?(root=3;q=1;);j==3?(root=8;q=2;);j==4?(root=1;q=1;);j==5?(root=6;q=2;);j==6?(root=0;q=1;);j==7?(root=5;q=2;);j==8?(root=2;q=1;);j==9?(root=7;q=2;);j==10?(root=0;q=0;);j==11?(root=7;q=2;););
+ ost_a55==18 ? (len=8; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=0;);j==1?(root=9;q=2;);j==2?(root=2;q=1;);j==3?(root=7;q=2;);j==4?(root=0;q=0;);j==5?(root=9;q=2;);j==6?(root=2;q=1;);j==7?(root=7;q=2;););
+ ost_a55==19 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=6;);j==1?(root=5;q=7;);j==2?(root=10;q=8;);j==3?(root=0;q=6;););
+ ost_a55==20 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=6;);j==1?(root=9;q=2;);j==2?(root=2;q=7;);j==3?(root=1;q=13;););
+ ost_a55==21 ? (len=2; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=7;);j==1?(root=5;q=8;););
+ ost_a55==22 ? (len=2; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=7;);j==1?(root=1;q=6;););
+ ost_a55==23 ? (len=2; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=6;);j==1?(root=2;q=8;););
+ ost_a55==24 ? (len=2; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=8;);j==1?(root=10;q=6;););
+ ost_a55==25 ? (len=8; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=6;);j==1?(root=9;q=7;);j==2?(root=2;q=7;);j==3?(root=7;q=8;);j==4?(root=4;q=7;);j==5?(root=9;q=8;);j==6?(root=2;q=7;);j==7?(root=7;q=8;););
+ ost_a55==26 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=1;);j==1?(root=10;q=2;);j==2?(root=8;q=0;);j==3?(root=7;q=9;););
+ ost_a55==27 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=1;);j==1?(root=5;q=1;);j==2?(root=7;q=2;);j==3?(root=0;q=1;););
+ ost_a55==28 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=7;);j==1?(root=0;q=7;);j==2?(root=5;q=8;);j==3?(root=0;q=7;););
+ ost_a55==29 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=6;);j==1?(root=4;q=7;);j==2?(root=5;q=6;);j==3?(root=7;q=8;););
+ ost_a55==30 ? (len=8; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=6;);j==1?(root=4;q=2;);j==2?(root=5;q=6;);j==3?(root=6;q=4;);j==4?(root=0;q=6;);j==5?(root=9;q=2;);j==6?(root=2;q=7;);j==7?(root=7;q=8;););
+ ost_a55==31 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=4;);j==1?(root=3;q=4;);j==2?(root=6;q=4;);j==3?(root=9;q=4;););
+ ost_a55==32 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=11;);j==1?(root=2;q=11;);j==2?(root=4;q=11;);j==3?(root=6;q=11;););
+ ost_a55==33 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=10;);j==1?(root=3;q=10;);j==2?(root=5;q=10;);j==3?(root=10;q=10;););
+ ost_a55==34 ? (len=4; span=ost_a57==0?len:ost_a57==1?4:ost_a57==2?8:ost_a57==3?12:ost_a57==4?16:32; j=floor((bar%span)*len/span); j==0?(root=0;q=6;);j==1?(root=1;q=7;);j==2?(root=6;q=13;);j==3?(root=3;q=5;););
+ root=48+(root+ost_a56)%12; ost_notes[0]=root; ost_notes[1]=root+12+(q==1||q==3||q==4||q==5||q==7?3:q==10?5:4); ost_notes[2]=root+12+(q==3||q==4?6:q==10?10:q==11?8:7); ost_notes[3]=root+12+(q==0||q==5||q==6?11:q==4?9:q==10?15:10); q>=6 && q!=10 && q!=11 ? (ost_notes[2]=root+12+(q==9?13:q==13?18:q==8?21:14);); 4; );
+function ost_pulse(o,b) local(i,n,c,p,t,m,hit,src,vv,perf_prev) ( perf_prev=perf_tag; perf_tag=3; 
+ m=ost_a22<2?3:ost_a22<4?4:ost_a22<6?5:ost_a22==6?6:7;
+ t=floor((b-ost_rhythm_origin)*ost_rate*6+0.5)%(m*6); hit=0;
+ ost_a22==0 ? (t==0?hit=1:(t==6||t==12)?hit=2;) :
+ ost_a22==1 ? (t==0?hit=1:(t==6||t==10||t==15)?hit=2;) :
+ ost_a22==2 ? (t%6==0?hit=1; (t==6||t==16||t==22)?hit|=2;) :
+ ost_a22==3 ? ((t==0||t==12)?hit=1; (t==3||t==9||t==15||t==21)?hit=2;) :
+ ost_a22==4 ? ((t==0||t==18)?hit=1:t%6==0?hit=2;) :
+ ost_a22==5 ? ((t==0||t==12)?hit=1:t%6==0?hit=2;) :
+ ost_a22==6 ? ((t==0||t==18)?hit=1:t%6==0?hit=2;) :
+ ost_a22==7 ? ((t==0||t==24)?hit=1:t%6==0?hit=2;) :
+ ((t==0||t==18||t==30)?hit=1:t%6==0?hit=2;);
+ src=lock_active ? lock_notes : slider21 ? ost_latched : ost_keys;
+ n=0; i=0; loop(128, src[i]>0 ? (ost_notes[n]=i; n+=1;); i+=1;); slider38 && n==1 ? (p=ost_notes[0]; n=slider38>=10 ? chord_prepare(p,4,slider25,slider10,slider11) : 4; i=0;loop(n,ost_notes[i]=chord_pitch(p,i,slider10);i+=1;););
+ ost_a55 ? n=ost_progression(b,m);
+ c=0; i=0; loop(16, (slider4 & (1<<i)) && i!=global_ch && (!lock_active || i!=solo_ch) ? (ost_channels[c]=i; c+=1;); i+=1;);
+ i=0; loop(min(n,c), (((hit&1) && i==0) || ((hit&2) && i>0)) ? (p=ost_notes[i]+slider25; p>=0 && p<=127 ? (vv=(i==0 ? (t==0?96:86) : (t%6==0?76:66)); ost_a22==3 && i>0 ? vv+=5; ost_a22==2 && i>0 && t==6 ? vv+=8; vv=max(1,floor(dynamic_velocity(vv)*slider52/100+0.5)); slider52>0 ? (live_send(o,144+ost_channels[i],p+256*vv); ost_played[ost_channels[i]]=p+1; ost_sounding=1;););); i+=1;);
+ perf_tag=perf_prev;);
+
+function ost_until(offset) (
+ ost_running && (play_state&1) && offset>0 ? (
+ ost_limit=beat_position+offset*ost_bps;
+ while(ost_guard<128 && (ost_next_bar<ost_limit || ost_next<ost_limit || (ost_sounding && ost_end<ost_limit)))(
+  ost_guard+=1;
+  ost_next_bar<=ost_next+0.000001 && (!ost_sounding || ost_next_bar<=ost_end) ? (
+   ost_offset=min(samplesblock-1,max(0,floor((ost_next_bar-beat_position)/ost_bps)));
+   ost_release(ost_offset);
+   ost_restart=ost_wait || ost_a55!=slider55 || ost_a56!=slider56 || ost_a57!=slider57;
+   ost_rhythm_reset=ost_restart || ost_a22!=slider22 || ost_a58!=slider58;
+   ost_a22=slider22; ost_a55=slider55; ost_a56=slider56; ost_a57=slider57; ost_a58=slider58;
+   ost_rate=ost_a58==0?0.5:ost_a58==2?2:1;
+   ost_wait=0; ost_restart ? ost_bar_index=0 : ost_bar_index+=1; ost_last_bar=ost_next_bar;
+   (ost_rhythm_reset || ost_rate!=0.5) ? (ost_rhythm_origin=ost_next_bar; ost_next=ost_next_bar;); ost_next_bar+=ost_meter;
+  ) : ost_sounding && ost_end<=ost_next ? (
+   ost_release(min(samplesblock-1,max(0,floor((ost_end-beat_position)/ost_bps))));
+  ) : (
+   ost_offset=min(samplesblock-1,max(0,floor((ost_next-beat_position)/ost_bps)));
+   ost_deadline>=0 && clock+ost_offset>=ost_deadline ? (memcpy(ost_latched,ost_capture,128); ost_deadline=-1;);
+   !ost_wait ? (ost_pulse(ost_offset,ost_next); ost_sounding ? ost_end=ost_next+0.12/ost_rate;);
+   ost_next+=1/(6*ost_rate);
+  );
+ );
+ ost_deadline>=0 && clock+offset>=ost_deadline ? (memcpy(ost_latched,ost_capture,128); ost_deadline=-1;);
+ );
+);
+
+// 3.0 persistent mapping and scene data, separate from legacy engine memory.
+mapcfg=7400000; mapkeys=7400200; scenes=7400400; scenevalid=7452000; custompitch=7452200; tuning=7454300; scenextra=7454400; ctlrules=7456000; scenecmd=7457000; scenechords=7457600;
+mapmode=0; ctlmode=0; sceneidx=0; scenecc=0; mapch=0; mapnote=60;
+i=0; loop(16, mapcfg[i*12]=0; mapcfg[i*12+1]=127; mapcfg[i*12+2]=1; mapcfg[i*12+3]=127; mapcfg[i*12+4]=0; mapcfg[i*12+5]=-1; mapcfg[i*12+6]=11; mapcfg[i*12+7]=0; mapcfg[i*12+8]=127; mapcfg[i*12+9]=1; i+=1;);
+function scene_save(n) local(j,b) (b=scenes+n*400; j=1; loop(48,b[j-1]=slider(j);j+=1;); j=49;loop(10,scenextra[n*10+j-49]=slider(j);j+=1;); b[48]=mapmode;b[49]=ctlmode; memcpy(b+50,mapcfg,192);memcpy(b+242,mapkeys,128);scenechords[n*4]=1;scenechords[n*4+1]=slider62;scenechords[n*4+2]=slider63;scenechords[n*4+3]=slider64;scenevalid[n]=1;);
+function scene_load(n) local(j,b) (scenevalid[n] ? (b=scenes+n*400;j=1;loop(48,j!=5 && j!=17 && j!=6 && j!=36 && j!=37 && j!=39 && j!=23 ? slider(j)=b[j-1];j+=1;);j=49;loop(10,slider(j)=scenextra[n*10+j-49];j+=1;);mapmode=b[48];ctlmode=b[49];memcpy(mapcfg,b+50,192);memcpy(mapkeys,b+242,128);slider62=scenechords[n*4+1];slider63=scenechords[n*4+2];slider64=scenechords[n*4]?scenechords[n*4+3]:4;sliderchange(-1);););
+
+@serialize
+file_var(0,mapmode);file_var(0,ctlmode);file_var(0,scenecc);file_mem(0,mapcfg,192);file_mem(0,mapkeys,128);file_mem(0,scenes,51200);file_mem(0,scenevalid,128);file_mem(0,custompitch,2048);file_mem(0,tuning,16);file_mem(0,scenextra,1280);file_mem(0,ctlrules,768);file_mem(0,scenecmd,512);file_var(0,stepcc);file_var(0,inputfilter);file_var(0,tuneon);file_var(0,solo_choice);file_mem(0,scenechords,512);file_var(0,chord_octave);
+file_avail(0)!=0 ? (
+ file_var(0,seq_key);file_var(0,seq_scale);file_var(0,seq_scale_on);
+ seq_key=min(11,max(0,floor(seq_key)));seq_scale=min(10,max(0,floor(seq_scale)));seq_scale_on=seq_scale_on==1;
+) : (seq_key=0;seq_scale=0;seq_scale_on=0;);
+@slider
+slider5==1 ? pending=1;
+@block
+l_input_block+=1;
+gmem[2]==1 ? (
+ gmem[60]!=deck_seen ? (
+  deck_seen=gmem[60]; deck_op=gmem[61]; deck_arg=gmem[62]; deck_value=gmem[63];
+  deck_op==1 ? (deck_arg==8 ? ui_matrix=1 : (ui_matrix=0;ui_page=deck_arg;);) :
+  deck_op==2 ? mixer_change(deck_arg,max(deck_arg>=53?1:0,min(100,slider(deck_arg)+deck_value))) :
+  deck_op==3 ? global_solo_toggle() :
+  deck_op==4 ? request_loop_button(deck_arg,1) :
+  deck_op==5 ? (slider(deck_arg)=deck_value;sliderchange(2^(deck_arg-1));) :
+  deck_op==6 ? (seq_scale_on=deck_arg) :
+  deck_op==7 ? (seq_key=deck_arg) :
+  deck_op==8 ? (seq_scale=deck_arg) :
+  deck_op==9 ? (mapmode=deck_arg) :
+  deck_op==10 ? (ctlmode=deck_arg) :
+  deck_op==11 ? (scene_request=deck_arg) :
+  deck_op==12 ? (scene_save(deck_arg)) :
+  deck_op==14 ? (slider(deck_arg)=1-slider(deck_arg);sliderchange(2^(deck_arg-1)););
+  gmem[64]=deck_seen;
+ );
+ gmem[65]=ui_matrix?8:ui_page;gmem[66]=l_wait==1?4:l_wait==2?5:l_state;gmem[67]=seq_scale_on;gmem[68]=seq_key;gmem[69]=seq_scale;
+ gmem[82]=mapmode;gmem[83]=ctlmode;gmem[84]=scenebank;
+ gmem[86]=(l_state==1 || l_tail_capture || l_keep<l_n ? 1 : 0) |
+          (l_state!=1 && l_state!=3 && l_redo>l_n ? 2 : 0) |
+          (l_n>0 || l_wait || l_state>0 ? 4 : 0);
+);
+l_capture_enabled=0; l_render=0;
+// Start only with a moving host; stop capture without stopping any engine.
+gmem[30]!=perf_req ? (perf_req=gmem[30]; perf_wait=gmem[36]==1; gmem[36]==2 ? (perf_active=0;gmem[31]=0;););
+perf_wait && (play_state&1) ? (perf_wait=0;perf_active=1;perf_n=0;perf_start=beat_position;memset(mix_last,-1,16);gmem[33]=perf_start;gmem[34]=0;gmem[35]=0;gmem[32]=0;gmem[31]=1;);
+perf_active && (!(play_state&1) || beat_position<perf_last-0.01) ? (perf_active=0;gmem[31]=0;);
+perf_last=beat_position;
+scene_request>0 && totaldown==0 ? (sceneidx=scene_request-1;scene_load(sceneidx);scene_request=0;pending=1; b=scenecmd+sceneidx*4; b[0]>0 ? live_send(0,192+b[0]-1,b[1]); b[0]>0 && b[2]>0 ? live_send(0,176+b[0]-1,b[2]-1+256*b[3]););
+mapmode!=map_prev ? (pending=1;map_prev=mapmode;);
+mapmode ? (slider27=0;slider39=0;ost219_ui=0;);
+
+l_capture_enabled=1;
+global_next=slider24>0 && (slider4&(1<<(slider24-1))) ? slider24-1 : -1;
+global_next!=global_ch ? (global_clear(0);global_ch>=0 ? iso_take(global_ch,0);global_ch=global_next;global_ch>=0 ? (iso_take(global_ch,0);solo_choice=global_ch+1;memset(arp_physical,0,128);arp_pressed=0;););
+l_capture_enabled=0;
+l_hostbps=max(1,tempo)/(60*srate);
+l_host=play_state&1;
+l_host_stop=l_host_prev && !l_host;
+l_seek=l_host && l_host_prev && abs(beat_position-l_host_expected)>max(0.05,l_hostbps*samplesblock*3);
+l_host_expected=beat_position+samplesblock*l_hostbps;
+l_host_prev=l_host;
+l_start_phase=0;
+l_local_cmd=l_deck_cmd ? l_deck_cmd : l_ui_seq!=l_ui_ack ? l_ui_cmd : 0;
+l_local_cancel=l_local_cmd==4 || l_local_cmd==5 || l_local_cmd==7;
+gmem[19]!=l_ack && !l_local_cancel ? (
+ l_ack=gmem[19]; l_cmd=gmem[20];
+ l_target_valid=gmem[25]==l_ack;
+ l_target=gmem[24];
+) : l_local_cmd ? (
+ l_cmd=l_local_cmd;
+ l_deck_cmd ? l_deck_cmd=0 : l_ui_ack=l_ui_seq;
+);
+gmem[85]=l_ack;
+l_cmd==1 ? (
+ // Record starts with key releases controlling note duration. Keep the
+ // selected engines and routing, but disarm their sustained-note modes.
+ l_record_latches=(slider6 ? 2^5 : 0) + (slider36 ? 2^35 : 0) +
+                  (slider39 ? 2^38 : 0) + (slider59 && slider21 ? 2^20 : 0);
+ slider6=0; slider36=0; slider39=0;
+ slider59 ? slider21=0;
+ l_record_latches ? sliderchange(l_record_latches);
+);
+slider49 && (l_cmd==1 || (l_cmd==2 && !l_state && !l_wait)) && (!l_host || l_target_valid) ? (l_wait=l_cmd; l_cmd=0;);
+l_wait==1 && (l_cmd==2 || l_cmd==3) ? (
+ l_cmd==3 ? l_count_dub=1-l_count_dub;
+ l_cmd=0;
+);
+l_wait && !l_cmd && (!slider49 || (l_host &&
+ (!l_target_valid || beat_position+samplesblock*l_hostbps>l_target+0.000000001))) ? (
+ l_start_phase=slider49 && l_target_valid ? min(0,beat_position-l_target) : 0;
+ l_cmd=l_wait; l_wait=0; l_target_valid=0;
+);
+
+slider49 && l_host_stop && (l_state>0 || l_wait) ? (
+ loop_stop();
+ l_cmd!=5 && l_cmd!=6 && l_cmd!=7 ? l_cmd=0;
+);
+slider49 && l_seek ? loop_release(0);
+l_cmd==1 ? (
+ loop_release(0); l_n=0; l_keep=0; l_redo=0; l_phase=l_start_phase; l_cycle=0;
+ l_bar=slider49 ? max(0.25,ts_num*4/max(1,ts_denom)) : slider43*(slider44?0.5:1);
+ l_fixed=slider42>0; l_length=(l_fixed?slider42:1000000)*l_bar;
+ l_state=1; l_queued=0; l_dub_pending=l_count_dub; l_count_dub=0; l_cmd_dirty=1;
+ l_anchor=beat_position-l_start_phase; loop_capture_reset(0); l_seed_capture=1;
+);
+l_cmd==2 || l_cmd==3 ? (
+ l_state==1 ? (
+  l_cmd==3 ? l_dub_pending=1-l_dub_pending;
+  !l_fixed ? l_length=min(l_length,max(l_bar,(floor(l_phase/l_bar)+1)*l_bar));
+  l_queued=1;
+ ) : l_state==3 ? (
+  loop_close_capture(l_epoch+l_phase); l_state=2; l_cmd_dirty=1;
+ ) : (
+  l_state==0 && l_n>0 && l_cmd==2 ? (l_phase=l_start_phase; l_cycle=0; l_state=2;);
+  l_state==2 && l_cmd==3 && slider50==0 && slider51==1 ? l_dub_pending=1;
+ );
+);
+l_dub_pending && l_cmd!=4 && l_cmd!=5 && l_cmd!=7 && l_state==2 && !l_tail_capture && slider50==0 && slider51==1 ? (
+ l_keep=l_n; l_dub_play=l_n; l_redo=0; loop_capture_reset(0);
+ l_state=3; l_dub_pending=0;
+);
+l_cmd==4 ? loop_stop();
+l_cmd==5 ? (
+ l_ack=gmem[19];
+ l_wait=0; l_target_valid=0; l_dub_pending=0; l_count_dub=0;
+ l_state==1 ? loop_stop();
+);
+l_cmd==5 && (l_state==3 || l_tail_capture) ? (
+ loop_close_capture(l_epoch+l_phase); l_state=2;
+);
+l_cmd==5 && l_state!=1 && l_keep<l_n ? (
+ loop_release(0); l_redo=l_n; l_n=l_keep; l_cmd_dirty=1;
+);
+l_cmd==6 && l_state!=1 && l_state!=3 && l_redo>l_n ? (
+ loop_release(0); l_n=l_redo; l_redo=0; l_cmd_dirty=1;
+);
+l_cmd==7 ? (
+ loop_release(0); loop_capture_reset(0);
+ l_state=0; l_phase=0; l_cycle=0; l_n=0; l_keep=0; l_redo=0;
+ l_dub_pending=0; l_queued=0; l_wait=0; l_target_valid=0; l_count_dub=0; l_cmd_dirty=1;
+);
+l_cmd=0;
+(l_state!=3 && l_state!=1) && (l_reverse!=slider50 || l_speed!=slider51) ? (
+ loop_release(0); l_reverse=slider50; l_speed=slider51; l_rate=2^(l_speed-1); l_phase=max(0,l_phase);
+);
+l_bps=l_hostbps*(l_state==2 && !l_tail_capture?l_rate:1);
+l_delta=samplesblock*l_bps;
+l_play_n=l_state==3?l_dub_play:l_n;
+l_state!=1 && (l_play_n!=l_qn || slider46!=l_qon || slider47!=l_qgrid || slider48!=l_qstrength || l_length!=l_qlength || l_cmd_dirty) ? (
+ (slider46!=l_qon || slider47!=l_qgrid || slider48!=l_qstrength) ? loop_release(0);
+ loop_refresh();
+);
+slider45==0 ? loop_release(0);
+// Arrangement-only playback can enter silent monitoring once at transport start.
+ // Recording/count-in and live engines keep their MIDI path until transport ends.
+native_interactive=(play_state&4) || slider27 || slider59 || l_state>0 || l_wait;
+native_interactive || !l_host ? native_next=0
+ : !native_host_prev ? (
+  native_next=1;
+  i=0; while(i<2048 && native_next)(iso_sounding[i] ? native_next=0; i+=1;);
+  i=0; while(i<16 && native_next)(l_pedal_live[i]>=64 ? native_next=0; i+=1;);
+ );
+native_host_prev=l_host;
+native_next!=native_silent ? memset(mix_last,-1,16);
+native_silent=native_next;
+// Seed the recorded pass even if the instrument already heard CC7 in rehearsal.
+native_recording=play_state&4;
+native_recording && !native_recording_prev ? memset(mix_last,-1,16);
+native_recording_prev=native_recording;
+l_rendered=0;
+l_render=(l_state==2 || l_state==3) && (!slider49 || l_host);
+l_capture_enabled=1;
+slider52==0 ? ost_release(0);
+// Exclusive accompaniment mode; capture physical input, not generated harmony.
+ost219_ui=slider59 && !mapmode && !slider5;
+ost219_ui != ost_running ? (
+ ost_release(0); solo_clear(0); lock_active=0; slider23=0;
+ ost219_ui ? (
+  i=0; loop(2048, ost_keys[i%128]+=down[i]; i+=1;);
+  arp_off(0); i=0; loop(2048, l_live[i]>0 ? (
+   l_live[i]=0;
+   loop_capture(0,128+floor(i/128),i%128);
+   l_loop[i]==0 ? perf_send(0,128+floor(i/128),i%128);
+  ); i+=1;);
+  memset(refs,0,2048); memset(counts,0,2048); memset(down,0,2048); memset(held,0,2048); memset(captured,0,2048); memset(reserved,0,16); pending_count=0; totaldown=0; slider6=0; active=-1;
+  memcpy(ost_latched,ost_keys,128); ost_prev_latch=slider21; ost_deadline=-1; ost_sync_reset=1; ost_wait=1; ost_delay=0; ost_end=-1;
+ ) : (memset(ost_keys,0,128); memset(ost_latched,0,128); ost_deadline=-1;);
+ ost_running=ost219_ui;
+);
+// Global solo freezes the current ostinato chord without resetting its clock.
+slider23=0;
+ost_running && slider24>0 && (slider4&(1<<(slider24-1))) ? (
+ !lock_active ? (ost_deadline>=0 ? memcpy(ost_latched,ost_capture,128); memcpy(lock_notes,slider21?ost_latched:ost_keys,128); ost_deadline=-1; lock_active=1;);
+ solo_ch=slider24-1;
+) : lock_active ? (lock_active=0;solo_ch=-1;memset(ost_keys,0,128);ost_deadline=-1;);
+slider25!=last_transpose ? (ost_release(0);arp_off(0);); last_transpose=slider25;
+(seq_scale_on!=seq_prev_scale_on || (seq_scale_on && (seq_key!=seq_prev_key || seq_scale!=seq_prev_scale))) ? arp_off(0);
+seq_prev_key=seq_key; seq_prev_scale=seq_scale; seq_prev_scale_on=seq_scale_on;
+arp_enabled=slider27 && !ost_running && !pending && !slider5;
+arp_enabled!=arp_prev ? (memset(arp_last_chord,0,128);arp_off(0);memset(arp_keys,0,128);memset(arp_physical,0,128);arp_pressed=0;arp_step=0;arp_next=clock;arp_prev=arp_enabled;);
+// Sequence keeps its captured notes while the global lead is active.
+slider37=0;
+arp_hold_prev && !slider36 ? (arp_off(0); memcpy(arp_keys,arp_physical,128); arp_step=0;);
+!arp_hold_prev && slider36 && arp_enabled ? (
+ // Snapshot currently depressed notes; otherwise retain the last captured chord.
+ arp_pressed>0 ? (memcpy(arp_last_chord,arp_physical,128);) : (arp_step=0;);
+);
+arp_hold_prev=slider36;
+slider41==0 && arp_nout>0 ? arp_off(0);
+arp_requested=max(0.000001,4/max(1,slider28)*(slider29==1?1.5:slider29==2?max(1,slider31)/max(1,slider30):1)*max(1,slider33)/max(1,slider32));
+arp_meter_requested=slider60>0?slider60*4/(2^slider61):max(0.25,ts_num*4/max(1,ts_denom));
+arp_bps=max(1,tempo)/(60*srate);
+arp_host=(play_state&1)!=0;
+arp_enabled ? (
+ !arp_clock_valid || arp_host!=arp_host_prev || (arp_host && abs(beat_position-arp_expected)>max(0.001,arp_bps*samplesblock*2)) ? (
+  arp_off(0); arp_step=0; arp_grid=arp_requested; arp_meter=arp_meter_requested;
+  arp_map_next=arp_host && slider60==0 ? arp_host_boundary(beat_position-0.00000001) : -1;
+  arp_bar_beat=arp_host?(arp_map_next>=0?arp_map_next:ceil((beat_position-0.00000001)/arp_meter)*arp_meter):0;
+  arp_bar_at=arp_host?clock+max(0,(arp_bar_beat-beat_position)/arp_bps):clock;
+  arp_next=arp_bar_at; arp_wait=1;
+ ) : (
+  arp_host ? (
+   arp_old_bar_at=arp_bar_at;
+   // Keep the next note's phase independent of changes to the next measure boundary.
+   arp_phase_qn=(arp_next-arp_prev_clock)*arp_prev_bps+arp_prev_beat;
+   arp_map_next=slider60==0?arp_host_boundary(beat_position-0.00000001):-1;
+   arp_map_next>=0 && (arp_wait || arp_map_next>arp_old_boundary+0.00001) ? arp_bar_beat=arp_map_next;
+   arp_bar_at=clock+(arp_bar_beat-beat_position)/arp_bps;
+   arp_next=arp_wait?arp_bar_at:clock+(arp_phase_qn-beat_position)/arp_bps;
+  );
+ );
+ arp_period=max(1,arp_grid/arp_bps); arp_clock_valid=1;
+) : arp_clock_valid=0;
+arp_prev_clock=clock; arp_prev_bps=arp_bps; arp_prev_beat=beat_position;
+arp_expected=beat_position+samplesblock*arp_bps;
+arp_host_prev=arp_host;
+slider17 ? (gmem[3]=2; gmem[1]+=1; slider17=0; sliderchange(65536););
+pending || slider5 ? (
+ slider5 ? (loop_release(0); l_render=0;);
+ c=0; loop(16,
+  loop_capture_channel_end(0,c);
+  l_pedal_cap[c]>=64 ? loop_capture(0,176+c,64);
+  c+=1;
+ );
+ l_capture_enabled=0;
+ memset(arp_last_chord,0,128);global_clear(0);global_ch>=0 ? iso_take(global_ch,0); c=0; loop(16, live_send(0,176+c,64); live_send(0,176+c,120); live_send(0,176+c,123); c+=1;);
+ arp_off(0); memset(arp_keys,0,128); memset(arp_physical,0,128); arp_pressed=0; arp_step=0; arp_next=clock; seq_clear(0); slider37=0; sliderchange(2^36); slider36=0; arp_hold_prev=0; sliderchange(2^35);
+ cl_clear(0); pending_count=0; memset(counts,0,2048); memset(seen,0,128); memset(held,0,2048); memset(refs,0,2048); memset(down,0,2048); memset(captured,0,2048);
+ c=0; loop(16, reserved[c] ? live_send(0,176+c,11+256*expr[c]); c+=1;); memset(last_expr,-1,16);
+ memset(reserved,0,16); active=-1; used=0; tone_pos=0; totaldown=0; pending=0; slider5=0; slider6=0; sliderchange(48);
+);
+l_capture_enabled=1;
+// Chord latch is independent of the rhythmic modes; switching engines releases it.
+cl_active && (!slider39 || !slider38 || slider27 || ost_running || slider6 || pending || !(slider4&(1<<cl_solo))) ? cl_clear(0);
+slider39 && !cl_active ? (
+ cl_candidate=slider24-1;cl_available=0;i=0;loop(16,(slider4&(1<<i))&&!reserved[i]&&i!=cl_candidate?cl_available+=1;i+=1;);
+ slider38 && !slider27 && !ost_running && !slider6 && cl_candidate>=0 && (slider4&(1<<cl_candidate)) && cl_available>=(slider38>=10?1:4) ? (
+  // Release existing mapped notes before taking ownership; no delayed attacks survive.
+  i=0;loop(2048,while(refs[i]>0)(emit_off(floor(i/128),i%128,0););i+=1;);
+  memset(counts,0,2048);memset(down,0,2048);memset(captured,0,2048);pending_count=0;totaldown=0;
+  cl_solo=cl_candidate;cl_active=1;cl_root>=0?cl_play(0);
+ ) : (slider39=0;sliderchange(2^38););
+);
+cl_active ? (
+ cl_candidate=slider24-1;
+ cl_candidate>=0 && cl_candidate!=cl_solo && (slider4&(1<<cl_candidate)) ? (cl_solo_off(0);cl_solo=cl_candidate;cl_root>=0?cl_play(0););
+ cl_root>=0 && (cl_prev_shift!=slider25 || cl_prev_mode!=slider38 || cl_prev_mask!=slider4 || cl_prev_key!=slider10 || cl_prev_scale!=slider11 || cl_prev_static!=slider62 ||
+  cl_prev_inversion!=slider63 || cl_prev_limit!=slider64 || cl_prev_routing!=slider12) ? cl_play(0);
+);
+!slider38 || slider27 || ost_running ? cl_root=-1;
+cl_prev_shift=slider25;cl_prev_mode=slider38;cl_prev_mask=slider4;cl_prev_key=slider10;
+cl_prev_scale=slider11;cl_prev_static=slider62;cl_prev_inversion=slider63;
+cl_prev_limit=slider64;cl_prev_routing=slider12;
+slider6 && !prevhold ? (i=0; loop(2048, captured[i]=down[i]; j=0; loop(counts[i]*16, a=queue[i*1024+j]; a>=0 ? reserved[floor(a/128)]=1; j+=1;); i+=1;););
+!slider6 && prevhold ? (c=0; loop(16,reserved[c] ? live_send(0,176+c,11+256*expr[c]); c+=1;); memset(last_expr,-1,16); memset(reserved,0,16); i=0; loop(2048, held[i]>0 ? (emit_off(floor(i/128),i%128,0); held[i]-=1; while(held[i]>0)(emit_off(floor(i/128),i%128,0); held[i]-=1;);); captured[i]=0; i+=1;););
+prevhold=slider6;
+c=0; loop(16, reserved[c] ? (ev=floor(expr[c]*slider16/100+0.5); ev!=last_expr[c] ? (live_send(0,176+c,11+256*ev); last_expr[c]=ev;);); c+=1;);
+
+// Refresh continuous channel gains, including sustained notes.
+solo_gain_ch!=global_ch ? (solo_gain_ch=global_ch;);
+c=0; loop(16, (mix_owner[c]>0 || c==global_ch || mix_last[c]>=0) ? mix_apply(0,c); c+=1;);
+ost_running ? (
+ !lock_active && slider21!=ost_prev_latch ? (ost_release(0); memcpy(ost_latched,ost_keys,128); ost_deadline=-1;);
+ !lock_active && !slider21 ? (ost_any=0; i=0; loop(128,ost_any+=ost_keys[i];i+=1;); !ost_any && !slider55 ? ost_release(0););
+); ost_prev_latch=slider21;
+// Host measure-aligned scheduler. Rhythm rate is independent of harmonic bar count.
+ost_running && (play_state&1) ? (
+ ost_bps=max(1,tempo)/(60*srate); ost_limit=beat_position+samplesblock*ost_bps;
+ ost_meter=max(0.25,ts_num*4/max(1,ts_denom));
+ ost_host_start=floor((beat_position+0.0000001)/ost_meter)*ost_meter;
+ ost_jump=abs(beat_position-ost_expected)>max(0.05,samplesblock*ost_bps*3);
+ ost_sync_reset || !(last_ost_play&1) || ost_jump ? (
+  ost_release(0); ost_wait=1; ost_bar_index=-1; ost_sync_reset=0;
+  ost_next_bar=beat_position<=ost_host_start+0.000001?ost_host_start:ost_host_start+ost_meter;
+  ost_next=ost_next_bar; ost_rhythm_origin=ost_next_bar; ost_end=-1;
+ );
+ ost_guard=0; ost_expected=ost_limit;
+) : (ost_sounding ? ost_release(0); ost_wait=ost_running;);
+last_ost_play=play_state;
+while(midirecv(offset,msg,packed)) (
+ ost_until(offset);
+ flush_until(offset); arp_until(offset-1);
+ ost_running && ost_deadline>=0 && clock+offset>=ost_deadline ? (memcpy(ost_latched,ost_capture,128); ost_deadline=-1;);
+ kind=msg&240; ch=msg&15; d1=packed&127; d2=(packed>>8)&127; k=ch*128+d1;
+ // Native recording can replay the same held attack at offset zero on
+ // consecutive audio blocks immediately after the pre-roll boundary.
+ l_boundary_duplicate=0;
+ kind==144 && d2>0 ? (
+  l_state==1 && slider49 && (play_state&4) && offset==0 ? (
+   l_boundary_duplicate=l_boundary_attack_block[k]>0 &&
+    l_boundary_attack_block[k]==l_input_block-1 && l_boundary_attack_velocity[k]==d2;
+   l_boundary_duplicate || abs(l_phase)<=l_bps*0.5+0.000000001 ? (
+    l_boundary_attack_block[k]=l_input_block;
+    l_boundary_attack_velocity[k]=d2;
+   ) : l_boundary_attack_block[k]=0;
+  ) : l_boundary_attack_block[k]=0;
+ ) : (kind==128 || kind==144) ? l_boundary_attack_block[k]=0;
+ kind==144 && d2==0 ? (kind=128; msg=128+ch;);
+ native_silent ? 0 :
+ l_boundary_duplicate ? 0 :
+ inputfilter>0 && ch!=inputfilter-1 ? 0 :
+ // Keep lead, mapped, and split-zone notes chromatic. Filter chord triggers only.
+ kind==144 && d2>0 && slider38>=10 && white_degree(d1)<0 &&
+ !mapmode && !(slider13==2 && d1>=slider14) &&
+ !(arp_enabled && seq_scale_on && global_ch<0 && !seq_locked) &&
+ (!cl_active || cl_root<0) && !(ost_running && lock_active) ? 0 :
+ stepcc && kind==176 && d1==stepcc ? (d2>=64 && !stepheld ? (j=1;loop(128,scene_request==0 && scenevalid[(sceneidx+j)%128]?scene_request=(sceneidx+j)%128+1;j+=1;););stepheld=d2>=64;) :
+ scenecc && kind==176 && d1==scenecc ? (scenevalid[d2]?scene_request=d2+1;) :
+ (kind==128 || (kind==144 && d2==0)) && global_counts[k]>0 ? global_off(k,offset) :
+ cl_active && cl_root<0 && kind==144 && d2>0 ? (cl_root=d1;cl_velocity=d2;cl_play(offset);) :
+ global_ch>=0 && kind==144 && d2>0 ? global_note(k,d1,d2,offset) :
+ // Release only live notes from the source channel. A raw CC123 would cut loop-owned notes too.
+ global_ch>=0 && kind==176 && d1==123 ? global_release_inputs(offset,ch*128,128) :
+ global_ch>=0 && kind==176 && d1==7 ? (iso_send(offset,176+global_ch,7+256*d2);) :
+ global_ch>=0 && (kind==176 || kind==208 || kind==224 || kind==160) ? (kind==176 && (d1==0 || d1==32 || d1==120) ? 0 : iso_send(offset,kind+global_ch,packed);) :
+ ctlmode && kind==176 && d1!=0 && d1!=32 && d1!=120 && d1!=123 ? (
+ c=0;loop(16, (slider4&(1<<c)) ? (b=mapcfg+c*12; b[5]==d1 && b[6]!=0 && b[6]!=32 && b[6]<120 ? (cv=d2/127; b[9]==2 ? cv=cv*cv : b[9]==3 ? cv=sqrt(cv); cv=floor(b[7]+(b[8]-b[7])*cv+0.5);live_send(offset,176+c,b[6]+256*cv);) : live_send(offset,176+c,packed););j=0;loop(3,rb=ctlrules+c*48+j*6; (slider4&(1<<c)) && rb[0]==d1+1 ? (cv=floor(rb[3]+(rb[4]-rb[3])*d2/127+0.5);rb[1]==0?live_send(offset,176+c,rb[2]+256*cv):rb[1]==1?live_send(offset,208+c,cv):live_send(offset,224+c,256*cv););j+=1;);c+=1;);
+ ) : mapmode && kind==144 && d2>0 ? (
+ n=counts[k];n<64 ? (c=0;loop(16,slot=queue+k*1024+n*16+c;slot[0]=-1;due[slot-queue]=-1;b=mapcfg+c*12;q=d1+b[4]+(mapmode==2?custompitch[d1*16+c]:0);
+ (slider4&(1<<c)) && !reserved[c] && q>=0 && q<=127 && d1>=b[0] && d1<=b[1] && d2>=b[2] && d2<=b[3] && (mapmode==1 || (mapkeys[d1]&(1<<c))) ? (tuneon ? (bend=max(0,min(16383,8192+floor(tuning[c]*8192/200)));live_send(offset,224+c,(bend&127)+256*(bend>>7)););schedule_on(slot,c,q,d2,offset,0););c+=1;);counts[k]+=1;down[k]+=1;totaldown+=1;received+=1;);
+ ) : cl_active && (kind==144 || kind==128) ? (
+  kind==144 && d2>0 ? (cl_root<0 ? (cl_root=d1;cl_velocity=d2;cl_play(offset);) : (emit_on(cl_solo,d1,d2,offset);cl_solo_refs[d1]+=1;)) : cl_solo_refs[d1]>0 ? (emit_off(cl_solo,d1,offset);cl_solo_refs[d1]-=1;);
+ ) : cl_active && (kind==176 || kind==208 || kind==224 || kind==160) ? (kind==176 && (d1==0 || d1==32) ? 0 : live_send(offset,kind+cl_solo,packed);)
+ : ost_running && lock_active && (kind==144 || kind==128) ? (
+ kind==144 && d2>0 ? (solo_refs[d1]==0 ? live_send(offset,144+solo_ch,d1+256*d2); solo_refs[d1]+=1;) : solo_refs[d1]>0 ? (solo_refs[d1]-=1; solo_refs[d1]==0 ? live_send(offset,128+solo_ch,d1););
+ ) : ost_running && (kind==144 || kind==128) ? (
+ kind==144 && d2>0 ? (
+ ost_keys[d1]+=1;
+ slider21 ? (
+  ost_deadline<0 ? (memcpy(ost_capture,ost_keys,128););
+  ost_capture[d1]=1;
+  ost_deadline=clock+offset+floor(srate*0.120);
+ );
+ ) : ost_keys[d1]=max(0,ost_keys[d1]-1);
+ ) : seq_locked && (kind==144 || kind==128) ? (
+ kind==144 && d2>0 ? (emit_on(seq_solo_ch,d1,d2,offset);seq_solo_refs[d1]+=1;) : seq_solo_refs[d1]>0 ? (emit_off(seq_solo_ch,d1,offset);seq_solo_refs[d1]-=1;);
+ ) : seq_locked && (kind==176 || kind==208 || kind==224 || kind==160) ? (kind==176 && (d1==0 || d1==32) ? 0 : live_send(offset,kind+seq_solo_ch,packed);)
+ : arp_enabled && slider36 && kind==176 && (d1==120 || d1==123) ? (
+ // Controller all-notes-off must not silence generated held notes. Explicit PANIC remains available.
+ memset(arp_physical,0,128); arp_pressed=0;
+ ) : arp_enabled && (kind==144 || kind==128) ? (
+ kind==144 && d2>0 ? (
+ slider36 && arp_pressed==0 ? (arp_off(offset);arp_step=0;);
+ arp_pressed==0 ? (memset(arp_last_chord,0,128);); arp_last_chord[d1]=1; arp_physical[d1]+=1; arp_pressed+=1;
+ arp_physical[d1]==1 ? (arp_order[d1]=arp_seq;arp_seq+=1;);
+ arp_keys[d1]=arp_hold_prev?1:arp_physical[d1];arp_vel[d1]=d2;
+ ) : (
+ arp_physical[d1]>0 ? (arp_physical[d1]-=1;arp_pressed=max(0,arp_pressed-1););
+ !slider36 ? (arp_keys[d1]=arp_physical[d1]; !arp_pressed?(arp_off(offset);arp_step=0;););
+ );
+ ) : !ost_running && !arp_enabled && kind==176 && d1==123 ? (
+ i=ch*128; loop(128,loop(counts[i],release_input(i,offset););i+=1;);
+ ) : kind==144 && d2>0 ? (
+ slider38 ? (cl_root=d1;cl_velocity=d2;) : cl_root=-1;
+ n=counts[k]; n<64 ? (
+ !eligible(active,0) ? (choose(); used=0; memset(seen,0,128););
+ !slider7 ? (
+ slider13==1 ? (totaldown==0 && used>0 ? (choose(); used=0;);) :
+ slider2==0 ? (used>=slider1 ? (choose(); used=0;);) : (seen[d1] ? (choose(); used=0; memset(seen,0,128);); seen[d1]=1;);
+ );
+ base=active; v=0; mask=0; cursor=base; cluster=!slider38 && slider8==6 && !(slider13==2 && d1>=slider14); voices=slider38>=10 ? chord_prepare(d1,7,0,slider10,slider11)
+  : slider38 ? 4 : cluster ? 16 : slider8;
+ slider13==2 && d1>=slider14 ? voices=1;
+ avail=0; c=0; loop(16,eligible(c,0)?avail+=1; c+=1;); cluster ? voices=avail;
+ (slider9==6 || slider9==7) && voices>1 ? random_harmony(d1,slider10,slider11);
+ loop(16, slot=queue+k*1024+n*16+v; slot[0]=-1; due[slot-queue]=-1;
+ v<voices && base>=0 ? (
+ q=slider38>=10 && slider13==2 && d1>=slider14 ? d1 : slider38?chord_pitch(d1,v,slider10):(slider9==6 || slider9==7) && v>0 ? (v<=random_n ? random_pool[v-1] : cluster ? d1 : -1) : pitch_for(d1,v,slider10,slider11);
+ cluster && (q<0 || q>127) ? q=d1;
+ c=chord_channel(base,cursor,mask,v,cluster,d1);
+ c>=0 && q>=0 && q<=127 ? (schedule_on(slot,c,q,slider38 && voices>1?dynamic_velocity(d2):d2,offset,cluster ? floor(v*slider20*srate/1000/max(1,voices-1)+0.5) : 0); mask|=1<<c; cursor=c;);
+ ); v+=1;);
+
+ !slider7 && (slider12%2) && slider1==1 && slider2==0 && slider13==0 ? active=cursor;
+ slider9==25 ? tone_pos=(tone_pos+1)%12; counts[k]+=1; down[k]+=1; totaldown+=1; used+=1; received+=1;
+ );
+ ) : (kind==128 || (kind==144 && d2==0)) ? (
+ release_input(k,offset);
+ ) : (kind==192 || (kind==176 && (d1==0 || d1==32))) ? 0 : (kind==176 || kind==208 || kind==224 || kind==160) && ost_running && lock_active ? live_send(offset,kind+solo_ch,packed) : (kind==176 || kind==208 || kind==224) ? (c=0; loop(16, kind==176 && d1==11 ? (expr[c]=d2; reserved[c] ? (ev=floor(d2*slider16/100+0.5); live_send(offset,kind+c,11+256*ev); last_expr[c]=ev;) : live_send(offset,kind+c,packed);) : live_send(offset,kind+c,packed); c+=1;);) : kind!=160 ? live_send(offset,msg,packed);
+);
+ost_until(samplesblock); arp_until(samplesblock-1); flush_until(samplesblock-1); clock+=samplesblock;
+
+
+loop_capture_boundary(samplesblock-1);
+loop_until(samplesblock);
+l_render=0;
+l_tail_capture && l_open==0 ? (
+ l_tail_capture=0; l_cmd_dirty=1;
+);
+l_state>0 && (!slider49 || l_host) ? (
+ l_phase+=l_delta;
+ l_phase>=l_length ? (
+  l_phase-=l_length; l_cycle+=1;
+  l_state==1 ? (
+   // Finish observing the performed releases, even when a key or pedal
+   // crosses the first boundary. Unpaired attacks wait for their release.
+   l_state=2; l_tail_capture=l_open>0; l_epoch=l_length;
+   l_queued=0;
+   l_boundary_samples=samplesblock-l_phase/l_bps;
+   l_reverse=slider50; l_speed=slider51; l_rate=2^(l_speed-1);
+   l_bps=l_hostbps*(l_tail_capture?1:l_rate);
+   l_phase=(samplesblock-l_boundary_samples)*l_bps;
+   l_play_n=l_n; loop_refresh(); l_render_cycle=l_cycle;
+   l_phase>0 ? loop_segment(0,l_phase,l_boundary_samples);
+   slider49 ? (gmem[21]=l_anchor+l_length; gmem[22]+=1;);
+  ) : l_state==3 || l_tail_capture ? (
+   l_epoch+=l_length;
+   l_state==3 && l_open==0 ? l_dub_play=l_n;
+  );
+ );
+);
+
+perf_active ? (gmem[34]=max(0,beat_position+samplesblock*max(1,tempo)/(60*srate)-perf_start);gmem[32]=perf_n;);
+@gfx 760 930
+
+function ui_band(src,h) (ui_bands[ui_n*3]=src;ui_bands[ui_n*3+1]=h;ui_bands[ui_n*3+2]=ui_height;ui_n+=1;ui_height+=h+10;);
+function ui_to_screen(y) local(i,r,b) (i=0;r=-1;loop(ui_n,b=ui_bands+i*3;y>=b[0]&&y<b[0]+b[1]?r=b[2]+y-b[0];i+=1;);r;);
+function ui_from_screen(y) local(i,r,b) (i=0;r=-1;loop(ui_n,b=ui_bands+i*3;y>=b[2]&&y<b[2]+b[1]?r=b[0]+y-b[2];i+=1;);r;);
+function ui_menu(items) local(lx,ly,result) (
+ lx=gfx_x;ly=gfx_y;gfx_dest=-1;gfx_x=ui_ox+ui_mx*ui_scale;gfx_y=ui_oy+ui_rawy*ui_scale;
+ result=gfx_showmenu(items);gfx_dest=1;gfx_x=lx;gfx_y=ly;result;
+);
+function picknum(lo,hi) local(j,r) (#extra_menu="";j=lo;loop(hi-lo+1,sprintf(#extra_item,"%d",j);j>lo?strcat(#extra_menu,"|");strcat(#extra_menu,#extra_item);j+=1;);gfx_x=ui_mx;gfx_y=ui_my;r=ui_menu(#extra_menu);r>0?lo+r-1:-999;);
+function ui_color(section) (
+ section==1 ? gfx_set(0.54,0.91,0.66,1) :
+ section==2 ? gfx_set(0.52,0.78,1,1) :
+ section==3 ? gfx_set(0.81,0.67,0.99,1) :
+ section==4 ? gfx_set(1,0.86,0.45,1) :
+ section==5 ? gfx_set(0.98,0.69,0.65,1) : section==6 ? gfx_set(0.68,0.91,0.89,1) : section==7 ? gfx_set(0.95,0.76,0.58,1) : gfx_set(0.82,0.87,0.93,1);
+);
+function ui_surface(section,enabled) local(level) (
+ ui_color(section);
+ level=enabled?0.38:0.22;
+ gfx_set(gfx_r*level,gfx_g*level,gfx_b*level,1);
+);
+function ui_button(x,y,w,h) local(rr,gg,bb) (
+ rr=gfx_r;gg=gfx_g;bb=gfx_b;gfx_rect(x,y,w,h);
+ gfx_set(min(1,rr+0.12),min(1,gg+0.12),min(1,bb+0.12),1);gfx_roundrect(x,y,w,h,4,1);gfx_set(rr,gg,bb,1);
+);
+
+function harmony_button(x,y,w,caption,value) (
+ ui_surface(1,0);ui_button(x,y,w,28);ui_color(1);
+ gfx_x=x+8;gfx_y=y+6;gfx_printf("%s%s v",caption,value);
+ gclick && ui_mx>=x && ui_mx<x+w && ui_my>=y && ui_my<y+28;
+);
+function key_name(i) (
+ i==0 ? "C" : i==1 ? "C#" : i==2 ? "D" : i==3 ? "Eb" : i==4 ? "E" : i==5 ? "F" : i==6 ? "F#" : i==7 ? "G" : i==8 ? "Ab" : i==9 ? "A" : i==10 ? "Bb" : "B";
+);
+function scale_name(i) (
+ i==0 ? "Major" : i==1 ? "Natural Minor" : i==2 ? "Harmonic Minor" : i==3 ? "Melodic Minor" : i==4 ? "Dorian" : i==5 ? "Phrygian" : i==6 ? "Lydian" : i==7 ? "Mixolydian" : i==8 ? "Locrian" : "Harmonic Major";
+);
+function harmony_mode(i) (
+ i==0 ? "Chords Off" : i==1 ? "Static Chords" : i==2 ? "Diatonic Chords" : i==3 ? "Barry Harris" : "Legacy";
+);
+function harmony_static(i) (
+ i==0 ? "Major" : i==1 ? "Minor" : i==2 ? "Diminished" : i==3 ? "Augmented" : i==4 ? "Major 6" : i==5 ? "Minor 6" : i==6 ? "Dominant 7" : i==7 ? "Major 7" : i==8 ? "Minor 7" : i==9 ? "Minor-major 7" : i==10 ? "Half-diminished 7" : i==11 ? "Diminished 7" : i==12 ? "Dominant 9" : i==13 ? "Major 9" : i==14 ? "Minor 9" : i==15 ? "Dominant 11" : i==16 ? "Major 11" : i==17 ? "Minor 11" : i==18 ? "Dominant 13" : i==19 ? "Major 13" : i==20 ? "Minor 13" : i==21 ? "7 b9" : i==22 ? "7 #9" : i==23 ? "7 #11" : i==24 ? "7 b13" : i==25 ? "7 b5" : i==26 ? "7 #5" : i==27 ? "7 b9 b13" : i==28 ? "7 #9 #11" : i==29 ? "Major 7 #11" : i==30 ? "6/9" : i==31 ? "Sus4" : "7 sus4";
+);
+function harmony_legacy(i) (
+ i==0 ? "Major" : i==1 ? "Dorian" : i==2 ? "Harmonic minor" : i==3 ? "Altered" : i==4 ? "Barry Harris major 6/dim" : i==5 ? "Barry Harris minor 6/dim" : i==6 ? "Major drop 2" : i==7 ? "Dorian drop 2" : "Diminished";
+);
+function harmony_harris(i) (
+ i==0 ? "Major 6 Diminished" : i==1 ? "Minor 6 Diminished" : i==2 ? "Dominant 7 Diminished" : "Dominant 7 Flat 5 Diminished";
+);
+function harmony_diatonic(i) (
+ i==0 ? "Triads" : i==1 ? "Sevenths" : i==2 ? "Ninths" : i==3 ? "Elevenths" : "Thirteenths";
+);
+function harmony_inversion(i) (
+ i==0 ? "Root" : i==1 ? "1st" : i==2 ? "2nd" : i==3 ? "3rd" : i==4 ? "4th" : i==5 ? "5th" : "6th";
+);
+
+function ui_accent() (gfx_set(0.51,0.92,0.90,1););
+function ui_primary(x,y,w,h,strong) (
+ strong ? gfx_set(0.12,0.37,0.39,1) : gfx_set(0.09,0.23,0.27,1);
+ ui_button(x,y,w,h);
+ ui_accent(); gfx_rect(x,y,2,h);
+);
+function ui_record() (gfx_set(1,0.38,0.42,1););
+function ui_knob(x,y,r) local(j,t,k) (
+ gfx_set(0.015,0.02,0.03,1);gfx_circle(x,y+3,r+2,1,1);
+ j=0;loop(r, t=j/r;gfx_set(0.12+0.30*t,0.16+0.30*t,0.22+0.30*t,1);gfx_circle(x,y-1,r-j,1,1);j+=1;);
+ gfx_set(0.09,0.12,0.17,1);gfx_circle(x,y,r*0.70,1,1);
+ gfx_set(0.24,0.31,0.39,1);gfx_circle(x,y-1,r*0.65,1,1);
+ ui_color(knob_tint);gfx_arc(x,y,r-2,-2.35,2.35,1);
+);
+
+ui_bands=434300;ui_n=0;ui_height=0;
+ui_band(532,38);ui_band(0,210);
+ui_matrix ? (ui_band(850,48);ui_band(210,215);ui_band(425,62);) : (
+ ui_page==1 ? ui_band(490,42);
+ (ui_page==2||ui_page==3) ? (ui_band(570,44);ui_band(614,36);ui_band(650,ui_page==2?94:60);) : ui_band(570,ui_page==1?168:140);
+ ui_page==3?ui_band(710,34);
+ (ui_page==1||ui_page==2)?ui_band(744,34);
+ (ui_page==1||ui_page==2||ui_page==3)?ui_band(778,34);
+ (ui_page==1||ui_page==4)?ui_band(812,38);
+ ui_page==0?ui_band(890,40);
+ ui_page==0 ? ui_band(850,40) : ui_band(425,62);
+);
+// Common scale and fixed header across all pages; distribute spare space below it.
+ui_height-=10;
+ui_scale=max(0.001,min(gfx_w/760,gfx_h/(ui_page==1 && !ui_matrix?max(650,ui_height-10):650)));
+ui_gap=max(0,(gfx_h/ui_scale-ui_height)/max(1,ui_n-2));
+ui_i=1;loop(ui_n-1,ui_bands[ui_i*3+2]+=-10+max(0,ui_i-1)*ui_gap;ui_i+=1;);
+ui_ox=(gfx_w-760*ui_scale)/2;ui_oy=0;
+ui_mx=(mouse_x-ui_ox)/ui_scale;ui_rawy=(mouse_y-ui_oy)/ui_scale;ui_my=ui_from_screen(ui_rawy);
+gfx_setimgdim(1,760,930); gfx_dest=1;
+
+!(mouse_cap&1) && vdrag ? vdrag=0;
+ vdrag ? (vvnew=max(0,min(100,vvalue+floor(vstart-ui_rawy)));vvnew!=slider41?(mixer_change(41,vvnew);););
+ bgrow=0;loop(930,gfx_set(0.035+0.025*(1-bgrow/930),0.05+0.025*(1-bgrow/930),0.075+0.035*(1-bgrow/930),1);gfx_rect(0,bgrow,760,1);bgrow+=1;);
+gfx_set(0.48,0.84,0.95,1); gfx_rect(12,12,736,2);
+gfx_setfont(1,"Avenir Next",23,'b'); gfx_x=190; gfx_y=24; gfx_drawstr("Frank Mappa");
+gfx_setfont(1,"Avenir Next",12); gfx_set(0.62,0.72,0.80,1); gfx_x=192; gfx_y=55; gfx_drawstr("5.6.4");
+gfx_set(0.15,0.15,0.16,1); gfx_rect(18,25,150,180);
+// Original geometric side profile and nostril, drawn from coordinates.
+gfx_set(0.08,0.14,0.19,1);gfx_circle(93,115,56,1,1);
+gfx_set(0.48,0.84,0.95,1);
+gfx_triangle(75,70,116,124,65,124);
+gfx_triangle(116,124,107,140,65,124);
+gfx_set(0.08,0.14,0.19,1);gfx_circle(94,126,7,1,1);
+gfx_set(0.30,0.61,0.65,1);gfx_line(65,125,70,146,1);gfx_line(70,146,88,151,1);
+gclick=(mouse_cap&1) && !(lastmouse&1) && ui_mx>=0 && ui_mx<760 && ui_my>=0 && ui_my<930;
+// Dispatch looper buttons before any other widget can consume the click.
+!ui_matrix && ui_page==4 && gclick && ui_my>=603 && ui_my<636 && ui_mx>=20 && ui_mx<736 ? (
+ ui_loop_button=floor((ui_mx-20)/103)+1;
+ (ui_mx-20)-floor((ui_mx-20)/103)*103<98 && ui_loop_button>=1 && ui_loop_button<=7 ? (
+  request_loop_button(ui_loop_button,0);
+  gclick=0;
+ );
+);
+// Documentation button in the unused title-row space.
+gfx_set(0.38,0.42,0.46,1); ui_button(550,24,90,26); gfx_set(0.84,0.85,0.86,1);
+gfx_setfont(1,"Avenir Next",15); gfx_x=562; gfx_y=30; gfx_drawstr("MANUAL");
+gclick && ui_mx>=550 && ui_mx<640 && ui_my>=24 && ui_my<50 ? (
+ gmem[2]==1 ? (gmem[10]+=1;) : (gfx_x=550; gfx_y=50; ui_menu("Start 5.6.4 recording helper from Actions to open manual"););
+);
+gfx_setfont(1,"Avenir Next",15,'b');ui_color(0);gfx_x=425;gfx_y=30;
+gmem[2]==1?gfx_printf("MEASURE %d",gmem[40]):gfx_drawstr("MEASURE --");
+gfx_setfont(1,"Avenir Next",13);gfx_x=550;gfx_y=59;
+gmem[2]==1 ? (ui_color(1);gfx_drawstr("HELPER CONNECTED");) : (ui_color(5);gfx_drawstr("HELPER OFFLINE"););
+// Native host transport, separate from internal loop controls.
+gfx_setfont(1,"Avenir Next",12,'b');
+tr_i=0;loop(7,
+ tr_x=210+tr_i*31;tr_y=78;tr_r=tr_i==2||tr_i==3?13:10;
+ tr_state=play_state;
+ tr_on=tr_i==2?(tr_state&4):tr_i==3?(tr_state&1):tr_i==4?(gmem[2]==1 && gmem[55]):tr_i==6?(tr_state&2):0;
+ gfx_set(0.08,0.09,0.11,1);gfx_circle(tr_x,tr_y,tr_r+2,1,1);
+ tr_i==2 ? gfx_set(tr_on?1:0.65,0.12,0.15,1) : tr_i==3 ? gfx_set(tr_on?0.35:0.65,tr_on?0.85:0.68,tr_on?0.45:0.72,1) : gfx_set(tr_on?0.28:0.25,tr_on?0.65:0.28,tr_on?0.35:0.32,1);
+ gfx_circle(tr_x,tr_y,tr_r,1,1);gfx_set(0.95,0.95,0.95,1);
+ tr_i==0?(gfx_rect(tr_x-6,tr_y-5,2,10);gfx_triangle(tr_x+5,tr_y-5,tr_x-3,tr_y,tr_x+5,tr_y+5);):tr_i==1?(gfx_rect(tr_x+4,tr_y-5,2,10);gfx_triangle(tr_x-5,tr_y-5,tr_x+3,tr_y,tr_x-5,tr_y+5);):tr_i==2?gfx_circle(tr_x,tr_y,5,1,1):tr_i==3?gfx_triangle(tr_x-4,tr_y-6,tr_x+6,tr_y,tr_x-4,tr_y+6):tr_i==4?(gfx_line(tr_x-6,tr_y-4,tr_x+5,tr_y-4,1);gfx_line(tr_x-6,tr_y-4,tr_x-6,tr_y+1,1);gfx_triangle(tr_x+7,tr_y-4,tr_x+2,tr_y-7,tr_x+2,tr_y-1);gfx_line(tr_x+6,tr_y+4,tr_x-5,tr_y+4,1);gfx_line(tr_x+6,tr_y+4,tr_x+6,tr_y-1,1);gfx_triangle(tr_x-7,tr_y+4,tr_x-2,tr_y+1,tr_x-2,tr_y+7);):tr_i==5?gfx_rect(tr_x-5,tr_y-5,10,10): (gfx_rect(tr_x-5,tr_y-5,3,10);gfx_rect(tr_x+2,tr_y-5,3,10););
+ gclick && abs(ui_mx-tr_x)<=tr_r && abs(ui_my-tr_y)<=tr_r ? (gmem[2]==1?(gmem[52]=tr_i+1;gmem[53]+=1;):ui_menu("Start matching recording helper first");gclick=0;);
+ tr_i+=1;
+);
+solo_button_x=570;
+solo_button_y=73;
+solo_button_h=19;
+slider24>0?gfx_set(0.12,0.62,0.25,1):gfx_set(0.025,0.025,0.025,1);ui_matrix && slider24==0 ? gfx_set(0.24,0.30,0.36,1);
+ui_button(solo_button_x,solo_button_y,170,solo_button_h);
+ui_color(0);
+gfx_setfont(1,"Avenir Next",12,98);
+gfx_x=solo_button_x;gfx_y=solo_button_y;
+gfx_drawstr(slider24>0?"SOLO ON":"SOLO OFF",5,solo_button_x+170,solo_button_y+solo_button_h);
+gclick && ui_mx>=solo_button_x && ui_mx<solo_button_x+170 && ui_my>=solo_button_y && ui_my<solo_button_y+solo_button_h ? (global_solo_toggle();gclick=0;);
+auto_x=418;
+ui_surface(5,gmem[2]==1 && gmem[8]==1);ui_button(auto_x,solo_button_y,145,solo_button_h);ui_color(5);
+gfx_x=auto_x;gfx_y=solo_button_y;gfx_drawstr(gmem[2]==1 && gmem[8]==1?"AUTO REC ON":"AUTO REC OFF",5,auto_x+145,solo_button_y+solo_button_h);
+gclick && ui_mx>=auto_x && ui_mx<auto_x+145 && ui_my>=solo_button_y && ui_my<solo_button_y+solo_button_h ? (
+ gmem[2]==1 ? gmem[58]+=1 : ui_menu("Start the Frank Mappa 5.6.4 recording helper first");
+ gclick=0;
+);
+!ui_matrix ? (
+ui_page==1 ? (
+gfx_set(0.16,0.17,0.18,1); ui_button(190,94,552,111);
+gfx_set(0.48,0.84,0.95,1); gfx_x=205; gfx_y=102; gfx_drawstr("NOTES / INSTRUMENT");
+gfx_set(0.04,0.04,0.04,1); gfx_circle(278,155,32,1);
+knob_tint=4;ui_knob(278,155,27);
+gfx_set(0.95,0.77,0.30,1);
+ga=-2.35+4.7*(slider1-1)/127;
+gfx_line(278,155,278+23*sin(ga),155-23*cos(ga),1);
+gfx_set(0.025,0.045,0.035,1); gfx_rect(198,128,42,43); gfx_set(0.48,0.88,0.94,1); gfx_setfont(1,"Avenir Next",19); gfx_x=201; gfx_y=139; gfx_printf("%d",slider1); gfx_setfont(1,"Avenir Next",15);
+gfx_x=210; gfx_y=180; gfx_drawstr("-"); gfx_x=307; gfx_y=180; gfx_drawstr("+");
+gclick && ui_my>=174 && ui_my<205 && ui_mx>=195 && ui_mx<240 ? (slider1=max(1,slider1-1);sliderchange(1);slider_automate(slider1););
+gclick && ui_my>=174 && ui_my<205 && ui_mx>=290 && ui_mx<330 ? (slider1=min(128,slider1+1);sliderchange(1);slider_automate(slider1););
+gclick && ui_mx>=250 && ui_mx<=306 && ui_my>=126 && ui_my<=182 ? (gdrag=1;gstart=ui_rawy;gvalue=slider1;);
+!(mouse_cap&1) && gdrag ? (gdrag=0;slider_automate(slider1,1););
+gdrag ? (nv=max(1,min(128,gvalue+floor((gstart-ui_rawy)/3)));nv!=slider1 ? (slider1=nv;slider_automate(slider1);););
+gfx_set(0.48,0.84,0.95,1); gfx_x=350; gfx_y=104; gfx_drawstr("TRIGGER");
+gfx_set(0.19,0.23,0.28,1); ui_button(350,126,174,30);
+gfx_set(0.95,0.9,0.75,1); gfx_x=360; gfx_y=134;
+slider2==0 ? gfx_drawstr("NOTE COUNT") : gfx_drawstr("REPEATED PITCH");
+gclick && ui_mx>=350 && ui_mx<524 && ui_my>=126 && ui_my<156 ? (slider2=1-slider2;sliderchange(2);slider_automate(slider2);slider_automate(slider2,1););
+gfx_set(0.48,0.84,0.95,1); gfx_x=550; gfx_y=104; gfx_drawstr("ORDER");
+gfx_set(0.19,0.23,0.28,1); ui_button(550,126,174,30);
+gfx_set(0.95,0.9,0.75,1); gfx_x=560; gfx_y=134;
+slider3==0 ? gfx_drawstr("SEQUENTIAL") : gfx_drawstr("RANDOM");
+gclick && ui_mx>=550 && ui_mx<724 && ui_my>=126 && ui_my<156 ? (slider3=1-slider3;sliderchange(4);slider_automate(slider3);slider_automate(slider3,1););
+gfx_set(0.32,0.23,0.13,1); ui_button(550,165,174,29);
+gfx_set(0.97,0.88,0.78,1); gfx_x=604; gfx_y=173; gfx_drawstr("PANIC");
+gclick && ui_mx>=550 && ui_mx<724 && ui_my>=165 && ui_my<194 ? (slider5=1;);
+) : (
+ ui_surface(0,0);ui_button(550,165,174,29);ui_color(0);gfx_x=604;gfx_y=173;gfx_drawstr("PANIC");
+ gclick&&ui_mx>=550&&ui_mx<724&&ui_my>=165&&ui_my<194?(slider5=1;);
+);
+);
+gfx_set(0.48,0.84,0.95,1); gfx_x=20; gfx_y=218; gfx_drawstr("MIDI CHANNEL MATRIX");
+ui_matrix ? (
+ slider24>0 ? gfx_set(0.12,0.62,0.25,1) : gfx_set(0.24,0.30,0.36,1);
+ ui_button(570,213,170,24);
+ ui_color(0);
+ gfx_setfont(1,"Avenir Next",12,98); gfx_x=570; gfx_y=213;
+ gfx_drawstr(slider24>0?"SOLO ON":"SOLO OFF",5,740,237);
+ gclick && ui_mx>=570 && ui_mx<740 && ui_my>=213 && ui_my<237 ? (
+  global_solo_toggle();
+  gclick=0;
+ );
+);
+gi=0; #hoverpatch=""; #hoverinstrument="";
+loop(16,
+  gx=20+(gi%8)*91; gy=240+floor(gi/8)*61;
+  genabled=slider4 & (1<<gi);
+  gfx_set(0.24,0.30,0.36,1); ui_button(gx,gy,87,57);
+  genabled ? gfx_set(0.72,0.49,0.12,1) : gfx_set(0.28,0.28,0.28,1);
+  (gi==active && genabled) ? gfx_set(1,0.88,0.32,1);
+  gfx_rect(gx+5,gy+53,77,2); reserved[gi] ? (gfx_set(0.2,0.8,0.9,1); gfx_circle(gx+8,gy+6,3,1););
+  gfx_set(0.95,0.93,0.85,1); gfx_setfont(1,"Avenir Next",10); gfx_x=gx+69; gfx_y=gy+1; gfx_printf("%02d",gi+1);
+  #tracklabel=""; labelidx=0; labelbase=100+gi*64;
+  gmem[2]==1 && gmem[9]==1 ? (loop(63, labelchar=gmem[labelbase+labelidx]; labelchar>0 ? (str_setchar(#tracklabel,labelidx,labelchar); labelidx+=1;);););
+  strlen(#tracklabel)==0 ? sprintf(#tracklabel,"CH %02d",gi+1);
+  #instrumentlabel=""; instidx=0; instbase=1124+gi*48;
+  gmem[2]==1 && gmem[9]==1 ? (loop(47, instchar=gmem[instbase+instidx]; instchar>0 ? (str_setchar(#instrumentlabel,instidx,instchar); instidx+=1;);););
+  ui_mx>=gx && ui_mx<gx+87 && ui_my>=gy && ui_my<gy+57 ? (strcpy(#hoverpatch,#tracklabel); strcpy(#hoverinstrument,#instrumentlabel););
+  gfx_setfont(1,"Avenir Next",17,'b');
+  genabled ? gfx_set(1,0.98,0.90,1) : gfx_set(0.69,0.76,0.82,1);
+  gfx_measurestr(#tracklabel,labelw,labelh);
+  labelw<=79 ? (gfx_x=gx+4; gfx_y=gy+24; gfx_drawstr(#tracklabel,0,gx+85,gy+52);) : (
+    #lineone=""; #linetwo=""; splitpos=0; scanpos=0; lastspace=0;
+    loop(strlen(#tracklabel),
+      str_setchar(#lineone,scanpos,str_getchar(#tracklabel,scanpos));
+      gfx_measurestr(#lineone,labelw,labelh);
+      labelw<=79 ? (splitpos=scanpos+1; str_getchar(#tracklabel,scanpos)==32 ? lastspace=scanpos+1;);
+      scanpos+=1;
+    );
+    lastspace>0 ? splitpos=lastspace;
+    splitpos=max(1,splitpos); str_setlen(#lineone,splitpos);
+    scanpos=splitpos; str_getchar(#tracklabel,scanpos)==32 ? scanpos+=1;
+    suffixidx=0; loop(max(0,strlen(#tracklabel)-scanpos),str_setchar(#linetwo,suffixidx,str_getchar(#tracklabel,scanpos+suffixidx));suffixidx+=1;);
+    gfx_measurestr(#linetwo,labelw,labelh);
+    labelw>79 ? (while(labelw>62 && strlen(#linetwo)>1)(str_setlen(#linetwo,strlen(#linetwo)-1);gfx_measurestr(#linetwo,labelw,labelh););strcat(#linetwo,"..."););
+    gfx_x=gx+4; gfx_y=gy+13; gfx_drawstr(#lineone,0,gx+85,gy+32);
+    gfx_x=gx+4; gfx_y=gy+32; gfx_drawstr(#linetwo,0,gx+85,gy+52);
+  );
+  (slider24==gi+1) ? (gfx_set(0.25,0.95,0.45,1);gfx_rect(gx,gy,87,57,0);gfx_setfont(1,"Avenir Next",10);gfx_x=gx+16;gfx_y=gy+1;gfx_drawstr("SOLO"););
+  gclick && ui_mx>=gx && ui_mx<gx+87 && ui_my>=gy && ui_my<gy+57 ? (
+    slider24>0 ? (
+      genabled ? (solo_choice=gi+1; slider24=solo_choice; slider_automate(slider24); slider_automate(slider24,1););
+    ) : (
+      gmask=genabled ? slider4-(1<<gi) : slider4+(1<<gi);
+      gmask>0 && gmask!=slider4 ? (slider4=gmask;sliderchange(8);slider_automate(slider4);slider_automate(slider4,1););
+    );
+  );
+  gi+=1;
+);
+gfx_set(0.025,0.045,0.035,1); gfx_rect(20,365,720,55);
+gfx_set(0.48,0.88,0.94,1); gfx_setfont(1,"Avenir Next",17); gfx_x=34; gfx_y=383;
+strlen(#hoverpatch)>0 ? (
+ gfx_setfont(1,"Avenir Next",20,'b'); gfx_x=34; gfx_y=368; gfx_drawstr(#hoverpatch,0,700,394);
+ gfx_setfont(1,"Avenir Next",12); gfx_x=34; gfx_y=394; gfx_drawstr(#hoverinstrument,0,700,414);
+) : gfx_printf("OUT %02d     GROUP %03d     MIDI NOTES %d",active+1,used,received);
+received!=glastreceived ? (gflash=8;glastreceived=received;);
+gflash>0 ? (gfx_set(0.5,1,0.4,1);gflash-=1;) : gfx_set(0.15,0.25,0.15,1);
+gfx_circle(716,392,8,1);
+
+
+!ui_matrix && ui_page==1 ? (
+gfx_setfont(1,"Avenir Next",15);
+ui_surface(1,slider6); ui_button(20,490,165,32);
+
+ui_surface(1,0); ui_button(370,490,165,32); ui_button(545,490,195,32);
+ui_color(1); gfx_x=32; gfx_y=498; gfx_printf("HOLD %s",slider6?"ON":"OFF");  ui_color(1); gfx_x=382; gfx_y=498; slider8==6 ? gfx_drawstr("CLUSTER") : gfx_printf("VOICES %d",slider8); gfx_x=510; gfx_y=498; gfx_drawstr("v"); gfx_x=557; gfx_y=498; gfx_printf("%s",slider15?"BELOW":"ABOVE");
+gclick && ui_my>=490 && ui_my<522 && ((ui_mx>=20 && ui_mx<185)||(ui_mx>=370 && ui_mx<535)||(ui_mx>=545 && ui_mx<740)) ? (
+ ui_mx<185 ? (slider6=1-slider6;sliderchange(32);slider_automate(slider6);slider_automate(slider6,1);) : ui_mx<535 ? (gfx_x=ui_mx; gfx_y=ui_my; voice_sel=ui_menu("1 Voice|2 Voices|3 Voices|4 Voices|5 Voices|Cluster"); voice_sel>0 && voice_sel!=slider8 ? (slider8=voice_sel;sliderchange(128);slider_automate(slider8);slider_automate(slider8,1););) : (slider15=1-slider15;sliderchange(16384);slider_automate(slider15);slider_automate(slider15,1););
+);
+);
+ gfx_set(0.07,0.10,0.14,1);gfx_rect(20,425,720,62);
+ gfx_setfont(1,"Avenir Next",14); ui_color(0);gfx_x=27;gfx_y=428;gfx_drawstr("MIXER");
+ mi=0;loop(6,mx=100+mi*112; ms=mi==0?53:mi==1?41:mi==2?52:mi==3?45:mi==4?16:54;
+ mix_section=mi>=1&&mi<=3?mi+1:mi==4?1:0; ui_color(mix_section);gfx_x=mx-28;gfx_y=428;gfx_drawstr(mi==0?"SOLO":mi==1?"SEQUENCE":mi==2?"OSTINATO":mi==3?"LOOPER":mi==4?"HOLD":"MASTER");
+ knob_tint=mi==0?1:mi==1?2:mi==2?3:mi==3?4:mi==4?5:6;ui_knob(mx,460,17);ga=-2.35+4.7*slider(ms)/100;ui_color(mix_section);gfx_line(mx,460,mx+14*sin(ga),460-14*cos(ga),1);gfx_x=mx+22;gfx_y=454;gfx_printf("%d%%",slider(ms));
+ gclick&&ui_my>=442&&ui_my<485&&ui_mx>=mx-20&&ui_mx<mx+58?(mixdrag=ms;mixstart=ui_rawy;mixvalue=slider(ms);gclick=0;);mi+=1;);
+ mixdrag>0 ? (
+  !(mouse_cap&1) ? mixdrag=0 : (
+   nv=max(mixdrag>=53?1:0,min(100,floor(mixvalue+mixstart-ui_rawy)));
+   nv!=slider(mixdrag) ? mixer_change(mixdrag,nv);
+  );
+ );
+ !ui_matrix && ui_page==1 ? (
+ gfx_set(0.19,0.23,0.28,1); ui_button(350,166,174,28); gfx_set(1,0.95,0.8,1); gfx_x=358; gfx_y=173; gfx_printf("SPREAD: %d ms",slider20);
+ gclick && ui_mx>=350 && ui_mx<524 && ui_my>=166 && ui_my<194 ? (csdrag=1; csstart=ui_rawy; csvalue=slider20;);
+ !(mouse_cap&1) && csdrag ? (csdrag=0; slider_automate(slider20,1);); csdrag ? (nv=max(0,min(100,csvalue+csstart-ui_rawy)); nv!=slider20 ? (slider20=nv; slider_automate(slider20);););
+
+
+);
+!ui_matrix && ui_page==0 ? (
+ gfx_setfont(1,"Avenir Next",15,'b'); ui_primary(190,110,552,32,1);
+ ui_accent(); gfx_x=205; gfx_y=118; gfx_drawstr(gmem[2]==1?"LOAD INSTRUMENTS  v":"LOAD INSTRUMENTS  v  (start helper in Actions)");
+ gclick && ui_my>=110 && ui_my<142 && ui_mx>=190 && ui_mx<742 ? (
+ gfx_x=ui_mx; gfx_y=ui_my;
+ mouse_cap&8 ? (
+ vendor=ui_menu(slider19 ? "SWAM|Arturia|Omnisphere|!Prepare for recording|Build Instrument Tracks|Set Instruments for Recording|Browse all instruments and patches" : "SWAM|Arturia|Omnisphere|Prepare for recording|Build Instrument Tracks|Set Instruments for Recording|Browse all instruments and patches");
+ vendor==7 && gmem[2]==1 ? (
+ nsel=slider18;
+ nsel>0 ? (gmem[7]=slider19;gmem[5]=4;gmem[6]=99;gmem[4]=nsel;gmem[3]=3;gmem[1]+=1;);
+ );
+ vendor==4 ? (slider19=1-slider19; sliderchange(262144););
+ vendor==5 && gmem[2]==1 ? (gmem[4]=slider18;gmem[3]=1;gmem[1]+=1;);
+ vendor==6 && gmem[2]==1 ? (gmem[3]=2;gmem[1]+=1;);
+ vendor>0 && vendor<4 ? (
+ vendor==1 ? sel=ui_menu("String quartet|Brass quartet|Woodwind quintet|Saxophone quartet|Random 16|Random (choose count)|Choose individual instruments") : sel=ui_menu("Quartet|Quintet|Random 16|Random (choose count)|Choose individual instruments");
+ sel>0 ? (
+ custom=vendor==1?sel==7:sel==5;
+ countmenu=custom || (vendor==1?sel==6:sel==4);
+ nsel=slider18;
+ countmenu ? nsel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16");
+ nsel>0 && gmem[2]==1 ? (gmem[7]=slider19; gmem[5]=vendor; gmem[6]=custom?99:sel; gmem[4]=nsel; gmem[3]=3; gmem[1]+=1;);
+ ); );  ) : (gmem[2]==1 ? (gmem[7]=slider19;gmem[5]=4;gmem[6]=99;gmem[4]=slider18;gmem[3]=3;gmem[1]+=1;) : ui_menu("Start recording helper from Actions");); );
+
+);
+ gfx_set(0.07,0.10,0.14,1);gfx_rect(0,890,760,40);
+ gfx_setfont(1,"Avenir Next",15);
+ gfx_setfont(1,"Avenir Next",15,'b');gfx_x=570;gfx_y=903;
+ play_state&4 ? (ui_record();gfx_circle(558,910,4,1);gfx_drawstr("RECORDING");) : (ui_color(0);gfx_drawstr(play_state&1?"PLAYBACK":"STOPPED"););
+gfx_setfont(1,"Avenir Next",15,'b'); ti=0; loop(9,
+ tx=8+ti*83; ui_surface(ti==8?6:ti,ti==8?ui_matrix:(!ui_matrix&&ui_page==ti)); ui_button(tx,532,80,38);
+ ui_color(ti==8?6:ti); (ti==8?ui_matrix:(!ui_matrix&&ui_page==ti)) ? gfx_rect(tx+6,566,68,2); gfx_x=tx+6; gfx_y=543; gfx_drawstr(ti==0?"GENERAL":ti==1?"HARMONY":ti==2?"SEQ":ti==3?"OSTINATO":ti==4?"LOOPER":ti==5?"MAPPING":ti==6?"SCENES":ti==7?"CONTROL":"MATRIX");
+ (ti==1 && (slider8>1 || slider38) || ti==2 && slider27 || ti==3 && ost219_ui) ? (ui_color(ti);gfx_circle(tx+82,551,3,1););
+ gclick && ui_my>=532 && ui_my<570 && ui_mx>=tx && ui_mx<tx+80 ? (ti==8?(ui_matrix=1-ui_matrix;):(ui_page=ti;ui_matrix=0;);gclick=0;); ti+=1;);
+ui_page==0 ? (
+ gfx_set(0.19,0.23,0.28,1); ui_button(20,580,175,32);
+ gfx_set(1,0.95,0.8,1); gfx_x=30; gfx_y=589; gfx_printf("TRACK COUNT: %d  v",slider18);
+ gclick && ui_my>=580 && ui_my<612 && ui_mx>=20 && ui_mx<195 ? (gfx_x=ui_mx; gfx_y=ui_my; sel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"); sel>0 ? (slider18=sel;sliderchange(131072);););
+gfx_set(0.75,0.8,0.85,1);gfx_x=20;gfx_y=640;gfx_drawstr("SOLO ON: click an enabled instrument to play lead.");
+) : ui_page==1 ? (
+
+ ui_surface(1,slider12>=2);ui_button(20,620,175,32);ui_color(1);
+ gfx_x=28;gfx_y=629;gfx_printf("FIXED VOICES %s",slider12>=2?"ON":"OFF");
+ gclick && ui_mx>=20 && ui_mx<195 && ui_my>=620 && ui_my<652 ? (
+  slider12=slider12>=2?slider12-2:slider12+2;
+  sliderchange(2048);slider_automate(slider12);slider_automate(slider12,1);gclick=0;
+ );
+ ui_primary(445,620,295,32,0);
+ ui_accent();gfx_x=455;gfx_y=629;gfx_drawstr("PERFORMANCE SETTINGS v");
+ gclick && ui_mx>=445 && ui_mx<740 && ui_my>=620 && ui_my<652 ? (
+  gfx_x=ui_mx; gfx_y=ui_my; am=ui_menu("Key|Scale|Performance mode|Split note");
+  am==1 ? (sel=ui_menu("C|C#|D|D#|E|F|F#|G|G#|A|A#|B");sel>0 ? (slider10=sel-1;slider_automate(slider10);slider_automate(slider10,1);););
+  am==2 ? (sel=ui_menu("Major|Natural Minor|Chromatic|Harmonic Minor|Melodic Minor|Dorian|Phrygian|Lydian|Mixolydian|Locrian|Harmonic Major");sel>0 ? (slider11=sel-1;slider_automate(slider11);slider_automate(slider11,1);););
+  am==3 ? (sel=ui_menu("Mappa|Chord|Split");sel>0 ? (slider13=sel-1;slider_automate(slider13);slider_automate(slider13,1);););
+  am==4 ? (sel=ui_menu("C2 (36)|C3 (48)|C4 (60)|C5 (72)|C6 (84)");sel>0 ? (slider14=24+12*sel;slider_automate(slider14);slider_automate(slider14,1);););
+ );
+ slider7?gfx_set(0.72,0.49,0.12,1):gfx_set(0.19,0.23,0.28,1);ui_button(205,620,220,32);gfx_set(1,0.95,0.8,1);gfx_x=215;gfx_y=629;gfx_printf("CHANNEL LOCK %s",slider7?"ON":"OFF");gclick&&ui_my>=620&&ui_my<652&&ui_mx>=205&&ui_mx<425?(slider7=1-slider7;slider_automate(slider7););
+
+ui_surface(1,0); ui_button(20,580,350,32); ui_button(380,580,360,32); ui_color(1);
+gfx_x=32; gfx_y=588; gfx_printf("Harmony: %s  v",slider9==0?"Thirds":slider9==1?"Quartal":slider9==2?"Fifths":slider9==3?"Octaves":slider9==4?"Major triad":slider9==5?"Minor triad":slider9==6?"Random Diatonic":slider9==7?"Random Chromatic":slider9==8?"Minor sixth":slider9==9?"Major sixth":slider9==10?"Flat ninth":slider9==11?"Major ninth":slider9==12?"Minor third":slider9==13?"Major third":slider9==14?"Tritone":slider9==15?"Minor seventh":slider9==16?"Major seventh":slider9==17?"Jazz shell (dominant)":slider9==18?"Jazz shell (major)":slider9==19?"Jazz shell (minor)":slider9==20?"Jazz altered":slider9==21?"Jazz upper structure":slider9==22?"Whole tone":slider9==23?"Diminished":slider9==24?"Chromatic clusters":slider9==25?"Twelve-tone row":slider9==26?"Open fifths / ninths":slider9==27?"Suspended":"Pentatonic");
+gfx_x=392; gfx_y=588; gfx_printf("Routing: %s  v",slider12>=2?"Fixed Voices":slider12?"Spread":"Same channel");
+gclick && ui_my>=580 && ui_my<612 && ((ui_mx>=20 && ui_mx<370)||(ui_mx>=380 && ui_mx<740)) ? (gfx_x=ui_mx; gfx_y=ui_my; ui_mx<375 ? (cat=ui_menu("Intervals and chords|Jazz harmony|Contemporary and experimental|Random harmony"); sel=0; cat==1 ? (hs=ui_menu("Thirds|Quartal|Fifths|Octaves|Major triad|Minor triad|Minor sixth|Major sixth|Flat ninth|Major ninth|Minor third|Major third|Tritone|Minor seventh|Major seventh|Open fifths / ninths|Suspended"); hs==1 ? sel=1; hs==2 ? sel=2; hs==3 ? sel=3; hs==4 ? sel=4; hs==5 ? sel=5; hs==6 ? sel=6; hs==7 ? sel=9; hs==8 ? sel=10; hs==9 ? sel=11; hs==10 ? sel=12; hs==11 ? sel=13; hs==12 ? sel=14; hs==13 ? sel=15; hs==14 ? sel=16; hs==15 ? sel=17; hs==16 ? sel=27; hs==17 ? sel=28; ); cat==2 ? (hs=ui_menu("Jazz shell (dominant)|Jazz shell (major)|Jazz shell (minor)|Jazz altered|Jazz upper structure"); hs==1 ? sel=18; hs==2 ? sel=19; hs==3 ? sel=20; hs==4 ? sel=21; hs==5 ? sel=22; ); cat==3 ? (hs=ui_menu("Whole tone|Diminished|Chromatic clusters|Twelve-tone row|Pentatonic"); hs==1 ? sel=23; hs==2 ? sel=24; hs==3 ? sel=25; hs==4 ? sel=26; hs==5 ? sel=29; ); cat==4 ? (hs=ui_menu("Random Diatonic|Random Chromatic"); hs==1 ? sel=7; hs==2 ? sel=8; );  sel>0 ? (slider9=sel-1;sliderchange(256);slider_automate(slider9);slider_automate(slider9,1););) : (sel=ui_menu("Same channel|Spread"); sel>0 ? (slider12=sel-1;sliderchange(2048);slider_automate(slider12);slider_automate(slider12,1););););
+
+ harmony_family=slider38==0?0:slider38==10?1:slider38>=12&&slider38<=15?3:slider38>=10?2:4;
+ harmony_size=slider38==11?1:slider38==16?0:slider38-15;
+ ui_color(1);gfx_x=20;gfx_y=651;gfx_drawstr("SINGLE-NOTE CHORDS  /  WHITE-KEY INPUT");
+ mode_idx=0;
+ loop(5,
+  mode_x=20+mode_idx*145;
+  ui_surface(1,mode_idx==harmony_family);ui_button(mode_x,671,140,28);
+  ui_color(1);gfx_x=mode_x+8;gfx_y=677;gfx_drawstr(harmony_mode(mode_idx));
+  gclick && ui_mx>=mode_x && ui_mx<mode_x+140 && ui_my>=671 && ui_my<699 && mode_idx!=harmony_family ? (
+   slider38=mode_idx==1?10:mode_idx==2?11:mode_idx==3?12:mode_idx==4?1:0;
+   slider_automate(slider38);slider_automate(slider38,1);
+  );
+  mode_idx+=1;
+ );
+ harmony_family>0 && harmony_button(20,704,355,"",harmony_family==1?harmony_static(slider62):
+   harmony_family==2?harmony_diatonic(harmony_size):harmony_family==3?harmony_harris(slider38-12):harmony_legacy(slider38-1)) ? (
+  harmony_family==1 ? (
+   sel=ui_menu("Major|Minor|Diminished|Augmented|Major 6|Minor 6|Dominant 7|Major 7|Minor 7|Minor-major 7|Half-diminished 7|Diminished 7|Dominant 9|Major 9|Minor 9|Dominant 11|Major 11|Minor 11|Dominant 13|Major 13|Minor 13|7 b9|7 #9|7 #11|7 b13|7 b5|7 #5|7 b9 b13|7 #9 #11|Major 7 #11|6/9|Sus4|7 sus4"); sel>0 ? (slider62=sel-1;slider_automate(slider62);slider_automate(slider62,1););
+  ) : (
+   sel=ui_menu(harmony_family==2?"Triads|Sevenths|Ninths|Elevenths|Thirteenths":harmony_family==3?"Major 6 Diminished|Minor 6 Diminished|Dominant 7 Diminished|Dominant 7 Flat 5 Diminished":"Major|Dorian|Harmonic minor|Altered|Barry Harris major 6/dim|Barry Harris minor 6/dim|Major drop 2|Dorian drop 2|Diminished");
+   sel>0 ? (
+    slider38=harmony_family==2?(sel==2?11:sel==1?16:sel+14):harmony_family==3?sel+11:sel;
+    slider_automate(slider38);slider_automate(slider38,1);
+   );
+  );
+ );
+ harmony_button(385,704,125,"Key: ",key_name(slider10)) ? (
+  sel=ui_menu("C|C#|D|Eb|E|F|F#|G|Ab|A|Bb|B");sel>0?(slider10=sel-1;slider_automate(slider10);slider_automate(slider10,1););
+ );
+ (harmony_family==1 || harmony_family==2) && harmony_button(520,704,220,"Scale: ",scale_name(slider11==2?0:slider11>2?slider11-1:slider11)) ? (
+  sel=ui_menu("Major|Natural Minor|Harmonic Minor|Melodic Minor|Dorian|Phrygian|Lydian|Mixolydian|Locrian|Harmonic Major");sel>0?(slider11=sel>=3?sel:sel-1;slider_automate(slider11);slider_automate(slider11,1););
+ );
+) : ui_page==2 ? (
+ui_surface(4,0);ui_button(200,580,170,30);ui_color(4);gfx_x=208;gfx_y=588;gfx_printf("1/%d %s v",slider28,slider29==0?"Straight":slider29==1?"Dotted":"Tuplet");
+gclick&&ui_mx>=200&&ui_mx<370&&ui_my>=580&&ui_my<610?(
+ sel=ui_menu("Whole|Half|Quarter|Eighth|Sixteenth|Thirty-second|Sixty-fourth|Dotted half|Dotted quarter|Dotted eighth|Dotted sixteenth|Half triplet|Quarter triplet|Eighth triplet|Sixteenth triplet|Eighth quintuplet|Sixteenth quintuplet|Eighth sextuplet|Sixteenth sextuplet|Eighth septuplet|Sixteenth septuplet|Eighth nonuplet|Sixteenth nonuplet");
+ sel>0?(
+ sel>=16 ? (slider28=sel%2==0?8:16;slider29=2;slider30=sel<=17?5:sel<=19?6:sel<=21?7:9;slider31=slider30==9?8:4;slider_automate(slider30);slider_automate(slider31);) : (slider28=sel<=7?2^(sel-1):sel<=11?2^(sel-7):2^(sel-11);
+ slider29=sel<=7?0:sel<=11?1:2;
+ slider29==2?(slider30=3;slider31=2;slider_automate(slider30);slider_automate(slider31);););
+ slider32=1;slider33=1;slider_automate(slider32);slider_automate(slider33);
+ slider_automate(slider28);slider_automate(slider29);
+ );
+);
+ui_surface(6,0);ui_button(380,580,170,30);ui_color(6);gfx_x=388;gfx_y=588;gfx_printf("%s v",slider29==0?"Straight":slider29==1?"Dotted":"Tuplet");gclick&&ui_mx>=380&&ui_mx<550&&ui_my>=580&&ui_my<610?(sel=ui_menu("Straight|Dotted|Tuplet");sel>0?(slider29=sel-1;slider_automate(slider29);););
+ui_surface(3,0);ui_button(560,580,180,30);ui_color(3);gfx_x=568;gfx_y=588;gfx_printf("Pattern: %d v",slider34);gclick&&ui_mx>=560&&ui_mx<740&&ui_my>=580&&ui_my<610?(sel=ui_menu("Up|Down|Up Down|Played order|Random|Chord");sel>0?(slider34=sel-1;slider_automate(slider34);););
+ui_surface(4,0);ui_button(20,620,170,30);ui_color(4);gfx_x=28;gfx_y=628;gfx_printf("Tuplet notes: %d v",slider30);gclick&&ui_mx>=20&&ui_mx<190&&ui_my>=620&&ui_my<650?(sel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32");sel>0?(slider30=sel;slider_automate(slider30);););
+ui_surface(4,0);ui_button(200,620,170,30);ui_color(4);gfx_x=208;gfx_y=628;gfx_printf("Tuplet time: %d v",slider31);gclick&&ui_mx>=200&&ui_mx<370&&ui_my>=620&&ui_my<650?(sel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32");sel>0?(slider31=sel;slider_automate(slider31);););
+ui_surface(6,0);ui_button(380,620,170,30);ui_color(6);gfx_x=388;gfx_y=628;gfx_printf("Nested notes: %d v",slider32);gclick&&ui_mx>=380&&ui_mx<550&&ui_my>=620&&ui_my<650?(sel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32");sel>0?(slider32=sel;slider_automate(slider32);););
+ui_surface(6,0);ui_button(560,620,180,30);ui_color(6);gfx_x=568;gfx_y=628;gfx_printf("Nested time: %d v",slider33);gclick&&ui_mx>=560&&ui_mx<740&&ui_my>=620&&ui_my<650?(sel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32");sel>0?(slider33=sel;slider_automate(slider33);););
+ui_surface(5,0);ui_button(20,660,170,30);ui_color(5);gfx_x=28;gfx_y=668;gfx_printf("Gate %%: %d v",slider35);gclick&&ui_mx>=20&&ui_mx<190&&ui_my>=660&&ui_my<690?(sel=ui_menu("10|25|50|75|90|99");sel>0?(slider35=sel==1?10:sel==2?25:sel==3?50:sel==4?75:sel==5?90:99;slider_automate(slider35);););
+slider27 ? ui_surface(2,1) : ui_surface(2,0);ui_button(20,580,170,30);ui_color(2);gfx_x=28;gfx_y=588;gfx_drawstr(slider27?"SEQ ON":"SEQ OFF");gclick&&ui_mx>=20&&ui_mx<190&&ui_my>=580&&ui_my<610?(slider27=1-slider27;slider_automate(slider27););
+slider36 ? ui_surface(2,1) : ui_surface(1,0);ui_button(200,660,170,30);ui_color(1);gfx_x=208;gfx_y=668;gfx_drawstr(slider36?"SEQ HOLD ON":"SEQ HOLD OFF");gclick&&ui_mx>=200&&ui_mx<370&&ui_my>=660&&ui_my<690?(slider36=1-slider36;sliderchange(2^35);slider_automate(slider36););
+ui_surface(2,0);ui_button(380,660,170,30);ui_button(560,660,180,30);
+ui_color(2);gfx_x=388;gfx_y=668;gfx_printf("Key: %s v",key_name(seq_key));
+gfx_x=568;gfx_y=668;gfx_printf("Scale: %s v",seq_scale==2?"Chromatic":scale_name(seq_scale>2?seq_scale-1:seq_scale));
+gclick && ui_my>=660 && ui_my<690 ? (
+ ui_mx>=380 && ui_mx<550 ? (sel=ui_menu("C|C#|D|Eb|E|F|F#|G|Ab|A|Bb|B");sel>0?seq_key=sel-1;) :
+ ui_mx>=560 && ui_mx<740 ? (sel=ui_menu("Major|Natural Minor|Chromatic|Harmonic Minor|Melodic Minor|Dorian|Phrygian|Lydian|Mixolydian|Locrian|Harmonic Major");sel>0?seq_scale=sel-1;);
+);
+ui_surface(2,seq_scale_on);ui_button(380,700,360,30);ui_color(2);
+gfx_x=388;gfx_y=708;gfx_drawstr(seq_scale_on?"SEQUENCER SCALE ON":"SEQUENCER SCALE OFF");
+gclick && ui_mx>=380 && ui_mx<740 && ui_my>=700 && ui_my<730 ? seq_scale_on=1-seq_scale_on;
+ ui_surface(4,0);ui_button(20,700,170,30);ui_color(4);gfx_x=28;gfx_y=708;slider60?gfx_printf("Meter: %d/%d v",slider60,2^slider61):gfx_printf("Host: %d/%d v",ts_num,ts_denom);
+gclick&&ui_mx>=20&&ui_mx<190&&ui_my>=700&&ui_my<730?(sel=ui_menu("Follow REAPER|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32");sel>0?(slider60=sel-1;slider_automate(slider60);););
+ui_surface(4,0);ui_button(200,700,170,30);ui_color(4);gfx_x=208;gfx_y=708;gfx_printf("Meter unit: %d v",2^slider61);
+gclick&&ui_mx>=200&&ui_mx<370&&ui_my>=700&&ui_my<730?(sel=ui_menu("1|2|4|8|16");sel>0?(slider61=sel-1;slider_automate(slider61);););
+ui_color(2);gfx_x=20;gfx_y=731;gfx_drawstr(arp_wait?"Waiting for downbeat":abs(arp_grid-arp_requested)>0.00000001||arp_meter!=arp_meter_requested?"Rhythm queued for next bar":"Rhythm active");
+) : ui_page==3 ? (
+ui_color(3);gfx_x=20;gfx_y=589;gfx_drawstr("OSTINATO PATTERN");
+ ost219_ui ? ui_surface(3,1) : ui_surface(3,0); ui_button(380,580,115,32);
+ gfx_setfont(1,"Avenir Next",15); ui_color(3); gfx_x=392; gfx_y=589;
+ gfx_drawstr(ost219_ui ? (ost_wait?"WAIT FOR BAR":"OSTINATO ON") : "OSTINATO OFF");
+ gclick && ui_mx>=380 && ui_mx<495 && ui_my>=580 && ui_my<612 ? (slider59=1-slider59;slider_automate(slider59);slider_automate(slider59,1););
+ ui_surface(3,0); ui_button(500,580,145,32);
+ ui_color(3); gfx_x=505; gfx_y=589;
+ slider22==0?gfx_drawstr("3/4 Waltz v"):slider22==1?gfx_drawstr("3/4 Jazz Waltz v"):slider22==2?gfx_drawstr("4/4 Swing v"):slider22==3?gfx_drawstr("4/4 Bossa Nova v"):slider22==4?gfx_drawstr("5/4 Jazz 3+2 v"):slider22==5?gfx_drawstr("5/4 Alt 2+3 v"):slider22==6?gfx_drawstr("6/4 Flow 3+3 v"):slider22==7?gfx_drawstr("7/4 Prog 4+3 v"):gfx_drawstr("7/4 3+2+2 v");
+ gclick && ui_mx>=500 && ui_mx<645 && ui_my>=580 && ui_my<612 ? (gfx_x=ui_mx;gfx_y=ui_my; osel=ui_menu("3/4 Classic Waltz|3/4 Jazz Waltz|4/4 Swing|4/4 Bossa Nova|5/4 Jazz 3+2|5/4 Alternate 2+3|6/4 Flow 3+3|7/4 Progressive 4+3|7/4 Alternate 3+2+2"); osel>0 ? (slider22=osel-1;sliderchange(2097152);););
+ slider21?ui_surface(3,1):ui_surface(3,0);ui_button(650,580,90,32);
+ ui_color(3);gfx_x=655;gfx_y=589;gfx_drawstr(slider21?"LATCH ON":"LATCH OFF");
+ gclick && ui_mx>=650 && ui_mx<740 && ui_my>=580 && ui_my<612 ? (slider21=1-slider21;slider_automate(slider21);slider_automate(slider21,1););
+ui_surface(3,0);ui_button(20,615,350,30);ui_surface(2,0);ui_button(380,615,170,30);ui_surface(4,0);ui_button(560,615,180,30);
+ ui_color(3);gfx_x=28;gfx_y=622;gfx_printf("Progression: %s v",slider55==0?"Static chord":slider55==1?"I VI II V":slider55==2?"II V I":slider55==3?"Standard blues":slider55==4?"Minor blues":slider55==5?"Minor turnaround":slider55==6?"I IV V I":slider55==7?"I V VI IV":slider55==8?"Chromatic mediants":slider55==9?"Modal shifts":slider55==10?"Jazz blues":slider55==11?"Bossa turnaround":slider55==12?"Major thirds cycle":slider55==13?"Minor ii V i":slider55==14?"Minor i iv V i":slider55==15?"Minor i bVI bVII":slider55==16?"Quick change blues":slider55==17?"Bird blues":slider55==18?"Rhythm changes A":slider55==19?"Backdoor turnaround":slider55==20?"Tritone turnaround":slider55==21?"Dorian vamp":slider55==22?"Phrygian vamp":slider55==23?"Lydian vamp":slider55==24?"Mixolydian vamp":slider55==25?"Samba jazz":slider55==26?"Andalusian cadence":slider55==27?"Montuno minor":slider55==28?"Minor funk":slider55==29?"Neo soul":slider55==30?"Gospel changes":slider55==31?"Diminished cycle":slider55==32?"Whole tone cycle":slider55==33?"Quartal cycle":slider55==34?"Nonfunctional shifts":"Unknown");
+gfx_x=388;gfx_y=622;gfx_printf("Key: %s v",slider56==0?"C":slider56==1?"C#":slider56==2?"D":slider56==3?"Eb":slider56==4?"E":slider56==5?"F":slider56==6?"F#":slider56==7?"G":slider56==8?"Ab":slider56==9?"A":slider56==10?"Bb":"B");
+ gfx_x=568;gfx_y=622;gfx_printf("Bars: %s v",slider57==0?"Native":slider57==1?"4":slider57==2?"8":slider57==3?"12":slider57==4?"16":"32");
+ gclick&&ui_my>=615&&ui_my<645?(ui_mx>=20&&ui_mx<370?(sel=ui_menu("Static chord|I VI II V|II V I|Standard blues|Minor blues|Minor turnaround|I IV V I|I V VI IV|Chromatic mediants|Modal shifts|Jazz blues|Bossa turnaround|Major thirds cycle|Minor ii V i|Minor i iv V i|Minor i bVI bVII|Quick change blues|Bird blues|Rhythm changes A|Backdoor turnaround|Tritone turnaround|Dorian vamp|Phrygian vamp|Lydian vamp|Mixolydian vamp|Samba jazz|Andalusian cadence|Montuno minor|Minor funk|Neo soul|Gospel changes|Diminished cycle|Whole tone cycle|Quartal cycle|Nonfunctional shifts");sel>0?(slider55=sel-1;slider_automate(slider55););):ui_mx>=380&&ui_mx<550?(sel=ui_menu("C|C#|D|Eb|E|F|F#|G|Ab|A|Bb|B");sel>0?(slider56=sel-1;slider_automate(slider56););):ui_mx>=560&&ui_mx<740?(sel=ui_menu("Native|4|8|12|16|32");sel>0?(slider57=sel-1;slider_automate(slider57););););
+ gfx_set(0.10,0.13,0.17,1); ui_button(20,650,720,48);
+ui_color(3); gfx_x=34; gfx_y=651; gfx_drawstr("OSTINATO PERFORMANCE");
+oi=0; loop(3, ox=34+oi*145; slider58==oi?ui_surface(3,1):ui_surface(3,0); ui_button(ox,670,138,25); ui_color(3); gfx_x=ox+8; gfx_y=675; gfx_drawstr(oi==0?"HALF TIME":oi==1?"NORMAL":"DOUBLE TIME"); gclick&&ui_mx>=ox&&ui_mx<ox+138&&ui_my>=670&&ui_my<695?(slider58=oi;slider_automate(slider58);); oi+=1;);
+
+) : ui_page==4 ? (
+ gfx_setfont(1,"Avenir Next",15); ui_color(4);gfx_x=20;gfx_y=578;gfx_printf("LOOPER | %s | %.1f BPM | MIDI %d",l_state==1?(l_dub_pending?"REC + DUB QUEUED":l_queued?"QUEUED":"REC"):l_state==2?(l_dub_pending?"DUB QUEUED":"PLAY"):l_state==3?"OVERDUB":l_wait?"COUNT-IN":l_redo>l_n?"STOP / REDO AVAILABLE":"STOP",tempo,l_n);
+ l_full ? (gfx_x=20;gfx_y=564;gfx_drawstr("MIDI BUFFER FULL"););
+ li=0;loop(7, lx=20+li*103;
+  l_lit=li==0?(l_state==1||l_wait==1):li==1?(l_state==2||l_state==3):li==2?(l_state==3||l_dub_pending):li==3?l_state==0:li==4?(l_state!=1 && l_keep<l_n):li==5?(l_state!=1 && l_state!=3 && l_redo>l_n):l_n>0;
+  li==0 && l_lit ? gfx_set(0.35,0.07,0.09,1) : li==2 && l_dub_pending ? gfx_set(0.75,0.48,0.12,1) : ui_surface(li==0?5:li==1?1:li==2?3:li==3?4:li==4?2:li==5?6:7,l_lit);ui_button(lx,603,98,33);li==0 && l_state==1 ? ui_record() : ui_color(li==0?5:li==1?1:li==2?3:li==3?4:li==4?2:li==5?6:7);gfx_x=lx+8;gfx_y=612;gfx_drawstr(li==0?"REC":li==1?"PLAY":li==2?"DUB":li==3?"STOP":li==4?"UNDO":li==5?"REDO":"CLEAR");li+=1;);
+
+ ui_surface(4,0);ui_button(20,644,175,30);ui_button(205,644,175,30);
+ ui_color(4);gfx_x=28;gfx_y=652;slider42==0?gfx_drawstr("Bars: Manual v"):gfx_printf("Bars: %d  v",slider42); l_state==1?(gfx_x=285;gfx_y=578;slider42>0?gfx_printf("Bar %d/%d",min(slider42,floor(l_phase/max(0.25,l_bar))+1),slider42):gfx_printf("Bar %d",floor(l_phase/max(0.25,l_bar))+1););gfx_x=213;gfx_y=652;slider49?gfx_printf("Host: %d/%d",ts_num,ts_denom):gfx_printf("Meter: %d/%d v",slider43,slider44?8:4);
+ gclick&&ui_my>=644&&ui_my<674?(ui_mx>=20&&ui_mx<195&&l_state==0?(sel=ui_menu("Manual|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64");sel>0?(slider42=sel-1;slider_automate(slider42););):ui_mx>=205&&ui_mx<380&&l_state==0?(sel=ui_menu("3/4|4/4|5/4|6/4|7/4|6/8|9/8|12/8");sel>0?(slider43=sel<=5?sel+2:sel==6?6:sel==7?9:12;slider44=sel>5;slider_automate(slider43);slider_automate(slider43,1);slider_automate(slider44);slider_automate(slider44,1););););
+ gfx_set(0.15,0.18,0.2,1);gfx_rect(20,596,720,3);ui_color(4);gfx_rect(20,596,720*min(1,l_phase/max(1,l_length)),3);
+ slider46?ui_surface(4,1):ui_surface(4,0);ui_button(20,678,140,28);
+ ui_surface(4,0);ui_button(170,678,150,28);ui_button(330,678,180,28);
+ ui_color(4);gfx_x=28;gfx_y=685;gfx_printf("QUANTIZE %s",slider46?"ON":"OFF");
+ gfx_x=178;gfx_y=685;gfx_printf("Grid: %s v",slider47==0?"1/4":slider47==1?"1/8":slider47==2?"1/16":slider47==3?"1/32":slider47==4?"1/4T":slider47==5?"1/8T":"1/16T");
+ gfx_x=338;gfx_y=685;gfx_printf("Strength: %d%% v",slider48);
+ gclick&&ui_my>=678&&ui_my<706?(ui_mx>=20&&ui_mx<160?(slider46=1-slider46;slider_automate(slider46);):ui_mx>=170&&ui_mx<320?(sel=ui_menu("Quarter|Eighth|Sixteenth|Thirty-second|Quarter triplet|Eighth triplet|Sixteenth triplet");sel>0?(slider47=sel-1;slider_automate(slider47););):ui_mx>=330&&ui_mx<510?(sel=ui_menu("0%|10%|20%|30%|40%|50%|60%|70%|80%|90%|100%");sel>0?(slider48=(sel-1)*10;slider_automate(slider48););););
+ gfx_set(slider49?0.35:0.19,slider49?0.55:0.23,0.28,1);ui_button(390,570,170,24);ui_color(4);gfx_x=398;gfx_y=575;gfx_drawstr(slider49?"SYNC REAPER ON":"SYNC REAPER OFF");
+ ui_surface(4,0);ui_button(570,570,170,24);ui_color(4);gfx_x=578;gfx_y=575;gfx_drawstr("EXPORT MIDI");
+ gclick&&ui_my>=570&&ui_my<594&&ui_mx>=390&&ui_mx<560?(slider49=1-slider49;slider_automate(slider49););
+ gclick&&ui_my>=570&&ui_my<594&&ui_mx>=570&&ui_mx<740?(gmem[2]!=1?ui_menu("Start recording helper first"):l_state!=0?ui_menu("Stop looper before export"):l_n<=0?ui_menu("No recorded loop"): (
+ l_play_n=l_n;loop_quantize();gmem[17]=l_length;gmem[18]=slider45;ei=0;loop(l_n,gmem[2000+ei*3]=l_qtime[ei];gmem[2001+ei*3]=lbuf[ei*3+1];gmem[2002+ei*3]=lbuf[ei*3+2];ei+=1;);gmem[16]=l_n;gmem[3]=6;gmem[1]+=1;));
+) : (
+ gfx_setfont(1,"Avenir Next",15);gfx_set(1,0.79,0.30,1);
+ ui_page==5 ? (
+ gfx_x=20;gfx_y=578;gfx_printf("MODE: %s   |   CHANNEL %d   |   INPUT NOTE %d",mapmode==0?"LEGACY":mapmode==1?"RANGES":"CUSTOM",mapch+1,mapnote);
+ gclick && ui_my>=578 && ui_my<598 ? (ui_mx<250?(sel=ui_menu("Legacy|Ranges / velocity|Custom note map");sel>0?mapmode=sel-1;):ui_mx<430?(sel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16");sel>0?mapch=sel-1;):(edit_target=1;));
+ b=mapcfg+mapch*12; j=0;loop(5,xx=20+j*144;gfx_x=xx;gfx_y=610;gfx_printf("%s: %d",j==0?"Note low":j==1?"Note high":j==2?"Vel low":j==3?"Vel high":"Transpose",b[j]);gclick&&ui_my>=604&&ui_my<632&&ui_mx>=xx&&ui_mx<xx+140?(edit_target=2+j;);j+=1;);
+ gfx_x=20;gfx_y=644;gfx_printf("Note %d | Ch %d offset %+d | Tune %d cents | %s",mapnote,mapch+1,custompitch[mapnote*16+mapch],tuning[mapch],tuneon?"ON":"OFF"); gclick&&ui_my>=640&&ui_my<665?(ui_mx<360?(v=picknum(-48,48);v!=-999?custompitch[mapnote*16+mapch]=v;):ui_mx<600?(v=picknum(-100,100);v!=-999?tuning[mapch]=v;):tuneon=1-tuneon;);
+ j=0;loop(16,xx=20+j*45;gfx_set((mapkeys[mapnote]&(1<<j))?0.3:0.16,0.4,0.3,1);ui_button(xx,665,42,30);gfx_set(1,1,1,1);gfx_x=xx+8;gfx_y=672;gfx_printf("%d",j+1);gclick&&ui_my>=665&&ui_my<695&&ui_mx>=xx&&ui_mx<xx+42?mapkeys[mapnote]=mapkeys[mapnote]~(1<<j);j+=1;);
+ ) : ui_page==6 ? (
+ gfx_x=20;gfx_y=578;gfx_printf("SCENES %d- %d | Recall CC %d | Next CC %d",scenebank*8+1,scenebank*8+8,scenecc,stepcc);
+ gclick&&ui_my>=578&&ui_my<600?(ui_mx<250?(v=picknum(1,16);v>0?scenebank=v-1;):ui_mx<470?edit_target=12:(v=picknum(0,127);v>=0?stepcc=v;));
+ j=0;loop(8,xx=20+j*90;sn=scenebank*8+j;gfx_x=xx;gfx_y=612;gfx_printf("%d %s",sn+1,scenevalid[sn]?"Saved":"Empty");gfx_x=xx;gfx_y=640;gfx_drawstr("SAVE");gfx_x=xx;gfx_y=670;gfx_drawstr("RECALL");gclick&&ui_mx>=xx&&ui_mx<xx+85?(ui_my>=632&&ui_my<660?scene_save(sn):ui_my>=660&&ui_my<695&&scenevalid[sn]?scene_request=sn+1;);j+=1;);
+ gfx_x=500;gfx_y=578;gfx_drawstr(" ");
+
+ ) : (
+ gfx_x=20;gfx_y=578;gfx_printf("CC TRANSFORM %s   |   CHANNEL %d",ctlmode?"ON":"OFF",mapch+1);gclick&&ui_my>=578&&ui_my<600?(ui_mx<250?ctlmode=1-ctlmode:(sel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16");sel>0?mapch=sel-1;));
+ b=mapcfg+mapch*12;j=5;loop(5,xx=20+(j-5)*144;gfx_x=xx;gfx_y=620;gfx_printf("%s: %d",j==5?"Source CC":j==6?"Target CC":j==7?"Output min":j==8?"Output max":"Curve",b[j]);gclick&&ui_my>=610&&ui_my<645&&ui_mx>=xx&&ui_mx<xx+140?edit_target=j+2;j+=1;);
+ gfx_x=20;gfx_y=650;gfx_printf("Extra rule %d | Input filter %d | Scene %d command",ruleidx+1,inputfilter,sceneidx+1);
+ gclick&&ui_my>=648&&ui_my<669?(ui_mx<240?(v=picknum(1,3);v>0?ruleidx=v-1;):ui_mx<480?(v=picknum(0,16);v>=0?inputfilter=v;):(v=picknum(1,128);v>0?sceneidx=v-1;));
+ rb=ctlrules+mapch*48+ruleidx*6;gfx_x=20;gfx_y=675;gfx_printf("Src %d | Type %d | CC %d | Min %d | Max %d | CMD",rb[0]-1,rb[1],rb[2],rb[3],rb[4]);
+ gclick&&ui_my>=670&&ui_my<700?(sel=ui_menu("Source CC (-1 off)|Type (0 CC, 1 pressure, 2 bend)|Target CC|Min|Max|Scene entry channel|Scene program|Scene CC (-1 off)|Scene CC value");sel>0?(v=picknum(sel==1||sel==8?-1:0,sel==2?2:sel==6?16:127);v!=-999?(sel<=5?rb[sel-1]=v+(sel==1):scenecmd[sceneidx*4+sel-6]=v+(sel==8););););
+ );
+ edit_target>0 ? (
+ #num_menu="";lo=edit_target==6?-48:edit_target==7?-1:edit_target==4||edit_target==5||edit_target==11?1:0;hi=edit_target==6?48:edit_target==11?3:127;
+ j=lo;loop(hi-lo+1,sprintf(#num_item,"%d",j);j>lo?strcat(#num_menu,"|");strcat(#num_menu,#num_item);j+=1;);gfx_x=ui_mx;gfx_y=ui_my;sel=ui_menu(#num_menu);sel>0?(val=lo+sel-1;edit_target==1?mapnote=val:edit_target==12?scenecc=val:mapcfg[mapch*12+edit_target-2]=val;);edit_target=0;
+ );
+
+);
+mod_y=ui_page==1?812:ui_page==2?744:710;
+!ui_matrix && (ui_page==1 || ui_page==2 || ui_page==3) ? (
+gfx_set(0.19,0.23,0.28,1);ui_button(20,mod_y,170,30);gfx_set(1,0.95,0.8,1);gfx_x=28;gfx_y=mod_y+8;gfx_printf("Interval: %d v",slider26);gclick&&ui_mx>=20&&ui_mx<190&&ui_my>=mod_y&&ui_my<mod_y+30?(sel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12");sel>0?(slider26=sel;slider_automate(slider26);););
+gfx_set(0.19,0.23,0.28,1);ui_button(200,mod_y,120,30);gfx_set(1,0.95,0.8,1);gfx_x=208;gfx_y=mod_y+8;gfx_drawstr("MOD DOWN");gclick&&ui_mx>=200&&ui_mx<320&&ui_my>=mod_y&&ui_my<mod_y+30?(slider25=max(-48,slider25-slider26);slider_automate(slider25););
+gfx_set(0.19,0.23,0.28,1);ui_button(330,mod_y,120,30);gfx_set(1,0.95,0.8,1);gfx_x=338;gfx_y=mod_y+8;gfx_drawstr("MOD UP");gclick&&ui_mx>=330&&ui_mx<450&&ui_my>=mod_y&&ui_my<mod_y+30?(slider25=min(48,slider25+slider26);slider_automate(slider25););
+gfx_set(0.19,0.23,0.28,1);ui_button(460,mod_y,120,30);gfx_set(1,0.95,0.8,1);gfx_x=468;gfx_y=mod_y+8;gfx_drawstr("RESET");gclick&&ui_mx>=460&&ui_mx<580&&ui_my>=mod_y&&ui_my<mod_y+30?(slider25=0;slider_automate(slider25););
+gfx_x=590;gfx_y=mod_y+8;gfx_printf("Shift %+d",slider25);
+);
+
+ui_page==1 ? (
+ harmony_button(20,744,230,"Inversion: ",harmony_inversion(slider63)) ? (
+  max_inv=min(slider64,slider38==10?chord_static[8*floor(slider62)]:
+     slider38==16?3:slider38>=17?slider38-12:slider38>=10?4:7)-1;
+  #inv_menu="Root";inv_idx=1;loop(max_inv,strcat(#inv_menu,"|");strcat(#inv_menu,harmony_inversion(inv_idx));inv_idx+=1;);
+  sel=ui_menu(#inv_menu);sel>0?(slider63=sel-1;slider_automate(slider63);slider_automate(slider63,1););
+ );
+ sprintf(#limit_label,"%d max",slider64);
+ harmony_button(260,744,250,"Voices: ",#limit_label) ? (
+  sel=ui_menu("3|4|5|6|7");sel>0?(slider64=sel+2;slider_automate(slider64);slider_automate(slider64,1););
+ );
+slider39?gfx_set(0.25,0.48,0.25,1):gfx_set(0.19,0.23,0.28,1);ui_button(520,744,220,28);gfx_set(1,0.95,0.8,1);gfx_x=528;gfx_y=750;gfx_printf("CHORD LATCH %s",slider39?"ON":"OFF");
+gclick&&ui_mx>=520&&ui_mx<740&&ui_my>=744&&ui_my<772?(slider39=1-slider39;sliderchange(2^38);slider_automate(slider39););
+);
+
+!ui_matrix && ui_page==1 ? (
+ ui_surface(1,chord_octave!=0);ui_button(20,778,42,28);
+ ui_button(68,778,134,28);ui_button(208,778,42,28);ui_color(1);
+ gfx_x=35;gfx_y=784;gfx_drawstr("-");
+ gfx_x=78;gfx_y=784;gfx_printf("Octave: %+d",chord_octave);
+ gfx_x=223;gfx_y=784;gfx_drawstr("+");
+ gclick && ui_my>=778 && ui_my<806 ? (
+  ui_mx>=20 && ui_mx<62 ? (chord_octave=max(-3,chord_octave-1);gclick=0;) :
+  ui_mx>=68 && ui_mx<202 ? (chord_octave=0;gclick=0;) :
+  ui_mx>=208 && ui_mx<250 ? (chord_octave=min(3,chord_octave+1);gclick=0;);
+ );
+);
+dynamics_x=!ui_matrix && ui_page==1?260:20;
+gfx_set(0.19,0.23,0.28,1);ui_button(dynamics_x,778,740-dynamics_x,28);gfx_set(1,0.95,0.8,1);gfx_x=dynamics_x+8;gfx_y=784;gfx_printf("DYNAMICS: %s v",slider40==0?"Off":slider40==1?"Slight (+/-5)":slider40==2?"Mild (+/-12)":"Very exaggerated (+/-30)");
+gclick&&ui_mx>=dynamics_x&&ui_mx<740&&ui_my>=778&&ui_my<806?(sel=ui_menu("Off|Slight (+/-5)|Mild (+/-12)|Very exaggerated (+/-30)");sel>0?(slider40=sel-1;sliderchange(2^39);slider_automate(slider40);););
+lastmouse=mouse_cap;
+ui_page==4 ? (
+ li=0; loop(4, lx=20+li*182;
+  selected=li==0?slider50:slider51==li-1;
+  ui_surface(4,selected);ui_button(lx,812,174,30);
+  ui_color(4);gfx_x=lx+8;gfx_y=820;
+  gfx_drawstr(li==0?(slider50?"REVERSE ON":"REVERSE"):li==1?"HALF SPEED":li==2?"NORMAL":"DOUBLE SPEED");
+  gclick&&ui_my>=812&&ui_my<842&&ui_mx>=lx&&ui_mx<lx+174 ? (li==0?(slider50=1-slider50;slider_automate(slider50);):(slider51=li-1;slider_automate(slider51);););li+=1;
+ );
+);
+
+// Re-performance controls are visible and interactive only on General.
+!ui_matrix && ui_page==0 ? (
+gfx_set(0.07,0.10,0.14,1);gfx_rect(0,850,760,40);
+replay_state=gmem[2]==1?gmem[43]:0;
+replay_state==0 ? ui_primary(20,854,180,32,1) : (ui_surface(0,1);ui_button(20,854,180,32););
+replay_state==2 ? ui_primary(210,854,208,32,1) : (ui_surface(0,0);ui_button(210,854,208,32););
+gfx_setfont(1,"Avenir Next",15,'b');replay_state==0?ui_accent():ui_color(0);gfx_x=30;gfx_y=863;
+gfx_drawstr(replay_state==0?"RE-PERFORM":replay_state==1?"CANCEL PASS":"DISCARD DRAFT");
+replay_state==2?ui_accent():gfx_set(0.50,0.55,0.61,1);
+gfx_x=220;gfx_y=863;gfx_drawstr("COMMIT TO SWAM TRACKS");
+gfx_x=435;gfx_y=863;ui_color(0);gfx_drawstr(replay_state==2?"DRAFT READY":replay_state==1?"RECORDING DRAFT":"SELECT MIDI IN REAPER");
+(mouse_cap&1) && !(replay_lastmouse&1) && ui_my>=854 && ui_my<886 ? (
+ ui_mx>=20 && ui_mx<200 ? (
+  gmem[2]==1 ? (gmem[41]=1;gmem[42]+=1;) : ui_menu("Start 5.6.4 recording helper first");
+ ) : ui_mx>=210 && ui_mx<418 && replay_state==2 ? (gmem[41]=2;gmem[42]+=1;);
+);
+ );
+replay_lastmouse=mouse_cap;
+
+gfx_dest=-1; gfx_set(0.025,0.032,0.042,1); gfx_rect(0,0,gfx_w,gfx_h);
+gfx_a=1;
+
+
+
+
+
+
+
+
+
+
+
+ui_i=0;loop(ui_n,ui_b=ui_bands+ui_i*3;gfx_blit(1,1,0,0,ui_b[0],760,ui_b[1],ui_ox,ui_oy+ui_b[2]*ui_scale,760*ui_scale,ui_b[1]*ui_scale);ui_i+=1;);
+
+// Draw in screen coordinates after band compositing, using the same hit rectangle.
+
