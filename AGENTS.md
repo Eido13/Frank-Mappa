@@ -7,3 +7,5 @@ Use GitHub and ReaPack as the normal release and update path. Keep the package i
 Before publishing, verify a clean ReaPack install in REAPER and test Looper, Harmony, Ostinato, and Sequencer. For later versions, also test updating an existing install. Keep verified and untested platforms explicit in release notes. Publish the JSFX, supporting scripts, installation ZIP, owner’s manual, screenshots, and instructions. Use the authenticated GitHub CLI account or browser sign-in and keep credentials out of chat, logs, and published material.
 
 After each verified GitHub release, update the original REAPER forum announcement with the new version, release link, and a short summary. Keep the exact ReaPack import URL and the GitHub Issues link current. If the forum requires sign-in, have Eido complete it in the browser. Preserve the verified forum thread URL in the release instructions once available.
+
+Forum announcement: https://forum.cockos.com/showthread.php?t=313263
