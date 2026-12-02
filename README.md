@@ -14,12 +14,21 @@ Frank Mappa is a MIDI performance JSFX for REAPER. It routes a keyboard or MIDI 
 
    `https://raw.githubusercontent.com/Eido13/Frank-Mappa/main/index.xml`
 3. Open **Extensions → ReaPack → Browse packages**, search for **Frank Mappa**, mark it for installation, and click **Apply**.
-4. Add **Frank Mappa 5.6.4** from the JSFX browser before an instrument. To enable native recording, MIDI export, instrument loading, and the in-FX manual button, run **Frank_Mappa_5.6.1_setup.lua** from the Action List in each REAPER session.
+4. Add **Frank Mappa 5.7.4** from the JSFX browser before an instrument. To enable native recording, MIDI export, instrument loading, and the in-FX manual button, run **Frank_Mappa_5.6.1_setup.lua** from the Action List in each REAPER session.
 5. Use **Extensions → ReaPack → Synchronize packages** for updates. Reload open instances or restart REAPER after updating.
 
 ## Manual install
 
 Unzip the release installation package. In REAPER, open **Options → Show REAPER resource path in explorer/finder**. Merge the archive’s **Effects**, **Scripts**, and **Data** directories into that resource path. Restart REAPER, then load `Scripts/Frank Mappa/MIDI/Frank_Mappa_5.6.1_setup.lua` in the Action List and run it. Use one installation method per REAPER resource directory.
+
+## Samples from Hell
+
+Load instruments to create six empty sampler decks, or choose **Create sample decks only** from the instrument browser. Existing deck tracks keep their samples and settings. On the Stream Deck + XL, open **Samples from Hell**. Both pages place **Play 1–6**, **Select 1–6**, and **Stop 1–6** in the same six columns. **Browse** opens the selected deck's sample picker, and **Master Stop** stops the whole bank. The red key in the bottom-right corner switches pages.
+
+- **Page 1** puts Speed, Granular Pitch, Formant, Glitch, Chaos, and Drive on the six dials. **Deck FX Reset** restores those six values on the selected deck, and **Global FX Reset** restores them across the bank. Speed returns to 1x. **More FX** shows the additional sampler controls and dial banks. **Back to Tabs** restores the main FX dials.
+- **Page 2** assigns one dial to each deck and includes master volume buttons.
+
+On macOS, the Stream Deck plugin installer is included under `Data/Frank-Mappa/StreamDeck` in the release ZIP and REAPER resource directory. Open it with Stream Deck software 7.6 or later to install the bundled profile. Reload the REAPER helper and select the **Frank Mappa 5.7.4** profile for the Stream Deck + XL after upgrading.
 
 ## Compatibility
 
@@ -35,3 +44,5 @@ These screenshots show the engine tabs in Frank Mappa 5.5.5.
 ![Harmony](docs/screenshots/harmony.png)
 ![Ostinato](docs/screenshots/ostinato.png)
 ![Sequencer](docs/screenshots/sequencer.png)
+
+[GitHub Issues](https://github.com/Eido13/Frank-Mappa/issues)

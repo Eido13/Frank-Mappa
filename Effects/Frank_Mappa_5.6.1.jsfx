@@ -1,4 +1,5 @@
-desc:Frank Mappa 5.6.4
+desc:Frank Mappa 5.7.4
+version:5.7.4
 tags:MIDI routing
 slider1:1<1,128,1>-Notes per instrument
 slider2:0<0,1,1{Note count,Repeated pitch}>-Trigger
@@ -879,6 +880,61 @@ i=0; loop(16, mapcfg[i*12]=0; mapcfg[i*12+1]=127; mapcfg[i*12+2]=1; mapcfg[i*12+
 function scene_save(n) local(j,b) (b=scenes+n*400; j=1; loop(48,b[j-1]=slider(j);j+=1;); j=49;loop(10,scenextra[n*10+j-49]=slider(j);j+=1;); b[48]=mapmode;b[49]=ctlmode; memcpy(b+50,mapcfg,192);memcpy(b+242,mapkeys,128);scenechords[n*4]=1;scenechords[n*4+1]=slider62;scenechords[n*4+2]=slider63;scenechords[n*4+3]=slider64;scenevalid[n]=1;);
 function scene_load(n) local(j,b) (scenevalid[n] ? (b=scenes+n*400;j=1;loop(48,j!=5 && j!=17 && j!=6 && j!=36 && j!=37 && j!=39 && j!=23 ? slider(j)=b[j-1];j+=1;);j=49;loop(10,slider(j)=scenextra[n*10+j-49];j+=1;);mapmode=b[48];ctlmode=b[49];memcpy(mapcfg,b+50,192);memcpy(mapkeys,b+242,128);slider62=scenechords[n*4+1];slider63=scenechords[n*4+2];slider64=scenechords[n*4]?scenechords[n*4+3]:4;sliderchange(-1);););
 
+function adjust_slider(p,d,lo,hi) (
+ slider(p)=min(hi,max(lo,slider(p)+d));
+ sliderchange(2^(p-1));
+);
+function adjust_dial(p,d) (
+  p==1 ? (adjust_slider(p,d,1,128);) :
+  p==2 ? (adjust_slider(p,d,0,1);) :
+  p==3 ? (adjust_slider(p,d,0,1);) :
+  p==13 ? (adjust_slider(p,d,0,2);) :
+  p==14 ? (adjust_slider(p,d,0,127);) :
+  p==40 ? (adjust_slider(p,d,0,3);) :
+  p==8 ? (adjust_slider(p,d,1,6);) :
+  p==9 ? (adjust_slider(p,d,0,28);) :
+  p==12 ? (adjust_slider(p,d,0,3);) :
+  p==15 ? (adjust_slider(p,d,0,1);) :
+  p==63 ? (adjust_slider(p,d,0,6);) :
+  p==64 ? (adjust_slider(p,d,3,7);) :
+  p==28 ? (adjust_slider(p,d,1,64);) :
+  p==29 ? (adjust_slider(p,d,0,2);) :
+  p==34 ? (adjust_slider(p,d,0,5);) :
+  p==35 ? (adjust_slider(p,d,1,99);) :
+  p==30 ? (adjust_slider(p,d,1,32);) :
+  p==31 ? (adjust_slider(p,d,1,32);) :
+  p==22 ? (adjust_slider(p,d,0,8);) :
+  p==55 ? (adjust_slider(p,d,0,34);) :
+  p==56 ? (adjust_slider(p,d,0,11);) :
+  p==57 ? (adjust_slider(p,d,0,5);) :
+  p==58 ? (adjust_slider(p,d,0,2);) :
+  p==21 ? (adjust_slider(p,d,0,1);) :
+  p==42 ? (adjust_slider(p,d,0,64);) :
+  p==43 ? (adjust_slider(p,d,1,15);) :
+  p==44 ? (adjust_slider(p,d,0,1);) :
+  p==47 ? (adjust_slider(p,d,0,6);) :
+  p==48 ? (adjust_slider(p,d,0,100);) :
+  p==51 ? (adjust_slider(p,d,0,2);) :
+  p==101 ? mapmode=min(2,max(0,mapmode+d)) :
+  p==102 ? mapch=min(15,max(0,mapch+d)) :
+  p==103 ? mapcfg[mapch*12]=min(mapcfg[mapch*12+1],max(0,mapcfg[mapch*12]+d)) :
+  p==104 ? mapcfg[mapch*12+1]=min(127,max(mapcfg[mapch*12],mapcfg[mapch*12+1]+d)) :
+  p==105 ? mapcfg[mapch*12+2]=min(mapcfg[mapch*12+3],max(1,mapcfg[mapch*12+2]+d)) :
+  p==106 ? mapcfg[mapch*12+3]=min(127,max(mapcfg[mapch*12+2],mapcfg[mapch*12+3]+d)) :
+  p==107 ? scenebank=min(15,max(0,scenebank+d)) :
+  p==108 ? scenecc=min(127,max(0,scenecc+d)) :
+  p==109 ? stepcc=min(127,max(0,stepcc+d)) :
+  p==110 ? scenecmd[sceneidx*4]=min(16,max(0,scenecmd[sceneidx*4]+d)) :
+  p==111 ? scenecmd[sceneidx*4+1]=min(127,max(0,scenecmd[sceneidx*4+1]+d)) :
+  p==112 ? scenecmd[sceneidx*4+3]=min(127,max(0,scenecmd[sceneidx*4+3]+d)) :
+  p==113 ? ctlmode=min(1,max(0,ctlmode+d)) :
+  p==114 ? mapcfg[mapch*12+5]=min(127,max(-1,mapcfg[mapch*12+5]+d)) :
+  p==115 ? mapcfg[mapch*12+6]=min(127,max(0,mapcfg[mapch*12+6]+d)) :
+  p==116 ? mapcfg[mapch*12+7]=min(127,max(0,mapcfg[mapch*12+7]+d)) :
+  p==117 ? mapcfg[mapch*12+8]=min(127,max(0,mapcfg[mapch*12+8]+d)) :
+  0;
+);
+
 @serialize
 file_var(0,mapmode);file_var(0,ctlmode);file_var(0,scenecc);file_mem(0,mapcfg,192);file_mem(0,mapkeys,128);file_mem(0,scenes,51200);file_mem(0,scenevalid,128);file_mem(0,custompitch,2048);file_mem(0,tuning,16);file_mem(0,scenextra,1280);file_mem(0,ctlrules,768);file_mem(0,scenecmd,512);file_var(0,stepcc);file_var(0,inputfilter);file_var(0,tuneon);file_var(0,solo_choice);file_mem(0,scenechords,512);file_var(0,chord_octave);
 file_avail(0)!=0 ? (
@@ -892,8 +948,8 @@ l_input_block+=1;
 gmem[2]==1 ? (
  gmem[60]!=deck_seen ? (
   deck_seen=gmem[60]; deck_op=gmem[61]; deck_arg=gmem[62]; deck_value=gmem[63];
-  deck_op==1 ? (deck_arg==8 ? ui_matrix=1 : (ui_matrix=0;ui_page=deck_arg;);) :
-  deck_op==2 ? mixer_change(deck_arg,max(deck_arg>=53?1:0,min(100,slider(deck_arg)+deck_value))) :
+  deck_op==1 ? (deck_arg==8 ? ui_matrix=1 : (ui_matrix=0;ui_page=min(9,deck_arg););) :
+  deck_op==2 && ui_matrix ? mixer_change(deck_arg,max(deck_arg>=53?1:0,min(100,slider(deck_arg)+deck_value))) :
   deck_op==3 ? global_solo_toggle() :
   deck_op==4 ? request_loop_button(deck_arg,1) :
   deck_op==5 ? (slider(deck_arg)=deck_value;sliderchange(2^(deck_arg-1));) :
@@ -904,11 +960,29 @@ gmem[2]==1 ? (
   deck_op==10 ? (ctlmode=deck_arg) :
   deck_op==11 ? (scene_request=deck_arg) :
   deck_op==12 ? (scene_save(deck_arg)) :
+  deck_op==18 && !ui_matrix && floor(deck_arg/256)==ui_page ? adjust_dial(deck_arg%256,deck_value) :
   deck_op==14 ? (slider(deck_arg)=1-slider(deck_arg);sliderchange(2^(deck_arg-1)););
   gmem[64]=deck_seen;
  );
  gmem[65]=ui_matrix?8:ui_page;gmem[66]=l_wait==1?4:l_wait==2?5:l_state;gmem[67]=seq_scale_on;gmem[68]=seq_key;gmem[69]=seq_scale;
  gmem[82]=mapmode;gmem[83]=ctlmode;gmem[84]=scenebank;
+ gmem[1000400]=mapmode;
+ gmem[1000401]=mapch;
+ gmem[1000402]=mapcfg[mapch*12];
+ gmem[1000403]=mapcfg[mapch*12+1];
+ gmem[1000404]=mapcfg[mapch*12+2];
+ gmem[1000405]=mapcfg[mapch*12+3];
+ gmem[1000406]=scenebank;
+ gmem[1000407]=scenecc;
+ gmem[1000408]=stepcc;
+ gmem[1000409]=scenecmd[sceneidx*4];
+ gmem[1000410]=scenecmd[sceneidx*4+1];
+ gmem[1000411]=scenecmd[sceneidx*4+3];
+ gmem[1000412]=ctlmode;
+ gmem[1000413]=mapcfg[mapch*12+5];
+ gmem[1000414]=mapcfg[mapch*12+6];
+ gmem[1000415]=mapcfg[mapch*12+7];
+ gmem[1000416]=mapcfg[mapch*12+8];
  gmem[86]=(l_state==1 || l_tail_capture || l_keep<l_n ? 1 : 0) |
           (l_state!=1 && l_state!=3 && l_redo>l_n ? 2 : 0) |
           (l_n>0 || l_wait || l_state>0 ? 4 : 0);
@@ -1379,7 +1453,7 @@ function ui_knob(x,y,r) local(j,t,k) (
 
 ui_bands=434300;ui_n=0;ui_height=0;
 ui_band(532,38);ui_band(0,210);
-ui_matrix ? (ui_band(850,48);ui_band(210,215);ui_band(425,62);) : (
+ui_matrix ? (ui_band(850,48);ui_band(210,215);ui_band(425,62);) : ui_page==9 ? (ui_band(210,312);ui_band(890,40);) : (
  ui_page==1 ? ui_band(490,42);
  (ui_page==2||ui_page==3) ? (ui_band(570,44);ui_band(614,36);ui_band(650,ui_page==2?94:60);) : ui_band(570,ui_page==1?168:140);
  ui_page==3?ui_band(710,34);
@@ -1403,7 +1477,7 @@ gfx_setimgdim(1,760,930); gfx_dest=1;
  bgrow=0;loop(930,gfx_set(0.035+0.025*(1-bgrow/930),0.05+0.025*(1-bgrow/930),0.075+0.035*(1-bgrow/930),1);gfx_rect(0,bgrow,760,1);bgrow+=1;);
 gfx_set(0.48,0.84,0.95,1); gfx_rect(12,12,736,2);
 gfx_setfont(1,"Avenir Next",23,'b'); gfx_x=190; gfx_y=24; gfx_drawstr("Frank Mappa");
-gfx_setfont(1,"Avenir Next",12); gfx_set(0.62,0.72,0.80,1); gfx_x=192; gfx_y=55; gfx_drawstr("5.6.4");
+gfx_setfont(1,"Avenir Next",12); gfx_set(0.62,0.72,0.80,1); gfx_x=192; gfx_y=55; gfx_drawstr("5.7.4");
 gfx_set(0.15,0.15,0.16,1); gfx_rect(18,25,150,180);
 // Original geometric side profile and nostril, drawn from coordinates.
 gfx_set(0.08,0.14,0.19,1);gfx_circle(93,115,56,1,1);
@@ -1425,7 +1499,7 @@ gclick=(mouse_cap&1) && !(lastmouse&1) && ui_mx>=0 && ui_mx<760 && ui_my>=0 && u
 gfx_set(0.38,0.42,0.46,1); ui_button(550,24,90,26); gfx_set(0.84,0.85,0.86,1);
 gfx_setfont(1,"Avenir Next",15); gfx_x=562; gfx_y=30; gfx_drawstr("MANUAL");
 gclick && ui_mx>=550 && ui_mx<640 && ui_my>=24 && ui_my<50 ? (
- gmem[2]==1 ? (gmem[10]+=1;) : (gfx_x=550; gfx_y=50; ui_menu("Start 5.6.4 recording helper from Actions to open manual"););
+ gmem[2]==1 ? (gmem[10]+=1;) : (gfx_x=550; gfx_y=50; ui_menu("Start 5.7.4 recording helper from Actions to open manual"););
 );
 gfx_setfont(1,"Avenir Next",15,'b');ui_color(0);gfx_x=425;gfx_y=30;
 gmem[2]==1?gfx_printf("MEASURE %d",gmem[40]):gfx_drawstr("MEASURE --");
@@ -1456,11 +1530,13 @@ gfx_drawstr(slider24>0?"SOLO ON":"SOLO OFF",5,solo_button_x+170,solo_button_y+so
 gclick && ui_mx>=solo_button_x && ui_mx<solo_button_x+170 && ui_my>=solo_button_y && ui_my<solo_button_y+solo_button_h ? (global_solo_toggle();gclick=0;);
 auto_x=418;
 ui_surface(5,gmem[2]==1 && gmem[8]==1);ui_button(auto_x,solo_button_y,145,solo_button_h);ui_color(5);
-gfx_x=auto_x;gfx_y=solo_button_y;gfx_drawstr(gmem[2]==1 && gmem[8]==1?"AUTO REC ON":"AUTO REC OFF",5,auto_x+145,solo_button_y+solo_button_h);
+gfx_setfont(1,"Avenir Next",10,98);gfx_x=auto_x;gfx_y=solo_button_y;gfx_drawstr(gmem[2]==1 && gmem[8]==1?"AUTOMATION RECORD ON":"AUTOMATION RECORD OFF",5,auto_x+145,solo_button_y+solo_button_h);
+gfx_setfont(1,"Avenir Next",12,98);
 gclick && ui_mx>=auto_x && ui_mx<auto_x+145 && ui_my>=solo_button_y && ui_my<solo_button_y+solo_button_h ? (
- gmem[2]==1 ? gmem[58]+=1 : ui_menu("Start the Frank Mappa 5.6.4 recording helper first");
+ gmem[2]==1 ? gmem[58]+=1 : ui_menu("Start the Frank Mappa 5.7.4 recording helper first");
  gclick=0;
 );
+ui_page!=9 || ui_matrix ? (
 !ui_matrix ? (
 ui_page==1 ? (
 gfx_set(0.16,0.17,0.18,1); ui_button(190,94,552,111);
@@ -1598,7 +1674,10 @@ gclick && ui_my>=490 && ui_my<522 && ((ui_mx>=20 && ui_mx<185)||(ui_mx>=370 && u
  ui_accent(); gfx_x=205; gfx_y=118; gfx_drawstr(gmem[2]==1?"LOAD INSTRUMENTS  v":"LOAD INSTRUMENTS  v  (start helper in Actions)");
  gclick && ui_my>=110 && ui_my<142 && ui_mx>=190 && ui_mx<742 ? (
  gfx_x=ui_mx; gfx_y=ui_my;
- mouse_cap&8 ? (
+ load_shortcuts=mouse_cap&8;
+ gmem[2]!=1 ? ui_menu("Start recording helper from Actions");
+ gmem[2]==1 ? (
+ load_shortcuts ? (
  vendor=ui_menu(slider19 ? "SWAM|Arturia|Omnisphere|!Prepare for recording|Build Instrument Tracks|Set Instruments for Recording|Browse all instruments and patches" : "SWAM|Arturia|Omnisphere|Prepare for recording|Build Instrument Tracks|Set Instruments for Recording|Browse all instruments and patches");
  vendor==7 && gmem[2]==1 ? (
  nsel=slider18;
@@ -1615,18 +1694,82 @@ gclick && ui_my>=490 && ui_my<522 && ((ui_mx>=20 && ui_mx<185)||(ui_mx>=370 && u
  nsel=slider18;
  countmenu ? nsel=ui_menu("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16");
  nsel>0 && gmem[2]==1 ? (gmem[7]=slider19; gmem[5]=vendor; gmem[6]=custom?99:sel; gmem[4]=nsel; gmem[3]=3; gmem[1]+=1;);
- ); );  ) : (gmem[2]==1 ? (gmem[7]=slider19;gmem[5]=4;gmem[6]=99;gmem[4]=slider18;gmem[3]=3;gmem[1]+=1;) : ui_menu("Start recording helper from Actions");); );
-
+ ); );  ) : (gmem[2]==1 ? (gmem[7]=slider19;gmem[5]=4;gmem[6]=99;gmem[4]=slider18;gmem[3]=3;gmem[1]+=1;); ); );
+);
+);
 );
  gfx_set(0.07,0.10,0.14,1);gfx_rect(0,890,760,40);
  gfx_setfont(1,"Avenir Next",15);
  gfx_setfont(1,"Avenir Next",15,'b');gfx_x=570;gfx_y=903;
  play_state&4 ? (ui_record();gfx_circle(558,910,4,1);gfx_drawstr("RECORDING");) : (ui_color(0);gfx_drawstr(play_state&1?"PLAYBACK":"STOPPED"););
-gfx_setfont(1,"Avenir Next",15,'b'); ti=0; loop(9,
- tx=8+ti*83; ui_surface(ti==8?6:ti,ti==8?ui_matrix:(!ui_matrix&&ui_page==ti)); ui_button(tx,532,80,38);
- ui_color(ti==8?6:ti); (ti==8?ui_matrix:(!ui_matrix&&ui_page==ti)) ? gfx_rect(tx+6,566,68,2); gfx_x=tx+6; gfx_y=543; gfx_drawstr(ti==0?"GENERAL":ti==1?"HARMONY":ti==2?"SEQ":ti==3?"OSTINATO":ti==4?"LOOPER":ti==5?"MAPPING":ti==6?"SCENES":ti==7?"CONTROL":"MATRIX");
- (ti==1 && (slider8>1 || slider38) || ti==2 && slider27 || ti==3 && ost219_ui) ? (ui_color(ti);gfx_circle(tx+82,551,3,1););
- gclick && ui_my>=532 && ui_my<570 && ui_mx>=tx && ui_mx<tx+80 ? (ti==8?(ui_matrix=1-ui_matrix;):(ui_page=ti;ui_matrix=0;);gclick=0;); ti+=1;);
+gfx_setfont(1,"Avenir Next",12,'b'); tab_index=0; loop(10,
+ ti=tab_index==0?0:tab_index==1?8:tab_index==9?9:tab_index-1;
+ tx=8+tab_index*71; tw=tab_index==9?104:69;
+ tab_active=ti==8?ui_matrix:(!ui_matrix&&ui_page==ti);
+ tc=ti==8||ti==9?6:ti;
+ ui_surface(tc,tab_active); ui_button(tx,532,tw,38);
+ ui_color(tc); tab_active ? gfx_rect(tx+5,566,tw-10,2);
+ gfx_x=tx;gfx_y=532;
+ gfx_drawstr(ti==0?"General":ti==1?"Harmony":ti==2?"Sequencer":ti==3?"Ostinato":ti==4?"Looper":ti==5?"Mapping":ti==6?"Scenes":ti==7?"Control":ti==8?"Matrix":"Samples from Hell",5,tx+tw,566);
+ (ti==1 && (slider8>1 || slider38) || ti==2 && slider27 || ti==3 && ost219_ui) ? (ui_color(ti);gfx_circle(tx+tw-6,538,2,1););
+ gclick && ui_my>=532 && ui_my<570 && ui_mx>=tx && ui_mx<tx+tw ? (
+  ti==8 ? ui_matrix=1-ui_matrix : (ui_page=ti;ui_matrix=0;);
+  gclick=0;
+ );
+ tab_index+=1;
+);
+function sample_command(op arg) (
+ gmem[1000002]=op;gmem[1000003]=arg;gmem[1000004]=0;gmem[1000001]+=1;
+);
+function sample_button(x y w label active op arg) local(section) (
+ section=op==16 && arg%64==34 ? 4 : 6;
+ ui_surface(section,active || section==4);ui_button(x,y,w,34);ui_color(section);
+ gfx_x=x;gfx_y=y;gfx_drawstr(label,5,x+w,y+34);
+ gclick && ui_mx>=x && ui_mx<x+w && ui_my>=y && ui_my<y+34 ? (
+  sample_command(op,arg);gclick=0;
+ );
+);
+ui_page==9 && !ui_matrix ? (
+ gfx_setfont(1,"Avenir Next",21,'b');ui_accent();gfx_x=20;gfx_y=224;gfx_drawstr("Samples from Hell");
+ gfx_setfont(1,"Avenir Next",14);
+ sample_mask=gmem[2]==1?gmem[1000000]:0;
+ sample_deck=gmem[1000005];
+ sample_mask ? (
+  sx=20;sd=1;
+  loop(6,
+   sample_mask&(1<<(sd-1)) ? (
+    sprintf(#sample_caption,"Deck %d",sd);
+    sample_button(sx,268,109,#sample_caption,sample_deck==sd,15,sd);
+    sx+=120;
+   );
+   sd+=1;
+  );
+  sample_deck>0 ? (
+   sd_arg=sample_deck*64;
+   strcpy(#sample_display,"");si=0;
+   while(si<126 && gmem[1000201+si]) (
+    str_setchar(#sample_display,si,gmem[1000201+si],'cu');si+=1;
+   );
+   ui_color(6);gfx_x=20;gfx_y=328;
+   gfx_drawstr(si?#sample_display:"No sample assigned",0,738,350);
+   sample_button(20,366,160,"Browse / Relink",0,16,sd_arg+34);
+   sample_button(190,366,160,"Waveform & controls",0,16,sd_arg+35);
+   sample_button(360,366,113,"Play",gmem[1000011],16,sd_arg+36);
+   sample_button(483,366,113,"Stop",0,16,sd_arg+37);
+   sample_button(606,366,123,"Solo",gmem[1000041],16,sd_arg+31);
+   sample_button(20,417,109,"Reverse",gmem[1000020],16,sd_arg+10);
+   sample_button(140,417,109,gmem[1000019]==2?"Ping pong":gmem[1000019]==1?"Wrap loop":"One shot",gmem[1000019],16,sd_arg+9);
+   sample_button(260,417,109,gmem[1000021]==2?"Spectral":gmem[1000021]==1?"Grain freeze":"Freeze",gmem[1000021],16,sd_arg+11);
+   sample_button(380,417,109,"Glitch",gmem[1000022],16,sd_arg+12);
+   sample_button(500,417,109,"Chaos",gmem[1000016],16,sd_arg+6);
+   sample_button(620,417,109,"Mute",gmem[1000038],16,sd_arg+28);
+   sample_button(570,465,159,"Reset Effects",0,16,sd_arg+39);
+   gfx_x=20;gfx_y=476;ui_color(6);gfx_drawstr("REAPER records each armed deck’s stereo output.");
+  );
+ ) : (
+  gfx_x=20;gfx_y=275;gfx_drawstr(gmem[2]==1?"Load instruments in General to create six empty decks.":"Start the Frank Mappa setup action to connect the helper.");
+ );
+) : (
 ui_page==0 ? (
  gfx_set(0.19,0.23,0.28,1); ui_button(20,580,175,32);
  gfx_set(1,0.95,0.8,1); gfx_x=30; gfx_y=589; gfx_printf("TRACK COUNT: %d  v",slider18);
@@ -1835,7 +1978,6 @@ gclick&&ui_mx>=520&&ui_mx<740&&ui_my>=744&&ui_my<772?(slider39=1-slider39;slider
 dynamics_x=!ui_matrix && ui_page==1?260:20;
 gfx_set(0.19,0.23,0.28,1);ui_button(dynamics_x,778,740-dynamics_x,28);gfx_set(1,0.95,0.8,1);gfx_x=dynamics_x+8;gfx_y=784;gfx_printf("DYNAMICS: %s v",slider40==0?"Off":slider40==1?"Slight (+/-5)":slider40==2?"Mild (+/-12)":"Very exaggerated (+/-30)");
 gclick&&ui_mx>=dynamics_x&&ui_mx<740&&ui_my>=778&&ui_my<806?(sel=ui_menu("Off|Slight (+/-5)|Mild (+/-12)|Very exaggerated (+/-30)");sel>0?(slider40=sel-1;sliderchange(2^39);slider_automate(slider40);););
-lastmouse=mouse_cap;
 ui_page==4 ? (
  li=0; loop(4, lx=20+li*182;
   selected=li==0?slider50:slider51==li-1;
@@ -1859,10 +2001,12 @@ gfx_x=220;gfx_y=863;gfx_drawstr("COMMIT TO SWAM TRACKS");
 gfx_x=435;gfx_y=863;ui_color(0);gfx_drawstr(replay_state==2?"DRAFT READY":replay_state==1?"RECORDING DRAFT":"SELECT MIDI IN REAPER");
 (mouse_cap&1) && !(replay_lastmouse&1) && ui_my>=854 && ui_my<886 ? (
  ui_mx>=20 && ui_mx<200 ? (
-  gmem[2]==1 ? (gmem[41]=1;gmem[42]+=1;) : ui_menu("Start 5.6.4 recording helper first");
+  gmem[2]==1 ? (gmem[41]=1;gmem[42]+=1;) : ui_menu("Start 5.7.4 recording helper first");
  ) : ui_mx>=210 && ui_mx<418 && replay_state==2 ? (gmem[41]=2;gmem[42]+=1;);
 );
  );
+ );
+lastmouse=mouse_cap;
 replay_lastmouse=mouse_cap;
 
 gfx_dest=-1; gfx_set(0.025,0.032,0.042,1); gfx_rect(0,0,gfx_w,gfx_h);

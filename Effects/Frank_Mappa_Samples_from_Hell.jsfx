@@ -1,0 +1,487 @@
+desc:Samples from Hell (deck FX)
+version:5.7.4
+tags:sampler granular stereo
+options:gmem=FrankMappa561 maxmem=8388608 no_meter
+in_pin:Left
+in_pin:Right
+out_pin:Left
+out_pin:Right
+slider1:0<0,1,1{Stop,Play}>-Playback
+slider2:0<-6,4,0.01>-Speed (octaves)
+slider3:0<-36,36,0.1>-Grain pitch (semitones)
+slider4:0<-24,24,0.1>-Formant filter shift
+slider5:0<0,100,1>-Granular mix
+slider6:0<0,100,1>-Chaos
+slider7:-15<-60,10,0.5>-Deck volume (dB)
+slider8:0<-100,100,1>-Pan
+slider9:1<0,2,1{One shot,Wrap,Ping pong}>-Loop
+slider10:0<0,1,1{Forward,Reverse}>-Direction
+slider11:0<0,2,1{Off,Grain,Spectral}>-Freeze
+slider12:0<0,100,1>-Glitch
+slider13:0<0,99.9,0.1>-Start (%)
+slider14:100<0.1,100,0.1>-End (%)
+slider15:75<8,500,1>-Grain size (ms)
+slider16:0<0,100,1>-Grain scatter
+slider17:0<0,100,1>-Grain density
+slider18:0<0,100,1>-Position LFO
+slider19:0.35<0.02,20,0.01>-LFO (Hz)
+slider20:16<3,16,1>-Bit depth
+slider21:1<1,64,1>-Rate reduction
+slider22:0<0,2000,1>-Ring modulation (Hz)
+slider23:0<0,100,1>-Drive
+slider24:100<0,200,1>-Stereo width
+slider25:0<0,16,1>-Sync loop (beats)
+slider26:8<1,32,1>-Slices
+slider27:0<0,100,1>-Echo
+slider28:0<0,1,1{Off,On}>-Mute
+slider29:0<0,100,1>-Spectral brightness
+slider30:100<0,100,1>-Effect morph
+slider31:0<0,1,1{Off,On}>-Solo
+slider32:0<0,1,1>-Solo suppression
+slider33:0<0,8000000,1>-Load transaction
+slider34:0<-600,600,1>-Frequency shift (Hz)
+slider35:0<0,100,1>-Resonance
+slider36:98<25,4000,1>-Resonator (Hz)
+
+slider37:100<0,100,1>-Sampler master (%)
+slider38:0<-8000000,8000000,1>-Playback command
+
+@init
+ext_noinit=1;
+bank_size=3932160;
+peaks=7864320;
+grain=7864832;
+fft_l=7929856; fft_r=7933952;
+echo_l=7995392; echo_r=8126464;
+echo_size=131072;
+serial_version=1;
+hilbert=7864576;shift_l=7864608;shift_r=7864640;
+i=1;
+loop(8,
+ tap=2*i-1;
+ hilbert[i-1]=(2/($pi*tap))*(0.5+0.5*cos($pi*tap/16));
+ i+=1;
+);
+function read_sample(path) local(h,ch,rate,items,base,n,i,p,j,b,mag) (
+ status=-1;
+ h=file_open(path);
+ h>=0 ? (
+  ch=rate=0;
+  file_riff(h,ch,rate);
+  items=file_avail(h);
+  ch>=1 && ch<=2 && rate>0 && items>=ch*2 ? (
+   items<=bank_size ? (
+    base=sample_base==0 ? bank_size : 0;
+    n=file_mem(h,base,items);
+    n==items ? (
+     sample_base=base; channels=ch; source_rate=rate; frames=floor(items/ch);
+     i=0;
+     loop(192,
+      j=0; mag=0;
+      loop(24,
+       b=base+min(frames-1,floor((i+j/24)*frames/192))*ch;
+       mag=max(mag,max(abs(b[0]),abs(b[ch-1])));
+       j+=1;
+      );
+      peaks[i]=mag; i+=1;
+     );
+     p=strlen(path)-1;
+     while(p>=0 && str_getchar(path,p,'cu')!=47 && str_getchar(path,p,'cu')!=92) (p-=1;);
+     strcpy_from(#sample_name,path,p+1);
+     strcmp(#sample_path,path)!=0 ? strcpy(#sample_path,path);
+     reset_source=1;cue_pending=0;
+     status=1;
+    ) : status=-2;
+   ) : status=-3;
+  ) : status=-2;
+  file_close(h);
+ );
+ status;
+);
+function wrap(p lo hi) (lo+(p-lo)-(hi-lo)*floor((p-lo)/(hi-lo)););
+function fetch(p side) local(a,b,f,base) (
+ p=min(frames-1,max(0,p)); a=floor(p); b=min(a+1,frames-1);
+ f=p-a; side=min(side,channels-1); base=sample_base+side;
+ base[a*channels]+f*(base[b*channels]-base[a*channels]);
+);
+function region_fetch(p side) local(a,b,f,base) (
+ p=wrap(p,start_frame,end_frame); a=floor(p); b=a+1;
+ b>=end_frame ? b=slider9==1 ? start_frame : end_frame-1;
+ f=p-a; base=sample_base+min(side,channels-1);
+ base[a*channels]+f*(base[b*channels]-base[a*channels]);
+);
+function spectral(p) local(i,src,w,bin,phase,c,s,l,r,amp) (
+ i=0; loop(1024,
+  src=p+(i-512)*source_rate/srate;
+  w=0.5-0.5*cos(i*2*$pi/1024);
+  fft_l[2*i]=region_fetch(src,0)*w;
+  fft_r[2*i]=region_fetch(src,1)*w;
+  fft_l[2*i+1]=fft_r[2*i+1]=0;
+  i+=1;
+ );
+ fft(fft_l,1024); fft(fft_r,1024);
+ fft_permute(fft_l,1024); fft_permute(fft_r,1024);
+ fft_l[0]=fft_r[0]=fft_l[1024]=fft_r[1024]=0;
+ i=1; loop(511,
+  bin=2*i; phase=rand(2*$pi);
+  amp=0.6*(0.15+0.85*exp(-i/(12+slider29*4)));
+  c=cos(phase)*amp;s=sin(phase)*amp;
+  l=fft_l[bin];r=fft_l[bin+1];
+  fft_l[bin]=l*c-r*s;fft_l[bin+1]=l*s+r*c;
+  l=fft_r[bin];r=fft_r[bin+1];
+  fft_r[bin]=l*c-r*s;fft_r[bin+1]=l*s+r*c;
+  fft_l[2048-bin]=fft_l[bin];fft_l[2049-bin]=-fft_l[bin+1];
+  fft_r[2048-bin]=fft_r[bin];fft_r[2049-bin]=-fft_r[bin+1];
+  i+=1;
+ );
+ fft_ipermute(fft_l,1024); fft_ipermute(fft_r,1024);
+ ifft(fft_l,1024); ifft(fft_r,1024);
+ spectral_ready=1;
+);
+
+@serialize
+file_var(0,serial_version);
+file_string(0,#sample_path);
+file_avail(0)>=0 ? (
+ strlen(#sample_path)>0 ? read_sample(#sample_path);
+ stopped_on_restore=1;
+);
+
+@block
+host_track=get_host_placement(host_chain,host_flags);
+transaction=gmem[1000100];
+transaction>0 && transaction==slider33 && transaction!=seen_transaction && host_track>=0 && !(host_flags&7) && play_state==0 ? (
+ seen_transaction=transaction;
+ path_size=min(4095,max(0,gmem[1000101]));
+ strcpy(#candidate,"");
+ i=0;
+ loop(path_size,str_setchar(#candidate,i,gmem[1010000+i],'cu');i+=1;);
+ read_sample(#candidate)>0 ? (
+  slider1=0; sliderchange(1);
+ );
+ gmem[1000102]=status;
+ gmem[1000100]=0;
+);
+stopped_on_restore ? (
+ seen_playback_command=slider38;
+ stop_latched=0;
+);
+slider38!=seen_playback_command ? (
+ seen_playback_command=slider38;
+ stop_latched=slider38>0;
+ slider1=!stop_latched;sliderchange(1);
+ stop_latched ? (
+  envelope=echo_tail=echo_fill=was_playing=0;
+  cue_pending=seek_requested=spectral_ready=freeze_s=0;
+ );
+);
+stopped_on_restore || ((stop_latched || frames<2) && slider1) ? (
+ slider1=0;sliderchange(1);stopped_on_restore=0;
+);
+frames>=2 ? (
+ start_frame=min(max(0,frames-2),floor(frames*slider13*0.01));
+ end_frame=min(frames,max(start_frame+2,ceil(frames*slider14*0.01)));
+ dir=slider10 ? -1 : 1;
+ slider1 && frames>=2 && (!was_playing || reset_source) ? (
+  location=cue_pending && !reset_source ? min(end_frame-1,max(start_frame,frames*cue_position))
+   : dir>0 ? start_frame : end_frame-1;
+  cue_pending=0;
+  envelope=0; turn=1; grain_clock=0; memset(grain,0,32);
+  spectral_ready=0; echo_tail=0; echo_fill=0; filter_l=filter_r=low_l=low_r=0;
+  res_band_l=res_band_r=res_low_l=res_low_r=0;shift_fill=0;shift_pos=0;
+  jump_count=0;glitch_clock=0;
+ );
+ frames>=2 && (location<start_frame || location>=end_frame) ? (
+  jump_old=location; jump_count=was_playing && slider1 ? 1 : 0;
+  location=slider9==1 ? wrap(location,start_frame,end_frame) : min(end_frame-1,max(start_frame,location));
+ );
+ slider9!=2 ? turn=1;
+ reset_source=0;
+ was_playing=slider1;
+ seek_requested && frames>=2 ? (
+  seek_requested=0;
+  jump_old=location;jump_count=slider1 ? 1 : 0;
+  location=min(end_frame-1,max(start_frame,frames*seek_position));
+  !slider1 ? (cue_position=seek_position;cue_pending=1;);
+  spectral_ready=0;
+ );
+ 
+ rate_ratio=source_rate/srate;
+ volume=10^(slider7/20);
+ pan=slider8*0.01;
+ gain_l=volume*sqrt(1-max(0,pan)); gain_r=volume*sqrt(1+min(0,pan));
+ speed=2^slider2;
+ slider25>0 && tempo>0 ? speed*=(end_frame-start_frame)*tempo/(60*source_rate*slider25);
+ target_rate=min(128,speed)*rate_ratio*dir;
+ smooth=1-exp(-1/(0.009*srate));
+ morph=slider30*0.01;
+ chaos=slider6*0.01*morph;
+ grain_mix=slider11==1 ? 1 : min(1,(slider5*0.01+abs(slider3)*0.055+chaos*0.38)*morph);
+ grain_samples=max(8,slider15*0.001*srate);
+ hop=grain_samples/(2+slider17*0.02);
+ pitch=2^(slider3/12)*rate_ratio;
+ scatter=(slider16*0.01+chaos*0.85)*grain_samples*rate_ratio;
+ echo_mix=slider27*0.005*morph;
+ delay=min(echo_size-1,max(1,floor(srate*(tempo>0 ? 30/tempo : 0.25))));
+ ring=morph*(slider22>0);
+ drive=slider23*0.055*morph;
+ res_mix=slider35*0.009*morph;
+ res_g=tan($pi*min(srate*0.18,slider36)/srate);
+ res_k=1.6-slider35*0.0145;
+ res_a=1/(1+res_g*(res_g+res_k));
+ shift_mix=morph*(abs(slider34)>0);
+ shift_step=slider34*2*$pi/srate;
+ crush=2^(slider20-1);
+ filter_amt=min(0.9,abs(slider4)*0.0375)*morph;
+ f1=1-exp(-2*$pi*min(srate*0.2,360*2^(slider4/12))/srate);
+ f2=1-exp(-2*$pi*min(srate*0.3,2400*2^(slider4/12))/srate);
+ slider1 && frames>=2 && slider11==2 && (!spectral_ready || freeze_prev!=2 || brightness!=slider29) ? spectral(location);
+ freeze_prev=slider11; brightness=slider29;
+ master_gain=slider37*0.01;
+);
+
+@sample
+frames>=2 && !stop_latched ? (
+ run=slider1 && frames>=2;
+ envelope+=((run ? 1 : 0)-envelope)*smooth;
+ rate_s+=(target_rate-rate_s)*smooth;
+ gl_s+=(gain_l-gl_s)*smooth; gr_s+=(gain_r-gr_s)*smooth;
+ gm_s+=(grain_mix-gm_s)*smooth;
+ freeze_s+=((run && slider11==2 && spectral_ready ? 1 : 0)-freeze_s)*smooth;
+ mute_s+=((slider28 || slider32 ? 0 : 1)-mute_s)*smooth;
+ envelope>0.0001 && frames>=2 ? (
+  span=end_frame-start_frame;
+  l=region_fetch(location,0); r=region_fetch(location,1);
+  // Crossfade wrap edges without changing transport or other tracks.
+  edge=min(span*0.24,max(1,abs(rate_s)*srate*0.004));
+  slider9==1 && span>edge*4 ? (
+   blend=max(0,1-(rate_s>=0 ? end_frame-location : location-start_frame)/edge);
+   other=rate_s>=0 ? start_frame+edge*blend : end_frame-edge*blend;
+   blend>0 ? (l+=(region_fetch(other,0)-l)*blend;r+=(region_fetch(other,1)-r)*blend;);
+  ) : (
+   slider9==0 ? (
+    fade=min(1,min(location-start_frame+1,end_frame-location)/edge);
+    l*=fade;r*=fade;
+   );
+  );
+  gm_s>0.0001 ? (
+   grain_clock<=0 && run ? (
+    grain_clock=hop;
+    slot=(slot+1)%4;
+    // Keep voice slots independent of the physical address in local memory.
+    voice=grain+slot*8;
+    lfo=slider18>0 ? sin(lfo_phase)*slider18*0.01*span*0.3 : 0;
+    voice[0]=wrap(location+lfo+(rand(2)-1)*scatter,start_frame,end_frame);
+    voice[1]=0; voice[2]=1/grain_samples;
+    voice[3]=pitch*dir*turn*2^((rand(2)-1)*chaos);
+   );
+   grain_clock-=1;
+   i=0; sum_l=sum_r=weight=0;
+   loop(4,
+    voice=grain+i*8;
+    voice[2]>0 && voice[1]<1 ? (
+     w=sin($pi*voice[1]); w*=w;
+     sample_pos=wrap(voice[0],start_frame,end_frame);
+     sum_l+=w*region_fetch(sample_pos,0);sum_r+=w*region_fetch(sample_pos,1);weight+=w;
+     voice[0]+=voice[3];voice[1]+=voice[2];
+    );
+    i+=1;
+   );
+   l+=(sum_l/max(1,weight)-l)*gm_s;r+=(sum_r/max(1,weight)-r)*gm_s;
+  );
+  spectral_ready && freeze_s>0.0001 ? (
+   idx=2*(spectral_pos%1024); spectral_pos=(spectral_pos+1)%1024;
+   l+=(fft_l[idx]/1024-l)*freeze_s;r+=(fft_r[idx]/1024-r)*freeze_s;
+  );
+  lfo_phase=wrap(lfo_phase+slider19*2*$pi/srate,0,2*$pi);
+  run && slider11==0 ? (
+   motion=chaos>0 ? 2^(chaos*0.5*sin(lfo_phase)) : 1;
+   location+=rate_s*turn*motion;
+   glitch_clock-=1;
+   glitch_amt=min(1,(slider12*0.01+chaos*0.32)*morph);
+   glitch_amt>0 && glitch_clock<=0 ? (
+    glitch_clock=max(32,srate*60/max(60,tempo)/4);
+    rand(1)<glitch_amt ? (
+     jump_old=min(end_frame-1,max(start_frame,location));jump_count=1;
+     location=start_frame+floor(rand(slider26))*span/slider26;
+    );
+   );
+   location<start_frame || location>=end_frame || (slider9==2 && location>end_frame-1) ? (
+    slider9==0 ? (slider1=0;location=min(end_frame-1,max(start_frame,location));sliderchange(1);) :
+    slider9==1 ? (
+     location=wrap(location,start_frame,end_frame);
+     span>edge*4 ? location=wrap(location+(rate_s>=0?edge:-edge),start_frame,end_frame);
+    ) : (
+     limit=end_frame-1;
+     period=2*(limit-start_frame);
+     phase_at=wrap(location-start_frame,0,period);
+     location=start_frame+min(phase_at,period-phase_at);
+     phase_at>limit-start_frame ? turn=-turn;
+    );
+   );
+  );
+  jump_count>0 ? (
+   l+=(fetch(jump_old,0)-l)*jump_count;r+=(fetch(jump_old,1)-r)*jump_count;
+   jump_old=min(end_frame-1,max(start_frame,jump_old+rate_s*turn));
+   jump_count=max(0,jump_count-1/max(1,0.005*srate));
+  );
+  filter_amt>0 ? (
+   low_l+=(l-low_l)*f1;low_r+=(r-low_r)*f1;
+   filter_l+=(l-filter_l)*f2;filter_r+=(r-filter_r)*f2;
+   l+=(filter_l-low_l)*filter_amt;r+=(filter_r-low_r)*filter_amt;
+  );
+  hold_count<=0 ? (
+   hold_count=max(1,1+(slider21-1)*morph);
+   held_l=l;held_r=r;
+  );
+  hold_count-=1;
+  l=held_l;r=held_r;
+  slider20<16 ? (
+   l+=(floor(l*crush+0.5)/crush-l)*morph;r+=(floor(r*crush+0.5)/crush-r)*morph;
+  );
+  ring>0 ? (
+   phase=wrap(phase+slider22*2*$pi/srate,0,2*$pi);
+   mod=1+ring*(sin(phase)-1);l*=mod;r*=mod;
+  );
+  res_mix>0 ? (
+   res_l=(res_band_l+res_g*(l-res_low_l))*res_a;
+   res_r=(res_band_r+res_g*(r-res_low_r))*res_a;
+   res_low_l+=2*res_g*res_l;res_low_r+=2*res_g*res_r;
+   res_band_l=2*res_l-res_band_l;res_band_r=2*res_r-res_band_r;
+   l+=res_l*res_mix;r+=res_r*res_mix;
+  ) : (res_band_l=res_band_r=res_low_l=res_low_r=0;);
+  shift_wet+=(shift_mix-shift_wet)*smooth;
+  shift_wet>0.0001 ? (
+   shift_step_s+=(shift_step-shift_step_s)*smooth;
+   shift_phase+=shift_step_s;
+   abs(shift_phase)>2*$pi ? shift_phase=wrap(shift_phase,0,2*$pi);
+   shift_l[shift_pos]=l;shift_r[shift_pos]=r;
+   shift_fill>=30 ? (
+    ql=qr=0;tap=1;j=0;
+    loop(8,
+     head=(shift_pos+17-tap)&31;tail=(shift_pos+17+tap)&31;
+     ql+=(shift_l[head]-shift_l[tail])*hilbert[j];
+     qr+=(shift_r[head]-shift_r[tail])*hilbert[j];
+     j+=1;tap+=2;
+    );
+    base=(shift_pos+17)&31;
+    c=cos(shift_phase);sn=sin(shift_phase);
+    l+=(shift_l[base]*c-ql*sn-l)*shift_wet;
+    r+=(shift_r[base]*c-qr*sn-r)*shift_wet;
+   );
+   shift_fill=min(32,shift_fill+1);shift_pos=(shift_pos+1)&31;
+  ) : shift_fill=0;
+  drive>0 ? (l=l*(1+drive)/(1+abs(l)*drive);r=r*(1+drive)/(1+abs(r)*drive););
+  mid=(l+r)*0.5;side=(l-r)*0.5*(1+(slider24*0.01-1)*morph);
+  wet_l=(mid+side)*gl_s*envelope;wet_r=(mid-side)*gr_s*envelope;
+ ) : (wet_l=wet_r=0;);
+ echo_mix>0 && (run || echo_tail>0) ? (
+  d=(echo_pos+echo_size-delay)%echo_size;
+  dl=echo_fill>=delay ? echo_l[d] : 0;dr=echo_fill>=delay ? echo_r[d] : 0;
+  echo_l[echo_pos]=min(1,max(-1,wet_l+dr*echo_mix));
+  echo_r[echo_pos]=min(1,max(-1,wet_r+dl*echo_mix));
+  wet_l+=dl*echo_mix;wet_r+=dr*echo_mix;
+  echo_pos=(echo_pos+1)%echo_size;
+  echo_fill=min(echo_size,echo_fill+1);
+  echo_tail=run ? delay*16 : echo_tail-1;
+ ) : (echo_fill=0;);
+ wet_l*=mute_s;wet_r*=mute_s;
+ // Preserve REAPER item playback. Reserve headroom only for the generated signal.
+ spl0+=master_gain*wet_l/(1+abs(wet_l));
+ spl1+=master_gain*wet_r/(1+abs(wet_r));
+);
+
+@gfx 680 560
+gfx_set(0.05,0.07,0.11,1);gfx_rect(0,0,gfx_w,gfx_h);
+gfx_setfont(1,"Avenir Next",18);gfx_set(0.48,0.84,0.95,1);
+gfx_x=14;gfx_y=12;gfx_drawstr("SAMPLES FROM HELL");
+gfx_setfont(1,"Avenir Next",13);gfx_x=14;gfx_y=41;
+status==-3 ? gfx_drawstr("File exceeds deck memory. Import a shorter excerpt.") :
+status==-2 ? gfx_drawstr("Unsupported audio. Use mono or stereo media.") :
+status==-1 ? gfx_drawstr("File missing. Relink from the Samples from Hell tab.") :
+frames>=2 ? gfx_drawstr(#sample_name,0,gfx_w-14,58) : gfx_drawstr("Choose a file from the Frank Mappa Samples from Hell tab.");
+gfx_set(0.11,0.15,0.20,1);gfx_rect(14,70,gfx_w-28,88);
+gfx_set(0.35,0.76,0.82,1);
+frames>=2 ? (
+ gui_i=0;loop(192,
+  peak_x=14+gui_i*(gfx_w-28)/192;
+  peak_h=min(41,peaks[gui_i]*41);
+  gfx_line(peak_x,114-peak_h,peak_x,114+peak_h,1);gui_i+=1;
+ );
+ gfx_set(1,0.75,0.30,1); gui_cursor=14+(gfx_w-28)*location/frames;
+ gfx_line(gui_cursor,70,gui_cursor,158,1);
+ gfx_set(0.95,0.95,0.95,0.5);
+ gfx_line(14+(gfx_w-28)*slider13/100,70,14+(gfx_w-28)*slider13/100,158,1);
+ gfx_line(14+(gfx_w-28)*slider14/100,70,14+(gfx_w-28)*slider14/100,158,1);
+);
+click=(mouse_cap&1) && !(previous_mouse&1);
+click && frames>=2 && mouse_x>=14 && mouse_x<gfx_w-14 && mouse_y>=70 && mouse_y<158 ? (
+ seek_position=(mouse_x-14)/(gfx_w-28);
+ seek_requested=1;
+);
+cell=(gfx_w-24)/4;
+row_height=max(34,(gfx_h-180)/9);
+gui_index=0;
+loop(34,
+ gui_i=gui_index<31?gui_index+1:gui_index+3;
+ x=12+(gui_index%4)*cell;y=172+floor(gui_index/4)*row_height;
+ val=slider(gui_i);
+ gui_i==1 ? (#label="Play";lo=0;hi=1;step=1;cyclic=1;) :
+ gui_i==2 ? (#label="Speed (oct)";lo=-6;hi=4;step=0.01;) :
+ gui_i==3 ? (#label="Pitch (st)";lo=-36;hi=36;step=0.1;) :
+ gui_i==4 ? (#label="Formant filter";lo=-24;hi=24;step=0.1;) :
+ gui_i==5 ? (#label="Granular mix";lo=0;hi=100;step=1;) :
+ gui_i==6 ? (#label="Chaos";lo=0;hi=100;step=1;) :
+ gui_i==7 ? (#label="Deck volume (dB)";lo=-60;hi=10;step=0.5;) :
+ gui_i==8 ? (#label="Pan";lo=-100;hi=100;step=1;) :
+ gui_i==9 ? (#label="Loop";lo=0;hi=2;step=1;cyclic=1;) :
+ gui_i==10 ? (#label="Reverse";lo=0;hi=1;step=1;cyclic=1;) :
+ gui_i==11 ? (#label="Freeze";lo=0;hi=2;step=1;cyclic=1;) :
+ gui_i==12 ? (#label="Glitch";lo=0;hi=100;step=1;) :
+ gui_i==13 ? (#label="Start %";lo=0;hi=99.9;step=0.1;) :
+ gui_i==14 ? (#label="End %";lo=0.1;hi=100;step=0.1;) :
+ gui_i==15 ? (#label="Grain ms";lo=8;hi=500;step=1;) :
+ gui_i==16 ? (#label="Scatter";lo=0;hi=100;step=1;) :
+ gui_i==17 ? (#label="Density";lo=0;hi=100;step=1;) :
+ gui_i==18 ? (#label="Position LFO";lo=0;hi=100;step=1;) :
+ gui_i==19 ? (#label="LFO Hz";lo=0.02;hi=20;step=0.01;) :
+ gui_i==20 ? (#label="Bits";lo=3;hi=16;step=1;) :
+ gui_i==21 ? (#label="Rate reduction";lo=1;hi=64;step=1;) :
+ gui_i==22 ? (#label="Ring Hz";lo=0;hi=2000;step=1;) :
+ gui_i==23 ? (#label="Drive";lo=0;hi=100;step=1;) :
+ gui_i==24 ? (#label="Width";lo=0;hi=200;step=1;) :
+ gui_i==25 ? (#label="Sync beats";lo=0;hi=16;step=1;) :
+ gui_i==26 ? (#label="Slices";lo=1;hi=32;step=1;) :
+ gui_i==27 ? (#label="Ping pong echo";lo=0;hi=100;step=1;) :
+ gui_i==28 ? (#label="Mute";lo=0;hi=1;step=1;cyclic=1;) :
+ gui_i==29 ? (#label="Spectral brightness";lo=0;hi=100;step=1;) :
+ gui_i==30 ? (#label="Effect morph";lo=0;hi=100;step=1;) :
+ gui_i==31 ? (#label="Solo";lo=0;hi=1;step=1;cyclic=1;) :
+ gui_i==34 ? (#label="Shift Hz";lo=-600;hi=600;step=1;) :
+ gui_i==35 ? (#label="Resonance";lo=0;hi=100;step=1;) :
+ (#label="Resonator Hz";lo=25;hi=4000;step=1;);
+ gfx_set(0.13,0.19,0.25,1);gfx_rect(x,y,cell-4,row_height-4);
+ gfx_set(0.32,0.71,0.76,1);gfx_rect(x+2,y+row_height-8,(cell-8)*(val-lo)/(hi-lo),2);
+ gfx_set(0.88,0.92,0.94,1);gfx_x=x+5;gfx_y=y+3;gfx_drawstr(#label);
+ gfx_x=x+5;gfx_y=y+17;
+ gui_i==9 ? gfx_drawstr(val==0?"One shot":val==1?"Wrap":"Ping pong") :
+ gui_i==11 ? gfx_drawstr(val==0?"Off":val==1?"Grain":"Spectral") :
+ gui_i==1 ? gfx_drawstr(val?"Playing":"Stopped") :
+ gui_i==10 ? gfx_drawstr(val?"Reverse":"Forward") :
+ cyclic ? gfx_drawstr(val?"On":"Off") : gfx_printf(step<0.1?"%.2f":step<1?"%.1f":"%.0f",val);
+ click && mouse_x>=x && mouse_x<x+cell-4 && mouse_y>=y && mouse_y<y+row_height-4 ? (
+  gui_i==1 ? (
+   slider38=(val?1:-1)*((abs(slider38)%8000000)+1);
+   slider1=1-val;sliderchange(2^37+1);
+  ) : cyclic ? (slider(gui_i)=(val+1)%(hi+1);slider_automate(2^(gui_i-1));slider_automate(2^(gui_i-1),1);) :
+  (drag=gui_i;drag_y=mouse_y;drag_val=val;);
+ );
+ drag==gui_i ? (
+  mouse_cap&1 ? (
+   next_val=min(hi,max(lo,floor((drag_val+(drag_y-mouse_y)*(hi-lo)/160)/step+0.5)*step));
+   next_val!=val ? (slider(gui_i)=next_val;slider_automate(2^(gui_i-1)););
+  ) : (slider_automate(2^(gui_i-1),1);drag=0;);
+ );
+ cyclic=0;gui_index+=1;
+);
+previous_mouse=mouse_cap;

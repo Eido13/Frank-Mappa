@@ -1,4 +1,4 @@
--- Frank Mappa 5.6.4 — register actions and start the helper.
+-- Frank Mappa 5.7.4 — register actions and start the helper.
 local r=reaper
 local base=debug.getinfo(1,"S").source:sub(2):match("^(.+[/\\])")
 local prefix="Frank_Mappa_5.6.1_"

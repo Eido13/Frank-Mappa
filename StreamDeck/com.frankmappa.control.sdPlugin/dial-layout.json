@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "frank-mappa-dial",
+  "items": [
+    {"key":"parameter","type":"text","rect":[10,8,180,25],"font":{"size":19,"weight":600},"alignment":"center"},
+    {"key":"value","type":"text","rect":[8,37,184,27],"font":{"size":18,"weight":600},"alignment":"center"},
+    {"key":"indicator","type":"bar","rect":[16,76,168,10],"value":0,"range":{"min":0,"max":100}}
+  ]
+}

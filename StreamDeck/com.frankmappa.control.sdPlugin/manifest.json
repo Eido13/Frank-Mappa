@@ -1,0 +1,106 @@
+{
+  "Author": "Frank Mappa",
+  "Name": "Frank Mappa 5.7.4",
+  "Description": "Frank Mappa mixer, MIDI engines, Samples from Hell and navigation in REAPER.",
+  "Category": "Frank Mappa",
+  "CategoryIcon": "icon",
+  "Icon": "icon",
+  "UUID": "com.frankmappa.control",
+  "Version": "5.7.4.0",
+  "CodePath": "plugin.mjs",
+  "Nodejs": {
+    "Version": "24"
+  },
+  "SDKVersion": 2,
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.6"
+  },
+  "Profiles": [
+    {
+      "Name": "Frank Mappa 5.7.4",
+      "DeviceType": 13,
+      "AutoInstall": true,
+      "DontAutoSwitchWhenInstalled": true
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Mappa Key",
+      "UUID": "com.frankmappa.control.key",
+      "Icon": "icon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "key-rest"
+        },
+        {
+          "Image": "key-active"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "Name": "Mappa Parameter",
+      "UUID": "com.frankmappa.control.volume",
+      "Icon": "icon",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icon"
+        }
+      ],
+      "Encoder": {
+        "layout": "dial-layout.json",
+        "TriggerDescription": {
+          "Rotate": "Adjust the displayed parameter"
+        }
+      }
+    },
+    {
+      "Name": "Sampler Deck Key",
+      "UUID": "com.frankmappa.control.deck-key",
+      "Icon": "icon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "key-rest"
+        },
+        {
+          "Image": "key-active"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "Name": "Sampler Deck Volume",
+      "UUID": "com.frankmappa.control.deck-volume",
+      "Icon": "icon",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icon"
+        }
+      ],
+      "Encoder": {
+        "layout": "dial-layout.json",
+        "TriggerDescription": {
+          "Rotate": "Adjust the displayed parameter"
+        }
+      }
+    }
+  ]
+}

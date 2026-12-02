@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("source_url", help="Base URL of the immutable source revision")
-parser.add_argument("--version", default="5.6.4")
+parser.add_argument("--version", default="5.7.4")
 parser.add_argument("--output", type=Path, default=Path("."))
 parser.add_argument("--previous-index", type=Path, help="Existing index to preserve older releases")
 parser.add_argument("--changelog", default="Initial public ReaPack release.")
@@ -24,6 +24,10 @@ files += [
     for path in sorted((root / "Scripts").iterdir()) if path.is_file()
 ]
 files += [("data", root / "Data/Frank-Mappa/Owners-Manual.pdf", "Frank-Mappa/Owners-Manual.pdf")]
+files += [
+    ("data", path, path.relative_to(root / "Data").as_posix())
+    for path in sorted((root / "Data/Frank-Mappa/StreamDeck").glob("*.streamDeckPlugin"))
+]
 
 if args.previous_index:
     index = xml.parse(args.previous_index).getroot()
@@ -45,7 +49,7 @@ with ZipFile(args.output / f"Frank-Mappa-{args.version}.zip", "w", ZIP_DEFLATED)
         attributes = {"type": kind, "file": target}
         if source.name.endswith(("_setup.lua", "_recording_helper.lua")):
             attributes["main"] = "main"
-        if source.suffix == ".applescript":
+        if source.suffix in (".applescript", ".streamDeckPlugin"):
             attributes["platform"] = "darwin"
         attributes["hash"] = "1220" + hashlib.sha256(source.read_bytes()).hexdigest()
         url = quote(source.relative_to(root).as_posix(), safe="/")
@@ -54,5 +58,7 @@ with ZipFile(args.output / f"Frank-Mappa-{args.version}.zip", "w", ZIP_DEFLATED)
                      "data": "Data"}[kind]
         archive.write(source, f"{directory}/{target}")
     archive.write(root / "README.md", "README.md")
+    for changelog in sorted((root / "docs").glob("* Changelog.md")):
+        archive.write(changelog, f"Docs/{changelog.name}")
 xml.indent(index)
 xml.ElementTree(index).write(args.output / "index.xml", encoding="utf-8", xml_declaration=True)

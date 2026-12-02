@@ -13,6 +13,20 @@
         <source type="script" file="Frank_Mappa_5.6.1_setup.lua" main="main" hash="1220efbddc9bb13bf31cbee13694709f22bf8ae5d3c3c1b909f1b3d71c9b1bfc8a9c">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Scripts/Frank_Mappa_5.6.1_setup.lua</source>
         <source type="data" file="Frank-Mappa/Owners-Manual.pdf" hash="12202ba02729a6e624b1df40aaad763f03555216e1b4cc41bc7dde50f864324bce73">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.6.4/Data/Frank-Mappa/Owners-Manual.pdf</source>
       </version>
+      <version name="5.7.4" author="Eido">
+        <changelog>Independent deck transport, two FX resets, and a new Stream Deck palette.</changelog>
+        <source type="effect" file="Frank_Mappa_5.6.1.jsfx" hash="122074e6a3ed0dc4a95933b425105e915e894df9c16453b7a49b88c1e47e03f9bb83">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Effects/Frank_Mappa_5.6.1.jsfx</source>
+        <source type="effect" file="Frank_Mappa_Samples_from_Hell.jsfx" hash="1220c2010836fcd902a61a0a945699ee45f6d8dcbc3a36b66c39f004f31eba77f4f2">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Effects/Frank_Mappa_Samples_from_Hell.jsfx</source>
+        <source type="effect" file="Mappa_5.6.1_Arturia_Preset_Sender.jsfx" hash="12206a7658c613f4135b5fb02351d42c6643cf952ea300d44434105204f385d9b12c">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Effects/Mappa_5.6.1_Arturia_Preset_Sender.jsfx</source>
+        <source type="script" file="Frank_Mappa_5.6.1_Arturia_Browser_Bridge.applescript" platform="darwin" hash="12208874a05ccd7afc9eef0438d9ab8c5bb443dea51af853d43e2216c90c3a04f0c8">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Scripts/Frank_Mappa_5.6.1_Arturia_Browser_Bridge.applescript</source>
+        <source type="script" file="Frank_Mappa_5.6.1_Arturia_Preset_Diagnostic.lua" hash="1220e87f25a53c3081337a95262667d1c0365651d532f88d006ad40775a679b6ba11">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Scripts/Frank_Mappa_5.6.1_Arturia_Preset_Diagnostic.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_control.lua" hash="122034bef582ab3c12870b5d45047cf6ab07b011e5b68fdfc0ec5b22fbe0191db04d">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Scripts/Frank_Mappa_5.6.1_control.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_recording_helper.lua" main="main" hash="122053b646bdceeb31279791671709efb8be0a15b8e18dd5403b44f32d237c0a35ea">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Scripts/Frank_Mappa_5.6.1_recording_helper.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_setup.lua" main="main" hash="122096657d394220fc742f45a092a20e1aa375469d8c297ddba824ef92216baf2b52">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Scripts/Frank_Mappa_5.6.1_setup.lua</source>
+        <source type="script" file="Frank_Mappa_samples.lua" hash="1220a1f41db2976803d0adec43f59707b46b37a6328f0142652136bff46dd93173ca">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Scripts/Frank_Mappa_samples.lua</source>
+        <source type="data" file="Frank-Mappa/Owners-Manual.pdf" hash="12208788a83d8bb42c8da93b20a3a3e5af70b58211c583a990544f3bd745a8f23ff4">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Data/Frank-Mappa/Owners-Manual.pdf</source>
+        <source type="data" file="Frank-Mappa/StreamDeck/Frank_Mappa_5.7.4.streamDeckPlugin" platform="darwin" hash="12203a82cda7c061ac1fb463e32013e241361661f18e90c73c696b7f84456f8572af">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Data/Frank-Mappa/StreamDeck/Frank_Mappa_5.7.4.streamDeckPlugin</source>
+      </version>
     </reapack>
   </category>
 </index>
