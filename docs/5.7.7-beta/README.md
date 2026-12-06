@@ -7,4 +7,4 @@ Frank Mappa 5.7.7 is in testing. This documentation update includes the manual a
 
 The profile is for the 36-key, six-dial Elgato Stream Deck + XL. It requires Stream Deck software 7.6 or later and the matching Frank Mappa 5.7.7 companion and REAPER beta helper. Use the 5.7.4 profile bundled with the public companion if you run the public 5.7.4 REAPER build.
 
-The manual covers the four engines, Matrix Solo, Samples from Hell, the Stream Deck Record tab, Live and Printed playback, and Looper recall on a positioned start. It distinguishes proven test workflows from beta coverage still in progress.
+The manual includes four annotated Stream Deck + XL photos and covers the four engines, Matrix Solo, Samples from Hell, the Stream Deck Record tab, Live and Printed playback, and Looper recall on a positioned start. It distinguishes proven test workflows from beta coverage still in progress.
