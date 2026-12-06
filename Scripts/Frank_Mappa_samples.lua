@@ -1,5 +1,5 @@
--- Frank Mappa 5.7.4. The active project owns one bank of six stereo decks.
-return function(r)
+-- Frank Mappa 5.7.7. The active project owns one bank of six stereo decks.
+return function(r,write_cue)
  -- Shared memory starts above the MIDI performance-capture buffer (ends at 929999).
  local deck_key="P_EXT:FrankMappaSampleDeck"
  local path_key="P_EXT:FrankMappaSamplePath"
@@ -10,24 +10,25 @@ return function(r)
   return current
  end
  local function decks(include_inactive)
-  local bank={}
+  local bank,duplicates={},{}
   for i=0,r.CountTracks(0)-1 do
    local track=r.GetTrack(0,i)
    local number=tonumber(track_data(track,deck_key))
-   if number and number%1==0 and number>=1 and number<=6 and not bank[number] then
+   if number and number%1==0 and number>=1 and number<=6 then
     for fx=0,r.TrackFX_GetCount(track)-1 do
      local _,ident=r.TrackFX_GetNamedConfigParm(track,fx,"fx_ident")
      local _,original=r.TrackFX_GetNamedConfigParm(track,fx,"original_name")
      if ((ident or ""):find(effect,1,true) or original=="Samples from Hell (deck FX)"
        or original=="Frank Mappa - Samples from Hell")
        and (include_inactive or (r.TrackFX_GetEnabled(track,fx) and not r.TrackFX_GetOffline(track,fx))) then
-      bank[number]={track=track,fx=fx}
+      if bank[number] then duplicates[number]=true
+      else bank[number]={track=track,fx=fx} end
       break
      end
     end
    end
   end
-  return bank
+  return bank,duplicates
  end
  local function create()
   if (r.GetPlayState()&4)~=0 then return "Stop recording before creating sample decks." end
@@ -69,12 +70,23 @@ return function(r)
  local selected=1
  local project
  local master=100
+ local initialized_master={}
+ local native_capture,armed_inventory
+ local position_captures,position_revisions={},{}
+ local wave_revisions={}
+ for number=1,6 do
+  for param=1,36 do
+   local slot=1002000+(number-1)*120+(param-1)*3
+   wave_revisions[slot]=r.gmem_read(slot)
+  end
+ end
  local bank={}
  local pending
  local sequence=math.floor(r.time_precise()*1000)%8000000
  local last_command=r.gmem_read(1000001)
  local next_poll=0
  r.gmem_write(1000000,0)
+ r.gmem_write(1000006,0)
  r.gmem_write(1000100,0)
  r.atexit(function() r.gmem_write(1000000,0);r.gmem_write(1000100,0) end)
 
@@ -83,6 +95,43 @@ return function(r)
  end
  local function set(deck,number,value)
   return r.TrackFX_SetParam(deck.track,deck.fx,number-1,value)
+ end
+
+ local function record_envelope(deck,param,previous,value,discrete)
+  if r.gmem_read(8)==1 and (r.GetPlayState()&4)~=0 then
+   local envelope=r.GetFXEnvelope(deck.track,deck.fx,param-1,false)
+   local fresh=not envelope
+   envelope=envelope or r.GetFXEnvelope(deck.track,deck.fx,param-1,true)
+   if envelope then
+    local time=r.GetPlayPosition2()
+    local scaling=r.GetEnvelopeScalingMode(envelope)
+    local shape=discrete and 1 or 0
+    local scaled=r.ScaleToEnvelopeMode(scaling,value)
+    if (fresh or r.CountEnvelopePoints(envelope)==0) and time>0 then
+     local initial=r.ScaleToEnvelopeMode(scaling,previous)
+     local found,at=r.GetEnvelopePoint(envelope,0)
+     if found and at==0 then
+      r.SetEnvelopePoint(envelope,0,at,initial,1,0,nil,true)
+     else
+      r.InsertEnvelopePoint(envelope,0,initial,1,0,false,true)
+     end
+    end
+    local index=r.GetEnvelopePointByTime(envelope,time+0.000001)
+    local found,at=r.GetEnvelopePoint(envelope,index)
+    if found and math.abs(at-time)<=0.000001 then
+     r.SetEnvelopePoint(envelope,index,at,scaled,shape,0,nil,true)
+    else
+     r.InsertEnvelopePoint(envelope,time,scaled,shape,0,false,true)
+    end
+    r.Envelope_SortPoints(envelope)
+   end
+  end
+ end
+ local function automate(deck,param,value,discrete)
+  local previous=parameter(deck,param)
+  if previous==value then return end
+  record_envelope(deck,param,previous,value,discrete)
+  set(deck,param,value)
  end
  local function alert(message)
   r.ShowMessageBox(message,"Samples from Hell",0)
@@ -140,15 +189,46 @@ return function(r)
    if parameter(deck,param)~=0 then set(deck,param,0) end
   end
  end
- local function playback(deck, playing)
+ local function record_playback(deck,playing)
+  if write_cue and r.gmem_read(8)==1 and (r.GetPlayState()&4)~=0 then
+   local label=playing and "Samples from Hell: Play" or "Samples from Hell: Stop"
+   if not write_cue(r,project,deck.track,r.GetPlayPosition2(),1,playing and 1 or 0,label,deck.fx) then
+    alert("REAPER could not write the sample playback cue.")
+   end
+  end
+ end
+ local function playback(deck,playing)
   local token=math.abs(parameter(deck,38))%8000000+1
   set(deck,38,playing and -token or token)
   set(deck,1,playing and 1 or 0)
+  record_playback(deck,playing)
  end
  local function command(op,arg,value)
   if not arg or arg%1~=0 then return end
   if op==22 then
-   if arg==0 then
+   if arg==2 then
+    local all_decks=decks(true)
+    if not next(all_decks) then return end
+    local bypass=0
+    for _,deck in pairs(all_decks) do
+     if parameter(deck,39)<0.5 then bypass=1;break end
+    end
+    r.Undo_BeginBlock2(project)
+    for _,deck in pairs(all_decks) do
+     automate(deck,39,bypass,true)
+    end
+    r.Undo_EndBlock2(project,"Samples from Hell: global FX bypass",-1)
+    r.UpdateArrange()
+   elseif arg==3 then
+    r.Undo_BeginBlock2(project)
+    for number,deck in pairs(bank) do
+     automate(deck,5,20+number*5,true)
+     automate(deck,6,18+number*6,true)
+     automate(deck,12,number*4,true)
+     automate(deck,23,8,true)
+    end
+    r.Undo_EndBlock2(project,"Samples from Hell: Samples from Chaos preset",2)
+   elseif arg==0 then
     local all_decks=decks(true)
     if not next(all_decks) then return end
     r.Undo_BeginBlock2(project)
@@ -169,6 +249,7 @@ return function(r)
   end
   if op==20 and arg==0 and value and value%1==0 and math.abs(value)<=100 then
    master=math.max(0,math.min(100,master+value))
+   for _,deck in pairs(bank) do automate(deck,37,master,false) end
    r.SetProjExtState(project,"FrankMappaSamples","MasterVolume",tostring(master))
    r.MarkProjectDirty(project)
    return
@@ -186,19 +267,116 @@ return function(r)
    elseif param==35 then r.TrackFX_Show(deck.track,deck.fx,3)
    elseif param==36 then playback(deck,true)
    elseif param==37 then playback(deck,false)
+   elseif param==40 then automate(deck,8,0,true)
    elseif param==39 then
     r.Undo_BeginBlock2(project)
     for effect_param,default in pairs(effect_defaults) do
      if parameter(deck,effect_param)~=default then set(deck,effect_param,default) end
     end
     r.Undo_EndBlock2(project,"Samples from Hell: reset deck effects",2)
-   elseif param==12 then set(deck,12,parameter(deck,12)>0 and 0 or 55)
-   elseif param==6 then set(deck,6,parameter(deck,6)>0 and 0 or 65)
-   elseif switches[param] then set(deck,param,(math.floor(parameter(deck,param))+1)%switches[param]) end
-  elseif (op==17 and number==selected or op==21 and param==7) and increments[param] and value and value%1==0 and math.abs(value)<=100 then
+   elseif param==12 then automate(deck,12,parameter(deck,12)>0 and 0 or 55,true)
+   elseif param==6 then automate(deck,6,parameter(deck,6)>0 and 0 or 65,true)
+   elseif param~=1 and switches[param] then automate(deck,param,(math.floor(parameter(deck,param))+1)%switches[param],true) end
+  elseif (op==17 and number==selected or op==21 and (param==7 or param==8)) and increments[param] and value and value%1==0 and math.abs(value)<=100 then
    local current,min,max=parameter(deck,param)
-   set(deck,param,math.max(min,math.min(max,current+value*increments[param])))
+   automate(deck,param,math.max(min,math.min(max,current+value*increments[param])),false)
   end
+ end
+ local function track_native_audio(active)
+  local recording=(r.GetPlayState()&4)~=0
+  if native_capture and (not recording or active~=native_capture.project) then
+   local capture=native_capture
+   native_capture=nil
+   for track,before in pairs(capture.tracks) do
+    if r.ValidatePtr2(capture.project,track,"MediaTrack*") then
+     for i=0,r.CountTrackMediaItems(track)-1 do
+      local item=r.GetTrackMediaItem(track,i)
+      local take=r.GetActiveTake(item)
+      if not before[item] and take and not r.TakeIsMIDI(take) then
+       r.GetSetMediaItemInfo_String(item,"P_EXT:FrankMappaSampleRecording","1",true)
+      end
+     end
+    end
+   end
+  end
+  if not recording then
+   local revision=r.GetProjectStateChangeCount(active)
+   if armed_inventory and armed_inventory.project==active and armed_inventory.revision==revision then return end
+   armed_inventory={project=active,revision=revision,tracks={}}
+   for _,deck in pairs(bank) do
+    local track=deck.track
+    if r.GetMediaTrackInfo_Value(track,"I_RECARM")==1 and r.GetMediaTrackInfo_Value(track,"I_RECMODE")==1 then
+     local before={}
+     armed_inventory.tracks[track]=before
+     for i=0,r.CountTrackMediaItems(track)-1 do
+      before[r.GetTrackMediaItem(track,i)]=true
+     end
+    end
+   end
+  elseif not native_capture and armed_inventory and armed_inventory.project==active then
+   native_capture=armed_inventory
+  end
+ end
+ local function flush_positions()
+  for track,capture in pairs(position_captures) do
+   if r.ValidatePtr2(capture.project,track,"MediaTrack*") then
+    local fx=capture.fx
+    if r.TrackFX_GetFXGUID(track,fx)~=capture.guid then
+     fx=-1
+     for index=0,r.TrackFX_GetCount(track)-1 do
+      if r.TrackFX_GetFXGUID(track,index)==capture.guid then fx=index;break end
+     end
+    end
+    local env=fx>=0 and r.GetFXEnvelope(track,fx,41,false)
+    local fresh=not env
+    env=env or (fx>=0 and r.GetFXEnvelope(track,fx,41,true))
+    if env then
+     if fresh then
+      r.DeleteEnvelopePointRange(env,-1,0.000001)
+      r.InsertEnvelopePoint(env,0,0,1,0,false,true)
+     end
+     for _,run in ipairs(capture.runs) do
+      r.DeleteEnvelopePointRange(env,run[1].time-0.000001,run[#run].time+0.000001)
+      for i,point in ipairs(run) do
+       local next_point=run[i+1]
+       local smooth=next_point and math.abs(point.value)>=1 and math.abs(next_point.value)>=1 and point.value*next_point.value>0 and math.abs(point.value-next_point.value)<0.15
+       r.InsertEnvelopePoint(env,point.time,point.value,smooth and 0 or 1,0,false,true)
+      end
+     end
+     r.Envelope_SortPoints(env)
+     r.MarkProjectDirty(capture.project)
+    end
+   end
+  end
+  position_captures={}
+  position_revisions={}
+ end
+ r.atexit(flush_positions)
+ local function record_position(deck,number)
+  local slot=1002800+4*(number-1)
+  local revision=r.gmem_read(slot)
+  if revision==position_revisions[number] then return end
+  position_revisions[number]=revision
+  if r.gmem_read(slot+3)~=r.GetMediaTrackInfo_Value(deck.track,"IP_TRACKNUMBER")-1 then return end
+  local time=r.gmem_read(slot+1)
+  local value=r.gmem_read(slot+2)
+  if time<0 then return end
+  local capture=position_captures[deck.track]
+  if not capture then
+   if value==0 then return end
+   capture={project=project,fx=deck.fx,guid=r.TrackFX_GetFXGUID(deck.track,deck.fx),runs={},points=0}
+   position_captures[deck.track]=capture
+  end
+  if capture.points>=100000 then return end
+  local run=capture.runs[#capture.runs]
+  local previous=run and run[#run]
+  if previous and previous.value==0.5 and value==0 then return end
+  if not previous or time<previous.time or time-previous.time>0.2 then
+   run={}
+   capture.runs[#capture.runs+1]=run
+  end
+  run[#run+1]={time=time,value=value==0 and 0.5 or value}
+  capture.points=capture.points+1
  end
  local function tick()
   local now=r.time_precise()
@@ -206,13 +384,17 @@ return function(r)
   next_poll=now+0.04
   local active=r.EnumProjects(-1,"")
   if active~=project then
-   project=active;selected=1;pending=nil;relinked={}
+   flush_positions()
+   project=active;selected=1;pending=nil;relinked={};initialized_master={}
    local _,stored=r.GetProjExtState(project,"FrankMappaSamples","MasterVolume")
    master=math.max(0,math.min(100,tonumber(stored) or 100))
    r.gmem_write(1000007,r.gmem_read(1000007)+1)
    r.gmem_write(1000100,0)
   end
   bank=decks()
+  track_native_audio(active)
+  local capturing=r.gmem_read(8)==1 and (r.GetPlayState()&4)~=0
+  if not capturing and next(position_captures) then flush_positions() end
   if pending then
    local response=r.gmem_read(1000102)
    if response~=0 or now>=pending.deadline then
@@ -250,10 +432,12 @@ return function(r)
     end
    end
   end
-  local mask,solos=0,false
+  local mask,solos,bypassed,deck_count=0,false,0,0
   for number,deck in pairs(bank) do
    mask=mask|(1<<(number-1))
    solos=solos or parameter(deck,31)>0.5
+   deck_count=deck_count+1
+   bypassed=bypassed+(parameter(deck,39)>=0.5 and 1 or 0)
   end
   if not bank[selected] then
    selected=0
@@ -263,15 +447,40 @@ return function(r)
    local deck=bank[number]
    r.gmem_write(1000050+number,deck and parameter(deck,7) or 0)
    r.gmem_write(1000060+number,deck and parameter(deck,1) or 0)
+   r.gmem_write(1000070+number,deck and parameter(deck,8) or 0)
+   r.gmem_write(1000080+number,deck and parameter(deck,28) or 0)
    if deck then
-    if parameter(deck,37)~=master then set(deck,37,master) end
+    if parameter(deck,40)~=number then set(deck,40,number) end
+    if capturing then
+     record_position(deck,number)
+     for param=1,36 do
+      local slot=1002000+(number-1)*120+(param-1)*3
+      local revision=r.gmem_read(slot)
+      if revision~=wave_revisions[slot] then
+       wave_revisions[slot]=revision
+       local value=r.gmem_read(slot+2)
+       if param==1 then record_playback(deck,value>0)
+       else record_envelope(deck,param,r.gmem_read(slot+1),value,switches[param]~=nil) end
+      end
+     end
+    end
+    if not initialized_master[deck.track] then
+     initialized_master[deck.track]=true
+     if not r.GetFXEnvelope(deck.track,deck.fx,36,false) and parameter(deck,37)~=master then
+      set(deck,37,master)
+     end
+    end
     local suppression=solos and parameter(deck,31)<0.5 and 1 or 0
     if parameter(deck,32)~=suppression then set(deck,32,suppression) end
    end
   end
+  for number=1,6 do
+   if bank[number] then master=parameter(bank[number],37);break end
+  end
   r.gmem_write(1000067,master)
   r.gmem_write(1000000,mask)
   r.gmem_write(1000005,selected)
+  r.gmem_write(1000006,bypassed==0 and 0 or (bypassed==deck_count and 1 or 2))
   local deck=bank[selected]
   for i=1,36 do
    if i~=32 and i~=33 then r.gmem_write(1000010+i,deck and parameter(deck,i) or 0) end
@@ -280,5 +489,5 @@ return function(r)
   for i=1,math.min(126,#name) do r.gmem_write(1000200+i,name:byte(i)) end
   r.gmem_write(1000201+math.min(126,#name),0)
  end
- return {create=create,tick=tick,command=command}
+ return {create=create,tick=tick,command=command,decks=decks}
 end

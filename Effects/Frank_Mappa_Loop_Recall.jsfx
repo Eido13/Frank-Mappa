@@ -1,0 +1,62 @@
+desc:Frank Mappa 5.7.7 Loop Recall
+version:5.7.7
+tags:MIDI
+slider1:0<0,127,1>-Loop recall revision
+slider2:0<-1000000,1000000,0.00000001>-Loop recall anchor (beats)
+slider3:0<0,16384,0.00000001>-Loop recall phase (beats)
+slider4:1<0.5,2,0.5>-Loop recall rate
+slider5:0<0,134,1>-Scene mapping slot
+slider6:0<-1000000,1000000,0.00000001>-Scene recall anchor (beats)
+slider7:0<0,126,1>-Mapping revision
+slider8:0<-1000000,1000000,0.00000001>-Mapping recall anchor (beats)
+options:gmem=FrankMappa561
+in_pin:none
+out_pin:none
+
+@init
+ext_noinit=1;
+was_running=0;
+
+@block
+running=(play_state&1)!=0;
+reposition=running && (!was_running || abs(play_position-next_position)>max(0.05,3*samplesblock/srate));
+next_position=play_position+samplesblock/srate;
+was_running=running;
+reposition && slider1>=1 && slider1<=127 && beat_position>slider2+0.000001 && (gmem[8]!=1 || !(play_state&4)) ? (
+ // Project phase at the anchor, plus elapsed quarter notes at the saved rate.
+ phase=min(268435.455,floor((slider3+(beat_position-slider2)*slider4)*1000+0.5));
+ #recall="           ";
+ str_setchar(#recall,0,240,'cu');
+ str_setchar(#recall,1,125,'cu');
+ str_setchar(#recall,2,70,'cu');
+ str_setchar(#recall,3,77,'cu');
+ str_setchar(#recall,4,82,'cu');
+ str_setchar(#recall,5,floor(slider1),'cu');
+ str_setchar(#recall,6,phase&127,'cu');
+ str_setchar(#recall,7,(phase>>7)&127,'cu');
+ str_setchar(#recall,8,(phase>>14)&127,'cu');
+ str_setchar(#recall,9,(phase>>21)&127,'cu');
+ str_setchar(#recall,10,247,'cu');
+ midisend_str(0,#recall);
+);
+
+function send_timeline_cue(kind,value) (
+ #cue="          ";
+ str_setchar(#cue,0,240,'cu');
+ str_setchar(#cue,1,125,'cu');
+ str_setchar(#cue,2,70,'cu');
+ str_setchar(#cue,3,77,'cu');
+ str_setchar(#cue,4,53,'cu');
+ str_setchar(#cue,5,55,'cu');
+ str_setchar(#cue,6,54,'cu');
+ str_setchar(#cue,7,kind,'cu');
+ str_setchar(#cue,8,value,'cu');
+ str_setchar(#cue,9,247,'cu');
+ midisend_str(0,#cue);
+);
+reposition && (gmem[8]!=1 || !(play_state&4)) ? (
+ slider5>=1 && slider5<=134 && beat_position>slider6+0.000001 ?
+  send_timeline_cue(slider5>128?10:9,slider5>128?slider5-128:slider5-1);
+ slider7>=1 && slider7<=126 && beat_position>slider8+0.000001 ?
+  send_timeline_cue(11,slider7);
+);

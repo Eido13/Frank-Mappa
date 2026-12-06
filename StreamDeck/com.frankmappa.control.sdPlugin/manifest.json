@@ -1,12 +1,12 @@
 {
   "Author": "Frank Mappa",
-  "Name": "Frank Mappa 5.7.4",
+  "Name": "Frank Mappa 5.7.7",
   "Description": "Frank Mappa mixer, MIDI engines, Samples from Hell and navigation in REAPER.",
   "Category": "Frank Mappa",
   "CategoryIcon": "icon",
   "Icon": "icon",
   "UUID": "com.frankmappa.control",
-  "Version": "5.7.4.0",
+  "Version": "5.7.7.0",
   "CodePath": "plugin.mjs",
   "Nodejs": {
     "Version": "24"
@@ -23,7 +23,7 @@
   },
   "Profiles": [
     {
-      "Name": "Frank Mappa 5.7.4",
+      "Name": "Frank Mappa 5.7.7",
       "DeviceType": 13,
       "AutoInstall": true,
       "DontAutoSwitchWhenInstalled": true

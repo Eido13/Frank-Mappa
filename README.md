@@ -7,12 +7,6 @@ Frank Mappa is a MIDI performance JSFX for REAPER. It routes a keyboard or MIDI 
 - **Ostinato** generates repeating accompaniment in several meters and subdivisions.
 - **Sequencer** creates timed figures from held notes, with an optional key and scale.
 
-## 5.7.7 beta manual and Stream Deck + XL profile
-
-The [illustrated 5.7.7 beta manual and Stream Deck + XL profile](docs/5.7.7-beta/) are available for testing. The manual includes annotated engine screenshots, annotated Stream Deck + XL photos, and step-by-step workflows for Samples from Hell, Matrix Solo, the Record tab, and performance recall. The profile requires the matching 5.7.7 companion and REAPER beta helper.
-
-The public REAPER and Stream Deck companion release is [5.7.4](https://github.com/Eido13/Frank-Mappa/releases/tag/v5.7.4).
-
 ## Install with ReaPack
 
 1. Install [ReaPack](https://reapack.com/) for your REAPER build and restart REAPER.
@@ -20,7 +14,7 @@ The public REAPER and Stream Deck companion release is [5.7.4](https://github.co
 
    `https://raw.githubusercontent.com/Eido13/Frank-Mappa/main/index.xml`
 3. Open **Extensions → ReaPack → Browse packages**, search for **Frank Mappa**, mark it for installation, and click **Apply**.
-4. Add **Frank Mappa 5.7.4** from the JSFX browser before an instrument. To enable native recording, MIDI export, instrument loading, and the in-FX manual button, run **Frank_Mappa_5.6.1_setup.lua** from the Action List in each REAPER session.
+4. Add **Frank Mappa 5.7.7** from the JSFX browser before an instrument. To enable native recording, MIDI export, instrument loading, and the in-FX manual button, run **Frank_Mappa_5.6.1_setup.lua** from the Action List in each REAPER session.
 5. Use **Extensions → ReaPack → Synchronize packages** for updates. Reload open instances or restart REAPER after updating.
 
 ## Manual install
@@ -29,12 +23,13 @@ Unzip the release installation package. In REAPER, open **Options → Show REAPE
 
 ## Samples from Hell
 
-Load instruments to create six empty sampler decks, or choose **Create sample decks only** from the instrument browser. Existing deck tracks keep their samples and settings. On the Stream Deck + XL, open **Samples from Hell**. Both pages place **Play 1–6**, **Select 1–6**, and **Stop 1–6** in the same six columns. **Browse** opens the selected deck's sample picker, and **Master Stop** stops the whole bank. The red key in the bottom-right corner switches pages.
+Load instruments to create six empty sampler decks, or choose **Create sample decks only** from the instrument browser. Existing deck tracks keep their samples and settings. On the Stream Deck + XL, open **Samples from Hell**. All three pages place **Play 1–6**, **Select 1–6**, and **Stop 1–6** in the same six columns. **Browse** opens the selected deck's sample picker, and **Master Stop** stops the whole bank. The red key in the bottom-right corner switches pages.
 
 - **Page 1** puts Speed, Granular Pitch, Formant, Glitch, Chaos, and Drive on the six dials. **Deck FX Reset** restores those six values on the selected deck, and **Global FX Reset** restores them across the bank. Speed returns to 1x. **More FX** shows the additional sampler controls and dial banks. **Back to Tabs** restores the main FX dials.
 - **Page 2** assigns one dial to each deck and includes master volume buttons.
+- **Page 3** assigns one pan dial to each deck.
 
-On macOS, the Stream Deck plugin installer is included under `Data/Frank-Mappa/StreamDeck` in the release ZIP and REAPER resource directory. Open it with Stream Deck software 7.6 or later to install the bundled profile. Reload the REAPER helper and select the **Frank Mappa 5.7.4** profile for the Stream Deck + XL after upgrading.
+On macOS, the Stream Deck plugin installer is included under `Data/Frank-Mappa/StreamDeck` in the release ZIP and REAPER resource directory. Open it with Stream Deck software 7.6 or later to install the bundled profile. Reload the REAPER helper and select the **Frank Mappa 5.7.7** profile for the Stream Deck + XL after upgrading.
 
 ## Compatibility
 
@@ -52,3 +47,13 @@ These screenshots show the engine tabs in Frank Mappa 5.5.5.
 ![Sequencer](docs/screenshots/sequencer.png)
 
 [GitHub Issues](https://github.com/Eido13/Frank-Mappa/issues)
+
+## 5.7.7 public beta
+
+Samples from Hell includes Effects, Volume, and Pan pages for six sample decks.
+Matrix Solo adds Together and Rotate. The Record tab exposes destination names
+and arm states, along with protected punch and Printed and Live playback.
+New Looper captures support positioned starts using saved seek anchors.
+Complete performance recall across all engines and legacy loop seek backfill
+remain outside the verified coverage. Windows, Linux, Intel Mac, and physical
+Stream Deck operation have not been verified for this candidate.

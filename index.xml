@@ -27,6 +27,25 @@
         <source type="data" file="Frank-Mappa/Owners-Manual.pdf" hash="12208788a83d8bb42c8da93b20a3a3e5af70b58211c583a990544f3bd745a8f23ff4">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Data/Frank-Mappa/Owners-Manual.pdf</source>
         <source type="data" file="Frank-Mappa/StreamDeck/Frank_Mappa_5.7.4.streamDeckPlugin" platform="darwin" hash="12203a82cda7c061ac1fb463e32013e241361661f18e90c73c696b7f84456f8572af">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.4/Data/Frank-Mappa/StreamDeck/Frank_Mappa_5.7.4.streamDeckPlugin</source>
       </version>
+      <version name="5.7.7" author="Eido">
+        <changelog>Public beta with Samples from Hell, Matrix Solo, recording controls, and Looper seek anchors.</changelog>
+        <source type="effect" file="Frank_Mappa_5.6.1.jsfx" hash="12209ee5663419c1c4b9607655b2f9e92c83a833397a721e4ed01f4a754130697ee4">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Effects/Frank_Mappa_5.6.1.jsfx</source>
+        <source type="effect" file="Frank_Mappa_Loop_Recall.jsfx" hash="1220a753d2c3c952ab709d91161044f397b135d7b89e117759937ef7bcc756084de3">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Effects/Frank_Mappa_Loop_Recall.jsfx</source>
+        <source type="effect" file="Frank_Mappa_Samples_from_Hell.jsfx" hash="122016095a301e6f673bb430250e28bbdcbd982daf8208ebaa7bca72a8cf9c3e798f">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Effects/Frank_Mappa_Samples_from_Hell.jsfx</source>
+        <source type="effect" file="Mappa_5.6.1_Arturia_Preset_Sender.jsfx" hash="12203ee93a06316b15923d92e13b94149c4546b8dcbe8ce34cdfa415a04f1f838233">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Effects/Mappa_5.6.1_Arturia_Preset_Sender.jsfx</source>
+        <source type="script" file="Frank_Mappa_5.6.1_Arturia_Browser_Bridge.applescript" platform="darwin" hash="12208874a05ccd7afc9eef0438d9ab8c5bb443dea51af853d43e2216c90c3a04f0c8">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_5.6.1_Arturia_Browser_Bridge.applescript</source>
+        <source type="script" file="Frank_Mappa_5.6.1_Arturia_Preset_Diagnostic.lua" hash="12206d41338bcaf9b8475aeeadb6cd4635941785b2748691ca721fd77b7df3b533e9">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_5.6.1_Arturia_Preset_Diagnostic.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_control.lua" hash="1220c499a5ca54d396c60c103b44a798883c76fe654064898bfa5fab4d819e94aaa4">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_5.6.1_control.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_recording_helper.lua" main="main" hash="1220e435cb23cd749a550a6536728dd9f1a88af125dced08bffcb16da6e274e8d44e">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_5.6.1_recording_helper.lua</source>
+        <source type="script" file="Frank_Mappa_5.6.1_setup.lua" main="main" hash="1220aa85b996c70f2b688b8bb067150951ece18c2cf8adc945d7248174a181aa2cb8">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_5.6.1_setup.lua</source>
+        <source type="script" file="Frank_Mappa_cues.lua" hash="12207cfb71376307f174e4981d7169751c6974e197678e3b6ae1c66085dc1fbce606">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_cues.lua</source>
+        <source type="script" file="Frank_Mappa_loop_recall.lua" hash="12209ba0f69d706ee0ea23fca875b306c1a6c81bb8c9abce5b9d7be20b5ead2e4747">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_loop_recall.lua</source>
+        <source type="script" file="Frank_Mappa_playback_mode.lua" hash="12201de6e3641efb4708423fd7f792f03fd0c2ad5088d058c322c477e16bd4d2b2f3">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_playback_mode.lua</source>
+        <source type="script" file="Frank_Mappa_record_targets.lua" hash="1220a9a6879bf7825cc38699523e0ca667c2390db476ba60cb16c8d56ff15e5c6184">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_record_targets.lua</source>
+        <source type="script" file="Frank_Mappa_samples.lua" hash="1220faaf28534c27f21a124800e1de8ddb520de1f7d0fa95a56a24819b7b6178993e">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Scripts/Frank_Mappa_samples.lua</source>
+        <source type="data" file="Frank-Mappa/Owners-Manual.pdf" hash="12209295404f0d00d0b75d695be7d00de7030a0ccaaeb8627d58527bc43256053261">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Data/Frank-Mappa/Owners-Manual.pdf</source>
+        <source type="data" file="Frank-Mappa/StreamDeck/Frank_Mappa_5.7.7.streamDeckPlugin" platform="darwin" hash="12201005c5c60212a08546a1ac025321743e21cf1d6ee43458f54b07739550ee697d">https://raw.githubusercontent.com/Eido13/Frank-Mappa/v5.7.7/Data/Frank-Mappa/StreamDeck/Frank_Mappa_5.7.7.streamDeckPlugin</source>
+      </version>
     </reapack>
   </category>
 </index>

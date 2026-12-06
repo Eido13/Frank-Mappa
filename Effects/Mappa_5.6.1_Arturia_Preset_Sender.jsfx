@@ -1,5 +1,5 @@
-desc:Frank Mappa 5.7.4 Arturia Preset Sender
-version:5.7.4
+desc:Frank Mappa 5.7.7 Arturia Preset Sender
+version:5.7.7
 tags:MIDI
 slider1:0<0,127,1>Playlist MSB
 slider2:0<0,127,1>Song LSB

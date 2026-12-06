@@ -2,7 +2,7 @@
 local r=reaper
 local t=r.GetSelectedTrack(0,0)
 if not t then r.ShowMessageBox("Select the Arturia instrument track first.","Mappa preset diagnostic",0); return end
-local found={}; local report={"Frank Mappa 5.7.4 preset diagnostic"}
+local found={}; local report={"Frank Mappa 5.7.7 preset diagnostic"}
 for f=0,r.TrackFX_GetCount(t)-1 do
  local _,name=r.TrackFX_GetFXName(t,f,"")
  report[#report+1]="FX: "..name

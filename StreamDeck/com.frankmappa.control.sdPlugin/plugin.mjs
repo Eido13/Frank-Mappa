@@ -10,7 +10,7 @@ const tabs = ['General', 'Harmony', 'Sequencer', 'Ostinato', 'Looper', 'Mapping'
 // REAPER uses the same aqua accent for Scenes and Matrix.
 const tabColors = ['#d5e3ff','#62ec9c','#57bdff','#bf9aff','#ffb66c','#fa95b6','#6bf0cd','#f3c1ff','#8fdff0'];
 const tabOrder = [0,8,1,2,3,4,5,6,7];
-const profileName = 'Frank Mappa 5.7.4';
+const profileName = 'Frank Mappa 5.7.7';
 const sampleColor = '#76ddd0';
 const sampleKnobs = [
   [['Speed',2,-6,4,' oct'],['Granular pitch',3,-36,36,' st'],['Formant',4,-24,24,' st'],['Glitch',12,0,100,'%'],['Chaos',6,0,100,'%'],['Drive',23,0,100,'%']],
@@ -58,12 +58,15 @@ const available = i => (state[76] ?? 0) & 1 << (i-1);
 const selectedDeck = () => state[77] ?? 0;
 const samplerReady = () => state.length >= 147;
 const deckPlaying = deck => !!state[139+deck];
+const deckMuted = deck => !!state[153+deck];
+const deckPan = deck => state[147+deck] ?? 0;
 let samplePage = 1;
 let sampleBank = 0;
 let samplerUtilities = false;
 let pendingPage;
 let pendingDeck;
 let settleUntil = 0;
+const captureLabel = () => ['Offline','Ready','Capturing','Protected'][state[185] ?? 0];
 const recordColor = '#ff4b58';
 const soloColor = '#fff332';
 const playColor = '#418cff';
@@ -82,22 +85,26 @@ const stops = [];
 let state = [];
 let request;
 let matrixNames = [];
+let recordNames = [];
+let recordPage = 0;
 let subpage = 0;
 let displayPage = -1;
 
 function readState() {
   matrixNames = [];
+  recordNames = [];
   for (const dir of bridgeDirs) {
     const stateFile = path.join(dir, 'state');
     try {
       if (Date.now() - fs.statSync(stateFile).mtimeMs > 2000) continue;
       const [values, , ...names] = fs.readFileSync(stateFile, 'utf8').split('\n');
       const snapshot = values.split(' ').map(Number);
-      if (snapshot[0] !== 1 || snapshot[147] !== 574) continue;
+      if (snapshot[0] !== 1 || snapshot[147] !== 577 || snapshot.length < 186) continue;
       const nextRequest = path.join(dir, 'request');
       if (request !== nextRequest || snapshot[109] !== state[109]) queue.length = stops.length = 0;
       request = nextRequest;
       matrixNames = names.slice(0, 16);
+      recordNames = names.slice(16, 38);
       return snapshot;
     } catch {}
   }
@@ -177,32 +184,62 @@ function pageButtons(page) {
 
 function matrixButton(slot) {
   const solo = value(24);
-  if (slot === (state.length>=109 ? 12 : 11)) return button(`Matrix Solo\n${isOn(solo)}`, [3], !!solo);
+  const limit = state[187] ?? 0;
+  const mask = state[188] ?? 0;
+  if (state.length >= 189 && slot >= 12 && slot <= 16) {
+    const size = slot - 11;
+    const active = size === 1 ? !!solo && !limit : limit === size;
+    return button(`Solo ${['One','Two','Three','Four','Five'][size-1]}`,
+      [25,size], active, active ? '#43d769' : '#ff4b58');
+  }
+  if (slot === 17 && state.length >= 190) {
+    const rotate = state[189] === 1;
+    return button(rotate ? "Rotate" : "Together", [27], rotate, navigationColor);
+  }
+  if (slot === 12) return button(`Matrix Solo\n${isOn(solo)}`, [3], !!solo);
   // The + XL has nine columns. Leave the first key empty on each channel row.
   const row = Math.floor(slot / 9);
   const column = slot % 9;
   if (row < 2 || row > 3 || column === 0) return button('');
   const channel = (row - 2) * 8 + column;
-  const selected = solo === channel;
-  return button(matrixNames[channel-1] || `Channel\n${channel}`, [5,24,selected ? 0 : channel], selected);
+  const selected = limit ? !!(mask & (1 << (channel - 1))) : solo === channel;
+  return button(matrixNames[channel-1] || `Channel\n${channel}`, limit ? [26,channel] : [5,24,selected ? 0 : channel], selected);
 }
 
 function sampleButtons(slot, page) {
   const deck = selectedDeck();
   const selectedCommand = param => deck ? [16,deck*64+param] : undefined;
-  for (const [first,label,color] of [[12,'Play',playColor],[18,'Select',selectColor],[27,'Stop',stopColor]]) {
-    if (slot < first || slot >= first+6) continue;
-    const number = slot-first+1;
-    const enabled = samplerReady() && !!available(number);
-    const playing = enabled && deckPlaying(number);
-    const cmd = first===12 ? [16,number*64+36] : first===18 ? [15,number] : [19,number];
-    return button(label+' '+number,enabled ? cmd : undefined,
-      first===18 ? deck===number : first===12 && playing,color,!enabled);
+  if (slot >= 9 && slot < 33) {
+    const first = Math.floor(slot/9)*9;
+    if (slot>=first && slot<first+6) {
+      const number = slot-first+1;
+      const enabled = samplerReady() && !!available(number);
+      const playing = enabled && deckPlaying(number);
+      const muted = enabled && deckMuted(number);
+      if (first===9) return button(playing ? `D${number}\n■` : `DECK ${number}\n▶`,
+        enabled ? (playing ? [19,number] : [16,number*64+36]) : undefined,
+        playing,playing ? recordColor : playColor,!enabled);
+      if (first===18) return button('Select '+number,enabled ? [15,number] : undefined,
+        deck===number,selectColor,!enabled);
+      return button('Mute '+number,enabled ? [16,number*64+28] : undefined,
+        muted,muted ? '#ffb547' : '#a2adba',!enabled);
+    }
   }
   if (slot === 24) return button('Browse',selectedCommand(34),false,browseColor,!deck);
-  if (slot === 26) return button('MASTER\nSTOP',samplerReady() ? [19,0] : undefined,false,stopColor);
-  if (slot === 35) return button('Page '+(3-page),['samplePage'],false,recordColor);
-  if (page === 2) {
+  if (slot === 26) return button('MASTER\nSTOP',samplerReady() ? [19,0] : undefined,true,recordColor);
+  if (slot === (page === 1 ? 34 : 25)) {
+    const bypass = state[161];
+    return button(bypass === 1 ? 'FX\nBypassed' : bypass === 2 ? 'FX\nMixed' : 'FX\nActive',
+      bypass !== undefined && state[76] ? [22,2] : undefined,!!bypass,'#e39cff');
+  }
+  if (slot === 35) return button('Page '+(page%3+1),['samplePage'],false,recordColor);
+  if (page > 1) {
+    if (page===3 && slot<6) {
+      const number=slot+1;
+      return button(`Center\nD${number}`,available(number) ? [16,number*64+40] : undefined,
+        !!available(number) && deckPan(number)===0,'#74e8e5',!available(number));
+    }
+    if (slot===8) return button(page===2 ? 'Volume' : 'Pan',undefined,false,navigationColor);
     if (slot === 33 || slot === 34) {
       const down = slot === 33;
       return button('MASTER '+(down ? '−' : '+')+'\n'+(state[146] ?? 100)+'%',
@@ -213,7 +250,6 @@ function sampleButtons(slot, page) {
   if (slot === 25) return button(samplerUtilities ? 'Back to\nTabs' : 'More FX',
     ['samplerUtilities'],samplerUtilities,navigationColor);
   if (slot === 33) return button('Deck FX\nReset',deck ? [22,1] : undefined,false,'#74e8e5',!deck);
-  if (slot === 34) return button('Global FX\nReset',samplerReady() ? [22,0] : undefined,false,'#e39cff');
   if (slot === 8) return button('Dials\n'+sampleBankNames[sampleBank],['sampleBank'],sampleBank!==0,navigationColor);
   const controls = [
     ['Reverse',10,sample(10)],
@@ -226,15 +262,53 @@ function sampleButtons(slot, page) {
   return control ? button(control[0],selectedCommand(control[1]),!!control[2],sampleColor,!deck) : button('');
 }
 
+function recordButton(slot) {
+  const revision = state[162];
+  if (slot === 10) return button('Record', ['recordPage', 0], true, recordColor);
+  if (slot === 12) return button('Arm All', [23, 23, revision], false, recordColor);
+  if (slot === 13) return button('Disarm All', [23, 0, revision], false, '#999999');
+  if (slot === 14) return button('Instruments', ['recordPage', 1], recordPage === 1, navigationColor);
+  if (slot === 15) return button('Sample Tracks', ['recordPage', 2], recordPage === 2, navigationColor);
+  if (slot === 34 && state.length >= 187) {
+    const printed = state[186] === 1;
+    return button(`Playback\n${printed ? 'Printed' : 'Live'}`, [24, 0, revision], printed, navigationColor);
+  }
+  if (slot === 35) return button(`Capture\n${captureLabel()}`, [13], !!state[2], recordColor);
+  const offset = slot - 16;
+  const instruments = recordPage === 1;
+  if (offset < 0 || offset >= (instruments ? 16 : 6)) return button('');
+  const index = instruments ? offset : 16 + offset;
+  const arm = state[163 + index] ?? -1;
+  const label = instruments ? `Ch ${offset + 1}` : `Deck ${offset + 1}`;
+  const name = Array.from(recordNames[index] || 'Track').slice(0, 22).join('');
+  return arm < 0 ? button(label + '\nUnavailable', undefined, false, '#777777')
+    : button(label + '\n' + name, [23, index + 1, revision], arm > 0, arm > 0 ? recordColor : '#999999');
+}
+
 function describe({slot, nativePage}) {
   const page = nativePage ?? samplePage;
-  if (state[1]===9 && page===1 && samplerUtilities && slot<9) return sampleButtons(slot,page);
+  if (page === 1 && recordPage) {
+    if (slot < 9) return button(tabs[tabOrder[slot]], [1, tabOrder[slot]]);
+    if (slot === 9) return button(`Global Solo\n${isOn(value(24))}`, [3], !!value(24), soloColor);
+    if (slot === 11) return button('Samples\nfrom Hell', [1, 9], false, sampleColor);
+    return recordButton(slot);
+  }
+  if (page>1 || state[1]===9) {
+    if (slot===15) return button(`Global Solo\n${isOn(value(24))}`,[3],!!value(24),soloColor);
+    if (page===1 && slot===16) return button('Record', ['recordPage', 1], false, recordColor);
+    if (slot===16) return button(`Capture\n${captureLabel()}`,[13],!!state[2],recordColor);
+    if (page===1 && slot<9) {
+      const tab=tabOrder[slot];
+      if (samplerUtilities) return sampleButtons(slot,page);
+      return button(tabs[tab],[1,tab],false,tabColors[tab]);
+    }
+    return sampleButtons(slot,page);
+  }
   if (slot < 9) return button(tabs[tabOrder[slot]],[1,tabOrder[slot]],state[1]===tabOrder[slot]);
   if (slot === 9) return button(`Global Solo\n${isOn(value(24))}`,[3],!!value(24));
-  if (slot === 10) return button(`Auto Rec\n${isOn(state[2])}`,[13],!!state[2]);
-  if (slot === 11 && state.length>=109) return button('Samples\nfrom Hell',[1,9],state[1]===9);
+  if (slot === 10) return button('Record', ['recordPage', 1], false, recordColor);
+  if (slot === 11 && state.length>=109) return button('Samples\nfrom Hell',[1,9],false);
   if (state[0] !== 1) return button(slot === 11 ? 'Open Mappa' : '');
-  if (state[1] === 9 || nativePage === 2) return sampleButtons(slot, nativePage ?? samplePage);
   if (state[1] === 8) return matrixButton(slot);
   const actions = pageButtons(state[1]);
   if (slot === 35 && actions.length > 23) return button('More',['more']);
@@ -242,11 +316,11 @@ function describe({slot, nativePage}) {
 }
 
 function keyColor(slot, action) {
+  if (!action.title) return '#000000';
   if (action.color) return action.color;
   if (slot < tabOrder.length) return tabColors[tabOrder[slot]];
   if (slot === 9) return soloColor;
   if (slot === 10) return recordColor;
-  if (!action.title) return '#000000';
   if ((slot === 11 && state.length>=109) || state[1] === 9 || action.cmd?.[0]>=19) return sampleColor;
   const [op, param] = action.cmd ?? [];
   if (op === 3 || (op === 5 && param === 24 && action.lit)) return soloColor;
@@ -282,19 +356,54 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((pairs,arg,i,list)=
   if (i%2===0) pairs.push([arg,list[i+1]]);
   return pairs;
 },[]));
+const xlDevices = new Map();
+function registerDevice(id, details) {
+  if (id && details?.size?.columns===9 && details.size.rows===4 && !xlDevices.has(id)) {
+    xlDevices.set(id,undefined);
+  }
+}
+try {
+  for (const device of JSON.parse(args['-info']).devices ?? []) registerDevice(device.id,device);
+} catch {}
+
+function switchProfile(device, payload) {
+  if (!device || ws.readyState!==WebSocket.OPEN) return;
+  ws.send(JSON.stringify({event:'switchToProfile',context:args['-pluginUUID'],device,payload}));
+}
+
+let fxOpen=false;
+let windowChangedAt=0;
+function syncProfile() {
+  const open=state[160]===1;
+  if (open!==fxOpen) {
+    fxOpen=open;
+    windowChangedAt=Date.now();
+  }
+  if (Date.now()-windowChangedAt<150 || ws.readyState!==WebSocket.OPEN) return;
+  const visibleDevices=new Set([...contexts.values()].map(control=>control.device));
+  for (const [device,previous] of xlDevices) {
+    if (previous===fxOpen) continue;
+    if (fxOpen && !visibleDevices.has(device)) switchProfile(device,{profile:profileName,page:0});
+    if (!fxOpen && previous===true && visibleDevices.has(device)) switchProfile(device,{});
+    xlDevices.set(device,fxOpen);
+  }
+}
+
 const ws = new WebSocket(`ws://127.0.0.1:${args['-port']}`);
 function send(event,context,payload) {
   if (ws.readyState===WebSocket.OPEN) ws.send(JSON.stringify({event,context,payload}));
 }
 ws.addEventListener('open',()=>ws.send(JSON.stringify({event:args['-registerEvent'],uuid:args['-pluginUUID']})));
 ws.addEventListener('message',({data})=>{
-  const {event,context,payload,device,action}=JSON.parse(data);
+  const {event,context,payload,device,action,deviceInfo}=JSON.parse(data);
+  if (event==='deviceDidConnect') registerDevice(device,deviceInfo);
+  if (event==='deviceDidDisconnect') xlDevices.delete(device);
   if (event==='willAppear') {
     const {coordinates,settings,controller}=payload;
     const dial=controller==='Encoder';
-    const nativePage=action==='com.frankmappa.control.deck-key' || action==='com.frankmappa.control.deck-volume'
-      ? 2 : Number(settings.nativePage) || undefined;
-    contexts.set(context,{dial,nativePage,slot:settings.slot ?? (dial?coordinates.column:coordinates.column+9*coordinates.row)});
+    const nativePage=Number(settings.nativePage) ||
+      (action?.startsWith('com.frankmappa.control.deck-') ? 2 : undefined);
+    contexts.set(context,{device,dial,nativePage,slot:settings.slot ?? (dial?coordinates.column:coordinates.column+9*coordinates.row)});
     if (dial) {
       send('setFeedbackLayout',context,{layout:'dial-layout.json'});
     }
@@ -304,6 +413,7 @@ ws.addEventListener('message',({data})=>{
   if (!control) return;
   if (event==='keyDown' && !control.dial) {
     const cmd=describe(control).cmd;
+    control.pressed = cmd;
     if (cmd?.[0]===19) {
       const deck=cmd[1];
       for (let i=queue.length-1;i>=0;i--) {
@@ -316,19 +426,14 @@ ws.addEventListener('message',({data})=>{
     }
   }
   if (event==='keyUp' && !control.dial) {
-    const cmd=describe(control).cmd;
+    const cmd=control.pressed;
+    control.pressed=undefined;
     if (cmd?.[0]===19) return;
     if (cmd?.[0]==='samplePage') {
       if (control.nativePage) {
-        if (!device || ws.readyState!==WebSocket.OPEN) return;
-        ws.send(JSON.stringify({
-          event:'switchToProfile',
-          context:args['-pluginUUID'],
-          device,
-          payload:{profile:profileName,page:2-control.nativePage}
-        }));
+        switchProfile(device,{profile:profileName,page:control.nativePage%3});
       } else {
-        samplePage=3-samplePage;
+        samplePage=samplePage%3+1;
       }
       for (const visible of contexts.values()) if (visible.dial) visible.last=undefined;
       for (let i=queue.length-1;i>=0;i--) if (queue[i][0]===17 || queue[i][0]===21) queue.splice(i,1);
@@ -340,24 +445,28 @@ ws.addEventListener('message',({data})=>{
         for (let i=queue.length-1;i>=0;i--) if (queue[i][0]===17) queue.splice(i,1);
       }
     }
+    else if (cmd?.[0]==='recordPage') recordPage = cmd[1];
     else if (cmd?.[0]==='more') subpage=1-subpage;
     else if (cmd?.[0]==='sampleBank') {
       sampleBank=(sampleBank+1)%sampleKnobs.length;
       for (let i=queue.length-1;i>=0;i--) if (queue[i][0]===17) queue.splice(i,1);
     }
     else {
-      if (cmd?.[0]===1) pendingPage=cmd[1];
+      if (cmd?.[0]===1) { recordPage=0; pendingPage=cmd[1]; }
       if (cmd?.[0]===15) pendingDeck=cmd[1];
       if (cmd?.[0]===1 || cmd?.[0]===15) settleUntil=Date.now()+1000;
       dispatch(cmd);
     }
   }
-  const deckVolumes=control.nativePage===2 || state[1]===9 && (control.nativePage ?? samplePage)===2;
-  if (event==='dialRotate' && control.dial && pendingPage===undefined && (pendingDeck===undefined || deckVolumes)) {
+  const mixerPage=control.nativePage ?? (state[1]===9 ? samplePage : 1);
+  if (event==='dialDown' && control.dial && mixerPage===3 && available(control.slot+1)) {
+    dispatch([16,(control.slot+1)*64+40]);
+  }
+  if (event==='dialRotate' && control.dial && !(recordPage && mixerPage===1) && pendingPage===undefined && (pendingDeck===undefined || mixerPage>1)) {
     const ticks=Math.max(-100,Math.min(100,payload.ticks));
-    if (deckVolumes) {
+    if (mixerPage>1) {
       const deck=control.slot+1;
-      if (samplerReady() && available(deck)) dispatch([21,deck*64+7,ticks]);
+      if (samplerReady() && available(deck)) dispatch([21,deck*64+(mixerPage===2 ? 7 : 8),ticks]);
     } else if (state[1]===9) {
       const deck=selectedDeck();
       const knob=dialFor(9,control.slot);
@@ -373,10 +482,12 @@ ws.addEventListener('message',({data})=>{
 ws.addEventListener('close',()=>process.exit());
 setInterval(()=>{
   state=readState();
+  syncProfile();
   if (Date.now()>=settleUntil && (pendingPage!==undefined || pendingDeck!==undefined)) queue.length=0;
   if (state[1]===pendingPage || Date.now()>=settleUntil) pendingPage=undefined;
   if (selectedDeck()===pendingDeck || Date.now()>=settleUntil) pendingDeck=undefined;
   if (displayPage!==state[1]) {
+    recordPage=0;
     displayPage=state[1]; subpage=0; samplePage=1; sampleBank=0; samplerUtilities=false;
   }
   flush();
@@ -385,14 +496,16 @@ setInterval(()=>{
       const page=state[1];
       const knob=dialFor(page,control.slot);
       let title='Dial', label='Offline', percent=0;
-      if (control.nativePage===2 || page===9 && (control.nativePage ?? samplePage)===2) {
+      const mixerPage=control.nativePage ?? (page===9 ? samplePage : 1);
+      if (mixerPage>1) {
         const deck=control.slot+1;
-        title='VOL '+deck;
+        title=(mixerPage===2 ? 'VOL ' : 'PAN ')+deck;
         label='No deck';
         if (samplerReady() && available(deck)) {
           const db=state[129+deck];
-          label=db+' dB';
-          percent=(db+60)/60*100;
+          const pan=deckPan(deck);
+          label=mixerPage===2 ? db+' dB' : pan===0 ? 'Center' : (pan<0 ? 'L ' : 'R ')+Math.abs(pan)+'%';
+          percent=mixerPage===2 ? (db+60)/60*100 : (pan+100)/2;
         }
       } else if (page===8) {
         title=volumes[control.slot];
