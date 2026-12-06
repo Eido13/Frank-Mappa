@@ -37,6 +37,8 @@ The release targets REAPER 7 on Apple silicon macOS. Arturia and SWAM features r
 
 [Owner’s manual](Data/Frank-Mappa/Owners-Manual.pdf)
 
+[SSL UF8 Expression Quick Reference](docs/5.7.7-beta/UF8-Quick-Reference.md)
+
 ## Screenshots
 
 These screenshots show the engine tabs in Frank Mappa 5.5.5.
