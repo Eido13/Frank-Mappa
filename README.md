@@ -7,6 +7,12 @@ Frank Mappa is a MIDI performance JSFX for REAPER. It routes a keyboard or MIDI 
 - **Ostinato** generates repeating accompaniment in several meters and subdivisions.
 - **Sequencer** creates timed figures from held notes, with an optional key and scale.
 
+## 5.7.7 beta manual and Stream Deck + XL profile
+
+The [illustrated 5.7.7 beta manual and Stream Deck + XL profile](docs/5.7.7-beta/) are available for testing. The manual includes annotated engine screenshots and step-by-step workflows for Samples from Hell, Matrix Solo, the Record tab, and performance recall. The profile requires the matching 5.7.7 companion and REAPER beta helper.
+
+The public REAPER and Stream Deck companion release is [5.7.4](https://github.com/Eido13/Frank-Mappa/releases/tag/v5.7.4).
+
 ## Install with ReaPack
 
 1. Install [ReaPack](https://reapack.com/) for your REAPER build and restart REAPER.
