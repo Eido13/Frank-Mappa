@@ -1,0 +1,9 @@
+Single Note Chords
+#Choose the harmony
+Select the tab, set the key and scale and choose the chord family. Use a white key first. Diatonic modes use white-key degrees. Try a static chord when you want a specific quality.
+#Voice it
+Adjust quality, inversion, voice cap, octave and direction. Compare the lowest note and top line at each setting. Switch between Same and Spread or open Fixed Parts to specify destinations. A limited range may remove voices.
+#Play over a chord
+Select a dedicated solo destination before engaging chord latch. Play the chord trigger, then play the lead. Provide enough separate channels for the backing notes. Turn latch off to release. Dynamics varies generated velocities.
+#Return to the line
+Use Return Harmony or select Harmony. Check the restored key and routing, then reduce Voices to one if needed. Live Score helps check the voicing before recording it.

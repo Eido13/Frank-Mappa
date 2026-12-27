@@ -1,0 +1,106 @@
+desc:Frank Mappa Keyboard Target
+tags:MIDI routing
+in_pin:none
+out_pin:none
+slider1:0<0,1,1{Matrix,Sampler}>Keyboard target
+
+@init
+ext_noinit=1;
+ext_midi_bus=1;
+// Incoming MIDI is on bus 1. REAPER sends bus 1 to Matrix and bus 16 to the sampler bank.
+target=slider1 ? 15 : 0;
+physical=0;
+touched=2048;
+stale=2064;
+sustain=4112;
+bend_value=4128;
+bend_seen=4144;
+
+function release_destination(bus) local(channel,key,index,status) (
+  midi_bus=bus;
+  channel=0;
+  loop(16,
+    touched[channel] ? (
+      midisend(0,$xB0|channel,64,0);
+      status=$x80|channel;
+      key=0;
+      loop(128,
+        index=channel*128+key;
+        loop(physical[index],midisend(0,status,key,0););
+        stale[index]+=physical[index];
+        key+=1;
+      );
+      midisend(0,$xB0|channel,123,0);
+      touched[channel]=0;
+    );
+    channel+=1;
+  );
+  memset(physical,0,2048);
+);
+
+@block
+new_target=slider1 ? 15 : 0;
+new_target!=target ? (
+  release_destination(target);
+  target=new_target;
+  midi_bus=target;
+  ch=0;
+  loop(16,
+    sustain[ch]>=64 ? (
+      midisend(0,$xB0|ch,64,sustain[ch]);
+      touched[ch]=1;
+    );
+    bend_seen[ch] ? midisend(0,$xE0|ch,bend_value[ch]&127,bend_value[ch]>>7);
+    ch+=1;
+  );
+);
+
+while (midirecv_str(offset,#event)) (
+  input_bus=midi_bus;
+  input_bus==0 ? (
+    length=strlen(#event);
+    length>0 ? (
+      status=str_getchar(#event,0,'cu');
+      type=status&$xF0;
+      channel=status&15;
+      midi_bus=target;
+      forward=1;
+      length==3 ? (
+        data1=str_getchar(#event,1,'cu')&127;
+        data2=str_getchar(#event,2,'cu')&127;
+        index=channel*128+data1;
+        type==$x90 && data2>0 ? (
+          physical[index]+=1;
+          touched[channel]=1;
+        ) : (type==$x80 || type==$x90) ? (
+          stale[index]>0 ? (
+            stale[index]-=1;
+            forward=0;
+          ) : (
+            forward=physical[index]>0;
+            forward ? physical[index]-=1;
+          );
+        ) : type==$xE0 ? (
+          bend_seen[channel]=1;
+          bend_value[channel]=data1+128*data2;
+        ) : type==$xB0 ? (
+          data1==64 ? (
+            sustain[channel]=data2;
+            data2>=64 ? touched[channel]=1;
+          );
+          data1==121 ? (
+            sustain[channel]=0;
+            bend_value[channel]=8192;
+          );
+          (data1==120 || data1==123) ? (
+            memset(physical+channel*128,0,128);
+            memset(stale+channel*128,0,128);
+          );
+        );
+      );
+      // Leave system messages on the Matrix path for existing timeline and transport cues.
+      status>=$xF0 ? midi_bus=0;
+      forward ? midisend_str(offset,#event);
+    );
+  ) : input_bus!=15 ? midisend_str(offset,#event);
+);

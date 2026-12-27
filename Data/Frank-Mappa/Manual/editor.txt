@@ -1,0 +1,9 @@
+Sample editor and kits
+#Trim and tune
+Stop transport. Open Sampler, choose a deck and Load WAV. Check Waveform, adjust start and end, then audition. Open Editor for Keyboard and Sound and Loop. Root from WAV filename needs a meaningful pitch in the filename.
+#Play a sound across the keyboard
+Choose One Shot for a trigger or Keyboard Instrument for pitched playing. Set root, low and high notes, pitch mode, voices, envelope and bend range. Try Wrap or Ping Pong and a short crossfade to soften loop joins.
+#Build a kit
+Single Note and Learn Note assign a trigger key. Play the intended note, load the corresponding sound and check the assignment. Next Key moves through the slots. More Controls reveals additional controls such as Clear Key. Check adjacent notes.
+#Move a sound
+Save Instrument writes a .mappainstrument folder in Music/Frank Mappa Instruments. Keep the WAV and instrument.txt together. Use Open Instrument to select the definition. Save the project with its Media folder and test it before moving originals.

@@ -1,0 +1,31 @@
+desc:Frank Mappa Surface Controls
+slider1:0<0,1,1{Pass through,Matrix pedals}>UF8 footswitches
+slider2:0<0,1,1{Standard,Left hold inverted}>Pedal layout
+// Only the dedicated Rea-Sixty receive uses this filter.
+options:gmem=FrankMappa580
+@init
+
+fs_down=0; hold_guard=0;
+@block
+hold_guard=max(0,hold_guard-samplesblock);
+while(midirecv(offset,status,data)) (
+ cc=data&127;
+ slider1 && status==176 && (cc==64 || cc==67) ? (
+  bit=cc==64?1:2;
+  down=(data>>8)>=64;
+  slider2 && cc==64 ? down=!down;
+  down ? (
+   !(fs_down&bit) && !(slider2 && cc==64 && hold_guard>0) ? (
+    fs_down|=bit;
+    slider2 ? (
+     cc==64 ? hold_guard=offset+0.06*srate;
+     cc=131-cc; // swap Add Hold and Release All on this dedicated route
+    );
+    // Dedicated pedal messages.
+    gmem[1319000]+=1;gmem[1319001]=cc;
+    buf=0;buf[0]=240;buf[1]=125;buf[2]=70;buf[3]=77;buf[4]=72;buf[5]=cc;buf[6]=247;
+    midisend_buf(offset,buf,7);
+   );
+  ) : fs_down&=3-bit;
+ ) : (status & 240)==176 ? midisend(offset,status,data);
+);

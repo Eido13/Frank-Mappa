@@ -1,0 +1,9 @@
+Your first sound
+#Start small
+Create a blank project and one track. Turn the track down. Add JS: Frank Mappa 5.8.0 followed by ReaSynth on that same track. Leave the routing and engine settings at their defaults. Run setup and look for Helper Connected.
+#Play without hardware
+Select the track. Choose Insert > New MIDI item, double-click it and draw a few notes around middle C. Return to the start and press Play. Raise the track level gradually. You should hear each note once.
+#Play from a keyboard
+Select Input > MIDI on the track, choose an enabled keyboard, arm the track and enable input monitoring. Stop transport and play. Recording is optional. REAPER's virtual MIDI keyboard can also feed a monitored track.
+#Check your result
+Bypass ReaSynth and listen for silence. Enable it again. Select Harmony and raise Voices to hear more pitches. Return to one voice for a single line. Save a project copy. Quick Start reopens the welcome guide.

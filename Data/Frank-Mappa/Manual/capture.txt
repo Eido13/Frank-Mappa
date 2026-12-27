@@ -1,0 +1,9 @@
+Capture and punch
+#Protect the project
+Save a new copy. Set normal recording or a time-selection punch. Inspect items that overlap either boundary. Protect can disarm tracks with existing material for the pass. Check skipped destinations after stopping.
+#Record selected changes
+Use Touch Replace only on a test copy first. Check the punch status, touch the intended controls, release and stop. Inspect notes before and after the edited span. Hold Punch can keep a pass active beyond a single gesture.
+#Compare performances
+Use Re-perform to audition a pass. Inspect the draft, then choose Commit Draft to keep it or Discard Draft to reject it. Stop if the routing changes unexpectedly. Capture and protection indicators describe the active pass.
+#Export with care
+Replace for Looper export can mute material inside the time selection after confirmation. Check boundary-crossing items. Shared automation, backward seeks, overlapping notes and full recall across engines need extra testing.

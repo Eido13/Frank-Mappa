@@ -1,0 +1,9 @@
+Matrix
+#Pass a line between instruments
+Enable two routed channel keys. Choose In Order and a note group of one. Play four separated notes. The destinations alternate. Increase the group size to stay longer on a sound. Random changes the order. Check the trigger choice if repeated pitches behave differently.
+#Keep notes in range
+Range Routing uses available range information. Set Range adjusts the limits. Check both ends on the actual instrument. A missing voice can mean that no eligible free destination can take that pitch. Note View helps trace attacks.
+#Solo and hold
+Choose Solo One through Solo Five and select members. Together plays the group at once. Rotate takes turns. Global Solo switches the lead. Use Hold to sustain a part, release it before changing the group and use Panic for stuck notes.
+#Include samples
+Start with loaded decks and Keyboard Matrix. Choose Decks with ENC MODE. Click D1 through D6 to toggle participation and turn to set dB. A missing deck needs a valid track and send. The bus is separate from the 16 instrument channels.

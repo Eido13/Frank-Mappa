@@ -1,0 +1,9 @@
+Ostinato
+#Start a repeating accompaniment
+Open Ostinato in the header and choose Toggle Ostinato. Set a rhythm and select Static chord or a progression. Start REAPER transport. The pattern follows the host clock and can wait for the next bar.
+#Supply the notes
+For a static pattern, hold several notes across an enabled ensemble. With latch on, a short input group is remembered. With latch off, hold the chord. Use a progression to choose a preset harmonic sequence and set its key and length.
+#Set the feel
+Compare the available waltz, swing, bossa and asymmetric meter patterns. Set Speed to Half, Normal or Double and balance Volume. Some changes take effect at the next bar. The upper chord parts require multiple receiving channels.
+#Stop and switch
+Stop transport and disable Ostinato before using Sequencer. Mapping modes can take priority over accompaniment. In a 5.7.7 project verify the Ostinato enable envelope. Keyboard target has a separate parameter in this beta.

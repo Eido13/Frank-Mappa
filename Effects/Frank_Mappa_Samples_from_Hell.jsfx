@@ -1,7 +1,7 @@
-desc:Samples from Hell (deck FX)
-version:5.7.7
+desc:Samples from Hell 5.8.0 (deck FX)
+version:5.8.0
 tags:sampler granular stereo
-options:gmem=FrankMappa561 maxmem=8388608 no_meter
+options:gmem=FrankMappa580 maxmem=16777216 no_meter
 in_pin:Left
 in_pin:Right
 out_pin:Left
@@ -52,17 +52,79 @@ slider40:0<0,6,1>-Sampler deck number
 slider41:0<0,604801,0.000001>-Timeline sample anchor
 slider42:0<-2,2,0.0000001>-Timeline source position
 slider43:0<0,1,1{Live,Printed}>-Playback source
+slider44:0<0,1,1{Active,Bypassed}>-Glitch bypass
+slider45:0<0,1,1{Active,Bypassed}>-Chaos bypass
+
+slider46:1<0,1,1{Off,On}>-Keyboard enabled
+slider47:60<0,127,1>-Root MIDI note
+slider48:0<0,127,1>-Lowest MIDI note
+slider49:127<0,127,1>-Highest MIDI note
+slider50:0<0,16,1>-Input channel (0 = omni)
+slider51:0<0,1,1{Pitched,Constant}>-Pitch mode
+slider52:1<0,1,1{One shot,Sustained}>-Trigger mode
+slider53:8<1,16,1>-Voice limit (1 = mono)
+slider54:0<0,1,1{Off,On}>-Sustain loop
+slider55:0<0,100,0.01>-Loop start (%)
+slider56:100<0,100,0.01>-Loop end (%)
+slider57:4<0,500,0.1>-Loop crossfade (ms)
+slider58:0<-48,48,1>-Coarse tuning (semitones)
+slider59:0<-100,100,1>-Fine tuning (cents)
+slider60:3<0,2000,1>-Attack (ms)
+slider61:80<0,4000,1>-Decay (ms)
+slider62:100<0,100,1>-Sustain (%)
+slider63:70<0,4000,1>-Release (ms)
+slider64:80<0,100,1>-Velocity sensitivity (%)
+slider65:18000<30,20000,1:log>-Low-pass cutoff (Hz)
+slider66:0<0,95,0.1>-Low-pass resonance (%)
+slider67:2<0,48,1>-Pitch bend range (semitones)
+slider68:0<0,8000000,1>-Editor waveform request
+slider69:0<0,1,1{Deck trigger,Keyboard range}>-Keyboard mapping
+
+slider70:0<0,100,0.1>-Sample fade in (% of trim)
+slider71:0<0,100,0.1>-Sample fade out (% of trim)
 
 @init
+function trim_gain(pos,first,last) local(span,left,right) (
+ span=max(1,last-first-1);
+ left=(pos-first)/span;
+ right=1-left;
+ slider10 ? (left=1-left;right=1-right;);
+ max(0,min(slider70>0?100*left/slider70:1,slider71>0?100*right/slider71:1));
+);
+
+ext_midi_bus=1;
 ext_noinit=1;
 function publish_waveform_edit(p,previous,value) local(slot) (
- slider40>=1 && slider40<=6 && gmem[2]==1 && gmem[8]==1 && (play_state&1) ? (
+ slider40>=1 && slider40<=6 && gmem[2]==1 && (gmem[8]==1 || gmem[1000742]==1) && (play_state&1) ? (
   slot=1002000+(slider40-1)*120+(p-1)*3;
   gmem[slot+1]=previous;
   gmem[slot+2]=value;
   gmem[slot]+=1;
  );
 );
+sk_voices=8260000;
+sk_size=16;
+sk_pedal=sk_voices+16*sk_size;
+sk_bend=sk_pedal+16;
+sk_events=sk_bend+16;
+sk_event_capacity=2048;
+sk_origin=12;
+sk_active=0;
+sk_channel=1;
+sk_note=2;
+sk_position=3;
+sk_increment=4;
+sk_level=5;
+sk_phase=6;
+sk_key_down=7;
+sk_velocity=8;
+sk_serial=9;
+sk_release_step=10;
+sk_is_one_shot=11;
+sk_next_serial=0;
+sk_load_status=0;
+
+
 bank_size=3932160;
 peaks=7864320;
 grain=7864832;
@@ -88,7 +150,7 @@ function read_sample(path) local(h,ch,rate,items,base,n,i,p,j,b,mag) (
     base=sample_base==0 ? bank_size : 0;
     n=file_mem(h,base,items);
     n==items ? (
-     sample_base=base; channels=ch; source_rate=rate; frames=floor(items/ch);
+     wave_dirty=1; sample_base=base; channels=ch; source_rate=rate; frames=floor(items/ch);
      i=0;
      loop(192,
       j=0; mag=0;
@@ -103,7 +165,7 @@ function read_sample(path) local(h,ch,rate,items,base,n,i,p,j,b,mag) (
      while(p>=0 && str_getchar(path,p,'cu')!=47 && str_getchar(path,p,'cu')!=92) (p-=1;);
      strcpy_from(#sample_name,path,p+1);
      strcmp(#sample_path,path)!=0 ? strcpy(#sample_path,path);
-     reset_source=1;cue_pending=0;
+     reset_source=1;cue_pending=0;memset(sk_voices,0,16*sk_size);memset(sk_pedal,0,16);
      status=1;
     ) : status=-2;
    ) : status=-3;
@@ -153,12 +215,182 @@ function spectral(p) local(i,src,w,bin,phase,c,s,l,r,amp) (
  spectral_ready=1;
 );
 
+function sk_wrap_distance(sk_distance sk_span) (sk_distance-sk_span*floor(sk_distance/sk_span););
+
+function sk_fetch(sk_pos sk_side) local(sk_a sk_b sk_fraction sk_data) (
+  sk_pos=max(sk_start_frame,min(sk_end_frame-1,sk_pos));
+  sk_a=floor(sk_pos);
+  sk_b=min(sk_a+1,sk_end_frame-1);
+  sk_fraction=sk_pos-sk_a;
+  sk_data=sample_base+min(sk_side,channels-1);
+  sk_data[sk_a*channels]+sk_fraction*(sk_data[sk_b*channels]-sk_data[sk_a*channels]);
+);
+
+// Sixteen additional independent one-shot zones share this deck's voice pool.
+zone_table=8280000;
+zone_lookup=8280200;
+zone_audio=8388608;
+zone_stride=491520;
+function load_zone(slot,key,path) local(h,ch,rate,n,base,z,result) (
+ z=zone_table+(slot-1)*4; base=zone_audio+(slot-1)*zone_stride;
+ result=-1;
+ key==0 ? (
+  z[0]>0 ? zone_lookup[z[0]]=0;
+  memset(z,0,4);strcpy(100+slot,"");result=1;
+ ) : key>=1 && key<=128 ? (
+  h=file_open(path);
+  h>=0 ? (
+   file_riff(h,ch,rate);n=file_avail(h);
+   result=-2;
+   (ch==1 || ch==2) && rate>0 && n>=ch*2 ? (
+    n>zone_stride ? result=-3 : file_mem(h,base,n)==n ? (
+     z[0]>0 ? zone_lookup[z[0]]=0;
+     z[0]=key;z[1]=ch;z[2]=rate;z[3]=floor(n/ch);
+     zone_lookup[key]=slot;
+     strcpy(100+slot,path);result=1;
+    );
+   );
+   file_close(h);
+  );
+ );
+ result;
+);
+function sk_release_voice(sk_v) (
+  sk_v[sk_phase]!=3 ? (
+    sk_v[sk_phase]=3;
+    sk_v[sk_release_step]=sk_v[sk_level]/sk_release_samples;
+  );
+);
+
+function sk_voice_event(sk_status,sk_key,sk_value) local(sk_type sk_ch sk_slot sk_v sk_candidate sk_oldest sk_first_releasing sk_age zone z) (
+  zone=sk_status&1024 ? zone_lookup[sk_key+1] : 0;
+  sk_type=sk_status&$xF0;
+  sk_ch=sk_status&15;
+  (sk_type==$x80 || (sk_type==$x90 && sk_value==0)) ? (
+    // Match the oldest physical key-down for stacked same-note events.
+    sk_candidate=-1;
+    sk_oldest=sk_next_serial+1;
+    sk_slot=0;
+    loop(16,
+      sk_v=sk_voices+sk_slot*sk_size;
+      sk_v[sk_active] && sk_v[sk_channel]==sk_ch && sk_v[sk_origin]==(sk_status&1792) && sk_v[sk_note]==sk_key && sk_v[sk_key_down] && sk_v[sk_serial]<sk_oldest ? (
+        sk_oldest=sk_v[sk_serial];
+        sk_candidate=sk_v;
+      );
+      sk_slot+=1;
+    );
+    sk_candidate>=0 ? (
+      sk_candidate[sk_key_down]=0;
+      !sk_candidate[sk_is_one_shot] && !sk_pedal[sk_ch] ? sk_release_voice(sk_candidate);
+    );
+  ) : sk_type==$x90 && slider46 && (frames>=2 || zone>0) && (sk_status&1024 || (slider69 ? (sk_key>=slider48 && sk_key<=slider49) : (sk_status&1792 || sk_key==36))) && (sk_status&256 || slider50==0 || sk_ch==slider50-1) ? (
+    sk_candidate=-1;
+    sk_oldest=sk_next_serial+1;
+    sk_first_releasing=2;
+    sk_slot=0;
+    loop(floor(slider53),
+      sk_v=sk_voices+sk_slot*sk_size;
+      sk_age=sk_v[sk_active] ? (sk_v[sk_phase]==3 ? 0 : 1) : -1;
+      (sk_age<sk_first_releasing || (sk_age==sk_first_releasing && sk_v[sk_serial]<sk_oldest)) ? (
+        sk_first_releasing=sk_age;
+        sk_oldest=sk_v[sk_serial];
+        sk_candidate=sk_v;
+      );
+      sk_slot+=1;
+    );
+    sk_v=sk_candidate;
+    memset(sk_v,0,sk_size);
+    sk_next_serial+=1;
+    sk_v[sk_active]=1;
+    sk_v[sk_origin]=sk_status&1792;
+    sk_v[sk_channel]=sk_ch;
+    sk_v[sk_note]=sk_key;
+    sk_v[sk_position]=slider10 ? sk_end_frame-1 : sk_start_frame;
+    sk_v[sk_increment]=(slider10 ? -1 : 1)*source_rate/srate
+      * 2^(((sk_status&1024 || slider51 || !slider69 ? 0 : sk_key-slider47)+slider58+slider59/100)/12);
+    sk_v[13]=zone;
+    sk_v[14]=sk_v[15]=1;
+    sk_status&1024 ? (
+     mix_index=1329000+slider40*40+2*zone;
+     mix_amp=10^(gmem[mix_index]/20);
+     mix_pan=gmem[mix_index+1]*.01;
+     sk_v[14]=mix_amp*sqrt(1-max(0,mix_pan));
+     sk_v[15]=mix_amp*sqrt(1+min(0,mix_pan));
+    );
+    zone>0 ? (
+     z=zone_table+(zone-1)*4;
+     sk_v[sk_position]=slider10 ? z[3]-1 : 0;
+     sk_v[sk_increment]=(slider10 ? -1 : 1)*z[2]/srate*2^((slider58+slider59/100)/12);
+    );
+    sk_v[sk_velocity]=1+(sk_value/127-1)*slider64/100;
+    sk_v[sk_key_down]=1;
+    sk_v[sk_serial]=sk_next_serial;
+    sk_v[sk_is_one_shot]=(sk_status&1024) || !slider69 || slider52==0;
+  ) : sk_type==$xE0 ? (
+    sk_bend[sk_ch]=(sk_key+128*sk_value-8192)/8192;
+  ) : sk_type==$xB0 && (sk_key==64 || sk_key==120 || sk_key==121 || sk_key==123) ? (
+    sk_key==64 ? sk_pedal[sk_ch]=sk_value>=64 : sk_pedal[sk_ch]=0;
+    sk_key==121 ? sk_bend[sk_ch]=0;
+    sk_slot=0;
+    loop(16,
+      sk_v=sk_voices+sk_slot*sk_size;
+      sk_v[sk_active] && sk_v[sk_channel]==sk_ch ? (
+        sk_key==120 ? sk_v[sk_active]=0 :
+        sk_key==123 ? (sk_v[sk_key_down]=0; !sk_v[sk_is_one_shot] ? sk_release_voice(sk_v);) :
+        !sk_pedal[sk_ch] && !sk_v[sk_key_down] && !sk_v[sk_is_one_shot] ? sk_release_voice(sk_v);
+      );
+      sk_slot+=1;
+    );
+  );
+);
+
+
+function sampler_event(offset,msg,key,value) local(kind,event) (
+ kind=msg&$xF0;
+ (kind==$x80 || kind==$x90 || kind==$xB0 || kind==$xE0) ? (
+  // Only block attacks. Releases and pedal state must still get through.
+  midi_bus==0 && sk_kit && kind==$x90 && value>0 && gmem[1328001]==slider40 && gmem[1328002]==0 ? gmem[1328002]=key+1;
+  midi_bus==0 && sk_follow && kind==$x90 && value>0 &&
+    (sk_kit ? (gmem[1328001]>0 || (gmem[1328010+slider40]!=key+1 && !zone_lookup[key+1])) : !sk_selected) ? 0 :
+  sk_event_count<sk_event_capacity ? (
+   event=sk_events+sk_event_count*4;
+   event[0]=offset;event[1]=msg+(midi_bus==14?256:(midi_bus==0 && sk_follow?(sk_kit?1024:512):0));event[2]=key;event[3]=value;
+   sk_event_count+=1;
+  ) : sk_overflow=1;
+  1;
+ ) : 0;
+);
+function sampler_publish() local(request,idx) (
+ request=gmem[1016200];
+ request>0 && request==slider68 && request!=sk_last_wave ? (
+  sk_last_wave=request;
+  idx=0;
+  loop(192,gmem[1016216+idx]=frames>=2 ? peaks[idx] : 0;idx+=1;);
+  gmem[1016201]=frames;
+  gmem[1016200]=0;
+ );
+);
+@slider
+sampler_publish();
+
 @serialize
-serial_version=2;
+serial_version=3;
 file_var(0,serial_version);
 file_string(0,#sample_path);
 serial_version>=2 ? (restore_command=slider38; file_var(0,restore_command););
-file_avail(0)>=0 ? (
+zone_restore=file_avail(0)>=0;
+zone_restore ? (memset(zone_table,0,64);memset(zone_lookup,0,129););
+serial_version>=3 ? (
+ zi=1;loop(16,
+  zk=zone_table[(zi-1)*4];file_var(0,zk);
+  zk>0 ? (
+   file_string(0,100+zi);
+   zone_restore ? (strcpy(#restore_zone,100+zi);load_zone(zi,zk,#restore_zone););
+  );
+  zi+=1;
+ );
+);
+zone_restore ? (
  strlen(#sample_path)>0 ? read_sample(#sample_path);
  stopped_on_restore=1;
 );
@@ -172,10 +404,15 @@ transaction>0 && transaction==slider33 && transaction!=seen_transaction && host_
  strcpy(#candidate,"");
  i=0;
  loop(path_size,str_setchar(#candidate,i,gmem[1010000+i],'cu');i+=1;);
+ zone_slot=floor(gmem[1000103]);
+ zone_slot>=1 && zone_slot<=16 ? (
+  gmem[1000102]=load_zone(zone_slot,floor(gmem[1000104]),#candidate);
+ ) : (
  read_sample(#candidate)>0 ? (
   slider1=0; sliderchange(1);
  );
  gmem[1000102]=status;
+ );
  gmem[1000100]=0;
 );
 stopped_on_restore ? (
@@ -197,6 +434,32 @@ timeline_reposition && gmem[8]!=1 && slider41>=1 && play_position>slider41-1 ? (
  timeline_playing=cue_command; restore_position=cue_command;
 );
 next_position=play_position+samplesblock/srate;
+// The keyboard send arrives on bus 1. Matrix voices on bus 15 remain independent.
+sk_target=gmem[1000005];
+sk_follow=gmem[2]==1 && gmem[1000049]==1 && sk_target>=1 && sk_target<=6 && slider40>0;
+sk_kit=sk_follow && gmem[1328000]==1;
+sk_selected=sk_follow && !sk_kit && slider40==sk_target;
+sk_previously_selected && !sk_selected ? (
+ sk_slot=0;
+ loop(16,
+  sk_v=sk_voices+sk_slot*sk_size;
+  sk_v[sk_active] && sk_v[sk_origin]==512 ? (
+   sk_v[sk_key_down]=0;
+   sk_v[sk_phase]=3;
+   sk_v[sk_release_step]=sk_v[sk_level]/max(1,srate*.005);
+  );
+  sk_slot+=1;
+ );
+);
+sk_previously_selected=sk_selected;
+sk_event_count=sk_event_read=sk_sample_offset=0;
+sk_overflow=0;
+sampler_publish();
+slider40>0 && sk_kit && gmem[1329400+slider40]>0 ? (
+ preview_key=gmem[1329400+slider40]-1;
+ gmem[1329400+slider40]=0;
+ sk_voice_event(1168,preview_key,110);sk_running=1;
+);
 while(midirecv_str(cue_offset,#cue_message)) (
  strlen(#cue_message)==10 && str_getchar(#cue_message,0,'cu')==240 &&
  str_getchar(#cue_message,1,'cu')==125 && str_getchar(#cue_message,2,'cu')==70 &&
@@ -208,7 +471,47 @@ while(midirecv_str(cue_offset,#cue_message)) (
    restore_position=0;
    timeline_playing=cue_command;
   );
- ) : midisend_str(cue_offset,#cue_message);
+ ) : (
+  strlen(#cue_message)==3 && (midi_bus!=14 || (str_getchar(#cue_message,0,'cu')&15)==slider40-1) ?
+   sampler_event(cue_offset,str_getchar(#cue_message,0,'cu'),str_getchar(#cue_message,1,'cu'),str_getchar(#cue_message,2,'cu'));
+  midi_bus!=14 ? midisend_str(cue_offset,#cue_message);
+ );
+);
+// Rebuild the selected viewport only after a load, scroll or zoom.
+slider40>0 && gmem[1325000]==slider40 ? (
+ wz=max(1,gmem[1325001]); ws=max(0,gmem[1325002]);
+ wave_dirty || wave_zoom!=wz || wave_scroll!=ws || wave_deck!=slider40 ? (
+  wave_dirty=0; wave_zoom=wz; wave_scroll=ws; wave_deck=slider40;
+  wi=0;loop(384,
+   wj=0;wm=0;
+   frames>=2 ? loop(16,
+    wb=sample_base+min(frames-1,floor(frames*(ws+(wi+wj/16)/(384*wz))))*channels;
+    wm=max(wm,max(abs(wb[0]),abs(wb[channels-1])));wj+=1;
+   );
+   gmem[1325100+slider40*400+wi]=wm;wi+=1;
+  );
+ );
+) : wave_deck=0;
+sk_attack_samples=max(1,slider60*srate/1000);
+sk_decay_samples=max(1,slider61*srate/1000);
+sk_release_samples=max(1,slider63*srate/1000);
+sk_sustain=slider62/100;
+sk_filter_g=tan($pi*min(slider65,srate*0.45)/srate);
+sk_filter_k=2-1.94*slider66/100;
+sk_filter_norm=1/(1+sk_filter_g*(sk_filter_g+sk_filter_k));
+frames>=2 ? (
+  sk_start_frame=min(frames-2,floor(frames*slider13/100));
+  sk_end_frame=min(frames,max(sk_start_frame+2,ceil(frames*slider14/100)));
+  sk_loop_start=min(sk_end_frame-2,max(sk_start_frame,floor(frames*slider55/100)));
+  sk_loop_end=min(sk_end_frame,max(sk_loop_start+2,ceil(frames*slider56/100)));
+  sk_crossfade=min((sk_loop_end-sk_loop_start)*0.25,slider57*source_rate/1000);
+);
+
+(!slider46 || sk_overflow) ? (
+ sk_event_count=0;
+ memset(sk_pedal,0,16);
+ sk_slot=0;
+ loop(16,sk_v=sk_voices+sk_slot*sk_size;sk_v[sk_active] ? sk_release_voice(sk_v);sk_slot+=1;);
 );
 slider38!=seen_playback_command ? (
  seen_playback_command=slider38;
@@ -220,6 +523,7 @@ cue_command>=0 ? (
  stop_latched=!cue_command;
  slider1=cue_command;sliderchange(1);
  stop_latched ? (
+  memset(sk_voices,0,16*sk_size);memset(sk_pedal,0,16);
   envelope=echo_tail=echo_fill=was_playing=0;
   cue_pending=seek_requested=spectral_ready=freeze_s=0;
  );
@@ -289,7 +593,7 @@ frames>=2 ? (
  restore_position ? rate_s=target_rate;
  smooth=1-exp(-1/(0.009*srate));
  morph=bypass ? 0 : slider30*0.01;
- chaos=slider6*0.01*morph;
+ chaos=(slider45 ? 0 : slider6)*0.01*morph;
  grain_mix=freeze_mode==1 ? 1 : min(1,(slider5*0.01+abs(slider3)*0.055+chaos*0.38)*morph);
  grain_samples=max(8,slider15*0.001*srate);
  hop=grain_samples/(2+slider17*0.02);
@@ -314,7 +618,7 @@ frames>=2 ? (
  master_gain=slider37*0.01;
 );
 
-host_running && gmem[8]==1 && slider40>=1 && slider40<=6 ? (
+host_running && (gmem[8]==1 || (gmem[1000742]==1 && !timeline_playing)) && slider40>=1 && slider40<=6 ? (
  position_slot=1002800+4*(slider40-1);
  gmem[position_slot+1]=play_position;
  gmem[position_slot+2]=slider1 && frames>=2 ? (1+location/frames)*dir*turn : 0;
@@ -375,12 +679,15 @@ frames>=2 && !stop_latched ? (
    idx=2*(spectral_pos%1024); spectral_pos=(spectral_pos+1)%1024;
    l+=(fft_l[idx]/1024-l)*freeze_s;r+=(fft_r[idx]/1024-r)*freeze_s;
   );
+  slider70 || slider71 ? (
+   trim_level=trim_gain(location,start_frame,end_frame);l*=trim_level;r*=trim_level;
+  );
   lfo_phase=wrap(lfo_phase+slider19*2*$pi/srate,0,2*$pi);
   run && freeze_mode==0 ? (
    motion=chaos>0 ? 2^(chaos*0.5*sin(lfo_phase)) : 1;
    location+=rate_s*turn*motion;
    glitch_clock-=1;
-   glitch_amt=min(1,(slider12*0.01+chaos*0.32)*morph);
+   glitch_amt=slider44 ? 0 : min(1,(slider12*0.01+chaos*0.32)*morph);
    glitch_amt>0 && glitch_clock<=0 ? (
     glitch_clock=max(32,srate*60/max(60,tempo)/4);
     rand(1)<glitch_amt ? (
@@ -474,6 +781,104 @@ frames>=2 && !stop_latched ? (
   spl1+=master_gain*wet_r/(1+abs(wet_r));
  );
 );
+
+sk_clock=max(0,sk_clock-1);
+sk_glitch_tick=sk_clock==0;
+sk_glitch_tick ? sk_clock=max(32,srate*60/max(60,tempo)/4);
+(sk_running || sk_event_read<sk_event_count) ? (
+while(sk_event_read<sk_event_count && (sk_events+sk_event_read*4)[0]<=sk_sample_offset) (
+  sk_event=sk_events+sk_event_read*4;
+  sk_voice_event(sk_event[1],sk_event[2],sk_event[3]);
+  sk_event_read+=1;
+);
+sk_sample_offset+=1;
+sk_sum_l=sk_sum_r=0;
+sk_running=0;
+sk_slot=0;
+loop(16,
+  sk_v=sk_voices+sk_slot*sk_size;
+  sk_v[sk_active] && sk_v[13]>0 ? (
+    sk_running=1;
+    zs=sk_v[13];zd=zone_table+(zs-1)*4;
+    zpos=sk_v[sk_position];
+    zpos<0 || zpos>=zd[3] || zd[0]!=sk_v[sk_note]+1 ? sk_v[sk_active]=0 : (
+      za=floor(zpos);zb=min(za+1,zd[3]-1);zf=zpos-za;
+      zbase=zone_audio+(zs-1)*zone_stride;
+      zl=zbase[za*zd[1]]*(1-zf)+zbase[zb*zd[1]]*zf;
+      zr=zd[1]==1 ? zl : zbase[za*2+1]*(1-zf)+zbase[zb*2+1]*zf;
+      zv=sk_v[sk_velocity]*min(1,(zd[3]-zpos)/32);
+      sk_sum_l+=zl*zv*sk_v[14];sk_sum_r+=zr*zv*sk_v[15];
+      sk_v[sk_position]+=sk_v[sk_increment];
+    );
+  ) : sk_v[sk_active] && frames>=2 ? (
+    sk_running=1;
+    sk_pos=sk_v[sk_position];
+    sk_pos<sk_start_frame || sk_pos>=sk_end_frame ? sk_v[sk_active]=0 : (
+      sk_v[sk_phase]==0 ? (
+        sk_v[sk_level]=min(1,sk_v[sk_level]+1/sk_attack_samples);
+        sk_v[sk_level]>=1 ? sk_v[sk_phase]=1;
+      ) : sk_v[sk_phase]==1 ? (
+        sk_v[sk_level]=max(sk_sustain,sk_v[sk_level]-(1-sk_sustain)/sk_decay_samples);
+        sk_v[sk_level]<=sk_sustain ? sk_v[sk_phase]=2;
+      ) : sk_v[sk_phase]==3 ? (
+        sk_v[sk_level]=max(0,sk_v[sk_level]-sk_v[sk_release_step]);
+        sk_v[sk_level]<=0 ? sk_v[sk_active]=0;
+      );
+      sk_going_forward=sk_v[sk_increment]>0;
+      sk_looping=slider54 && !sk_v[sk_is_one_shot] && sk_v[sk_phase]!=3;
+      sk_blend=sk_looping && sk_crossfade>0 && sk_pos>=sk_loop_start && sk_pos<sk_loop_end
+        ? max(0,1-(sk_going_forward ? sk_loop_end-sk_pos : sk_pos-sk_loop_start)/sk_crossfade) : 0;
+      sk_l=sk_fetch(sk_pos,0); sk_r=sk_fetch(sk_pos,1);
+      sk_blend>0 ? (
+        sk_paired=sk_going_forward ? sk_loop_start+sk_crossfade*sk_blend : sk_loop_end-1-sk_crossfade*sk_blend;
+        sk_l+=(sk_fetch(sk_paired,0)-sk_l)*sk_blend;
+        sk_r+=(sk_fetch(sk_paired,1)-sk_r)*sk_blend;
+      );
+      slider70 || slider71 ? (
+       sk_trim=trim_gain(sk_pos,sk_start_frame,sk_end_frame);sk_l*=sk_trim;sk_r*=sk_trim;
+      );
+      sk_sum_l+=sk_v[14]*sk_l*sk_v[sk_level]*sk_v[sk_velocity];
+      sk_sum_r+=sk_v[15]*sk_r*sk_v[sk_level]*sk_v[sk_velocity];
+      sk_keyboard_speed=slider39 ? 1 : min(128,2^slider2);
+      sk_pitch_bend=sk_v[sk_origin]==1024 || slider51 || sk_bend[sk_v[sk_channel]]==0 ? 1 : 2^(sk_bend[sk_v[sk_channel]]*slider67/12);
+      sk_pos_next=sk_pos+sk_v[sk_increment]*sk_pitch_bend*sk_keyboard_speed*(1+0.22*chaos*sin(lfo_phase));
+      // Keyboard voices share the deck's effect settings, but have independent cursors.
+      !slider39 && !slider44 && slider12>0 && sk_v[sk_phase]!=3 && sk_glitch_tick &&
+        rand(1)<min(1,slider12*0.01*morph) ? (
+        sk_pos_next=sk_start_frame+floor(rand(slider26))*(sk_end_frame-sk_start_frame)/max(1,slider26);
+      );
+      sk_span=sk_loop_end-sk_loop_start-sk_crossfade;
+      sk_looping && sk_going_forward && sk_pos<sk_loop_end && sk_pos_next>=sk_loop_end
+        ? sk_pos_next=sk_loop_start+sk_crossfade+sk_wrap_distance(sk_pos_next-sk_loop_end,sk_span);
+      sk_looping && !sk_going_forward && sk_pos>=sk_loop_start && sk_pos_next<sk_loop_start
+        ? sk_pos_next=sk_loop_end-sk_crossfade-1-sk_wrap_distance(sk_loop_start-sk_pos_next,sk_span);
+      sk_v[sk_position]=sk_pos_next;
+    );
+  );
+  sk_slot+=1;
+);
+// State-variable low-pass with bounded resonance and independent stereo states.
+sk_band_l=(sk_band_state_l+sk_filter_g*(sk_sum_l-sk_low_state_l))*sk_filter_norm;
+sk_band_r=(sk_band_state_r+sk_filter_g*(sk_sum_r-sk_low_state_r))*sk_filter_norm;
+sk_low_l=sk_low_state_l+sk_filter_g*sk_band_l;
+sk_low_r=sk_low_state_r+sk_filter_g*sk_band_r;
+sk_band_state_l=2*sk_band_l-sk_band_state_l;
+sk_band_state_r=2*sk_band_r-sk_band_state_r;
+sk_low_state_l=2*sk_low_l-sk_low_state_l;
+sk_low_state_r=2*sk_low_r-sk_low_state_r;
+
+ // Apply the legacy formant controls to the keyboard path without touching transport playback.
+ sk_formant_low_l+=(sk_low_l-sk_formant_low_l)*f1;
+ sk_formant_low_r+=(sk_low_r-sk_formant_low_r)*f1;
+ sk_formant_high_l+=(sk_low_l-sk_formant_high_l)*f2;
+ sk_formant_high_r+=(sk_low_r-sk_formant_high_r)*f2;
+ sk_keyboard_l=sk_low_l+(sk_formant_high_l-sk_formant_low_l)*filter_amt;
+ sk_keyboard_r=sk_low_r+(sk_formant_high_r-sk_formant_low_r)*filter_amt;
+ sk_mute+=((slider28 || slider32 || slider43 ? 0 : 1)-sk_mute)*smooth;
+ sk_gain=master_gain*sk_mute;
+ spl0+=sk_gain*gain_l*sk_keyboard_l/(1+abs(sk_keyboard_l));
+ spl1+=sk_gain*gain_r*sk_keyboard_r/(1+abs(sk_keyboard_r));
+) : sk_sample_offset+=1;
 
 @gfx 680 560
 gfx_set(0.05,0.07,0.11,1);gfx_rect(0,0,gfx_w,gfx_h);

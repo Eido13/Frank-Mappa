@@ -1,0 +1,9 @@
+Record
+#Choose destinations
+The Record page shows routed instruments and Sample Tracks. Check track names and arm only the intended destinations. Unavailable can indicate a missing or duplicate route. Arm All and Disarm All apply to eligible Mappa destinations.
+#Choose the recording mode
+Start with Protect on an empty range. It can skip occupied tracks. Overdub depends on REAPER's recording and layering settings. Touch Replace changes existing material. Work on a copy and read the Capture topic before using it.
+#Make a short pass
+Confirm the time selection, transport and arm indicators. Start recording, play and stop. Inspect the items on each intended track. For a partial pass, check playback on the unarmed tracks and shared automation.
+#Choose playback
+Live uses the routed instruments. Printed lets you hear rendered destinations without doubling their live MIDI paths. Switch while stopped. Compare the same short passage and confirm that the intended tracks contain audio or MIDI.

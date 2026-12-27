@@ -1,0 +1,34 @@
+desc:Frank Mappa 5.8.0 Touch Input
+options:gmem=FrankMappa580
+
+@init
+ext_midi_bus = 1;
+buffer = 0;
+epoch = -1;
+
+@block
+requested_epoch = gmem[1100200];
+requested_epoch != epoch ? (
+  epoch = requested_epoch;
+  count = 0;
+  gmem[1100201] = 0;
+  gmem[1100202] = epoch;
+);
+writing = epoch > 0 && (play_state & 4);
+while ((length = midirecv_buf(offset, buffer, 65536)) > 0) (
+  status = buffer[0];
+  kind = status & 240;
+  data1 = buffer[1] & 127;
+  writing && midi_bus == 0 && length == 3 &&
+  (kind == 128 || kind == 144 || (kind == 176 &&
+    (data1 == 64 || data1 == 120 || data1 == 121 || data1 == 123))) ? (
+    address = 1120000 + (count % 4096) * 4;
+    gmem[address] = play_position + offset / srate;
+    gmem[address+1] = status;
+    gmem[address+2] = data1;
+    gmem[address+3] = buffer[2] & 127;
+    count += 1;
+    gmem[1100201] = count;
+  );
+  midisend_buf(offset, buffer, length);
+);

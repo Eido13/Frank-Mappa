@@ -1,0 +1,117 @@
+desc:Frank Mappa 5.8.0 Touch Monitor
+options:gmem=FrankMappa580
+slider1:1<1,16,1>Authorized destination slot
+slider2:1<1,16,1>Destination MIDI channel
+
+@init
+ext_midi_bus = 1;
+notes = 0;
+velocity = 128;
+sustained = 256;
+message = 512;
+last_channel = -1;
+
+function send_note(offset, status, pitch, value) (
+  midi_bus = 0;
+  midisend(offset, status, pitch + value * 256);
+);
+
+function change_gate(next) local(pitch, count) (
+  next != punching ? (
+    // The bus-0 pedal and note state belong to the item playback.
+    next ? (
+      pedal >= 64 ? send_note(0, 176+channel, 64, 0);
+      pitch = 0;
+      loop(128,
+        count = notes[pitch];
+        loop(count, send_note(0, 128+channel, pitch, 0););
+        pitch += 1;
+      );
+    ) : (
+      // Restore item playback, including notes held across the punch.
+      // A live note tail is closed at the punch boundary.
+      live_pedal >= 64 ? send_note(0, 176+channel, 64, 0);
+      pitch = 0;
+      loop(128,
+        count = live_notes[pitch];
+        loop(count, send_note(0, 128+channel, pitch, 0););
+        live_notes[pitch] = 0;
+        pitch += 1;
+      );
+      live_pedal = 0;
+      pedal >= 64 ? send_note(0, 176+channel, 64, pedal);
+      pitch = 0;
+      loop(128,
+        count = notes[pitch] + sustained[pitch];
+        loop(count, send_note(0, 144+channel, pitch, velocity[pitch]););
+        count = sustained[pitch];
+        loop(count, send_note(0, 128+channel, pitch, 0););
+        pitch += 1;
+      );
+    );
+    punching = next;
+  );
+);
+
+live_notes = 66080;
+
+@block
+channel = slider2 - 1;
+playing = (play_state & 1) != 0;
+recording = (play_state & 4) != 0;
+playing != was_playing || channel != last_channel ? (
+  memset(notes, 0, 128);
+  memset(sustained, 0, 128);
+  memset(live_notes, 0, 128);
+  pedal = 0;
+  live_pedal = 0;
+  punching = 0;
+);
+was_playing = playing;
+last_channel = channel;
+change_gate(recording && gmem[1100000+slider1] == 1);
+
+while ((length = midirecv_buf(offset, message, 65536)) > 0) (
+  bus = midi_bus;
+  status = message[0];
+  kind = status & 240;
+  pitch = message[1] & 127;
+  value = message[2] & 127;
+  relevant = length == 3 && (status & 15) == channel && status < 240;
+  bus == 0 && relevant ? (
+    kind == 144 && value > 0 ? (
+      notes[pitch] += 1;
+      velocity[pitch] = value;
+    ) : kind == 128 || kind == 144 ? (
+      notes[pitch] > 0 ? (
+        notes[pitch] -= 1;
+        pedal >= 64 ? sustained[pitch] += 1;
+      );
+    ) : kind == 176 ? (
+      pitch == 64 ? (
+        pedal = value;
+        pedal < 64 ? memset(sustained, 0, 128);
+      ) : pitch == 120 || pitch == 123 ? (
+        memset(notes, 0, 128);
+        memset(sustained, 0, 128);
+      ) : pitch == 121 ? (
+        pedal = 0;
+        memset(sustained, 0, 128);
+      );
+    );
+  );
+  bus == 1 && relevant ? (
+    kind == 144 && value > 0 ? live_notes[pitch] += 1
+    : kind == 128 || kind == 144 ? live_notes[pitch] = max(0, live_notes[pitch]-1)
+    : kind == 176 && pitch == 64 ? live_pedal = value
+    : kind == 176 && (pitch == 120 || pitch == 123) ? memset(live_notes, 0, 128);
+  );
+  // Only the dedicated Mappa receive bus is remapped to the instrument bus.
+  bus == 1 ? (
+    midi_bus = 0;
+    midisend_buf(offset, message, length);
+  ) : (
+    !(punching && bus == 0 && (status & 15) == channel && status >= 128 && status < 240) ?
+      midisend_buf(offset, message, length);
+  );
+);

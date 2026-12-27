@@ -1,5 +1,5 @@
-desc:Frank Mappa 5.7.7 Loop Recall
-version:5.7.7
+desc:Frank Mappa 5.8.0 Loop Recall
+version:5.8.0
 tags:MIDI
 slider1:0<0,127,1>-Loop recall revision
 slider2:0<-1000000,1000000,0.00000001>-Loop recall anchor (beats)
@@ -9,7 +9,7 @@ slider5:0<0,134,1>-Scene mapping slot
 slider6:0<-1000000,1000000,0.00000001>-Scene recall anchor (beats)
 slider7:0<0,126,1>-Mapping revision
 slider8:0<-1000000,1000000,0.00000001>-Mapping recall anchor (beats)
-options:gmem=FrankMappa561
+options:gmem=FrankMappa580
 in_pin:none
 out_pin:none
 

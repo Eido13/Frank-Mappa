@@ -1,8 +1,8 @@
 -- Keep the registered names and bridge for projects using the original FX filename.
 local function is_mappa_fx(key)
- return key:find("frankmappa561",1,true) or key:find("bill562",1,true) or key:find("frankmappa564",1,true) or key:find("frankmappa570",1,true) or key:find("frankmappa571",1,true)
+ return key:find("frankmappa561jsfx",1,true)
 end
--- Frank Mappa 5.7.7 recording helper
+-- Frank Mappa 5.8.0 recording helper
 -- Run host API calls on the main deferred Lua thread, not inside browser coroutines.
 local host_reaper,host_gfx=reaper,gfx
 local script_dir=debug.getinfo(1,"S").source:sub(2):match("^(.+[/\\])")
@@ -23,9 +23,13 @@ local function host_proxy(host)
  })
 end
 local r,gfx=host_proxy(host_reaper),host_proxy(host_gfx)
-r.gmem_attach("FrankMappa561")
+r.gmem_attach("FrankMappa580")
 local _,_,section,cmd=r.get_action_context()
 if r.gmem_read(2)==1 then r.ShowMessageBox("Helper already running. Stop it from Actions before restarting.","Mappa",0); return end
+r.gmem_write(1101052,0)
+-- Mirror Quick Start dismissal between offline JSFX instances and this profile.
+local welcome_saved=r.GetExtState("FrankMappa","QuickStartDismissed")=="1"
+if welcome_saved then r.gmem_write(1299990,1) end
 r.gmem_write(2,1)
 local last=r.gmem_read(1)
 local last_info=r.gmem_read(10)
@@ -36,8 +40,11 @@ local function finish_auto()
  r.gmem_write(8,0)
 end
 finish_auto()
-local transport_cleanup=function() end
-r.atexit(function() transport_cleanup(); finish_auto(); r.gmem_write(2,0); r.gmem_write(9,0); r.gmem_write(11,0); r.gmem_write(13,0); r.SetToggleCommandState(section,cmd,0); r.RefreshToolbar2(section,cmd) end)
+local guard=dofile(script_dir.."Frank_Mappa_record_protection.lua")(r)
+local touch=dofile(script_dir.."Frank_Mappa_touch_record.lua")(r,script_dir)
+local ghost=dofile(script_dir.."Frank_Mappa_ghost.lua")(r)
+local transport_cleanup=function() touch.abort(); guard.restore(); r.gmem_write(1000742,0) end
+r.atexit(function() transport_cleanup(); finish_auto(); r.gmem_write(1101052,0); r.gmem_write(2,0); r.gmem_write(9,0); r.gmem_write(11,0); r.gmem_write(13,0); r.SetToggleCommandState(section,cmd,0); r.RefreshToolbar2(section,cmd) end)
 r.SetToggleCommandState(section,cmd,1); r.RefreshToolbar2(section,cmd)
 -- Derive a clean instrument name from the original FX name, not its user alias.
 local function swam_name(raw)
@@ -50,6 +57,64 @@ local function swam_name(raw)
  n=n:gsub("%s+[vV]?%d+[%d%.]*$", ""):gsub("_", " ")
  if n=="" then return nil end
  return n
+end
+local swam_track_icons={
+ {"trombone", "Brass/RT_Brass_Trombone.png", "trombone.png"},
+ {"flugel", "Brass/RT_Brass_Flugel-Horn.png", "trumpet.png"},
+ {"trumpet", "trumpet.png"},
+ {"french horn", "Brass/RT_Brass_French-Horn.png", "trumpet.png"},
+ {"tuba", "Brass/RT_Brass_Tuba.png", "trombone.png"},
+ {"euphonium", "Brass/RT_Brass_Tuba.png", "trombone.png"},
+ {"alto sax", "Woodwind/RT_Woodwind_Saxophone-Alto.png", "sax.png"},
+ {"baritone sax", "Woodwind/RT_Woodwind_Saxophone-Baritone.png", "sax.png"},
+ {"soprano sax", "Woodwind/RT_Woodwind_Saxophone-Soprano.png", "sax.png"},
+ {"tenor sax", "Woodwind/RT_Woodwind_Saxophone-Tenor.png", "sax.png"},
+ {"sax", "Woodwind/RT_Woodwind_Saxophone.png", "sax.png"},
+ {"bass clarinet", "Woodwind/RT_Woodwind_Clarinet-Bass.png", "Woodwind/RT_Woodwind_Clarinet.png"},
+ {"clarinet", "Woodwind/RT_Woodwind_Clarinet.png"},
+ {"bassoon", "Woodwind/RT_Woodwind_Bassoon.png"},
+ {"english horn", "Woodwind/RT_Woodwind_Oboe.png"},
+ {"oboe", "Woodwind/RT_Woodwind_Oboe.png"},
+ {"flute", "Woodwind/RT_Woodwind_Flute.png"},
+ {"piccolo", "Woodwind/RT_Woodwind_Flute.png"},
+ {"double bass", "double_bass.png"},
+ {"cello", "cello.png"},
+ {"viola", "Strings/RT_Strings_S_Viola.png", "violin.png"},
+ {"violin", "violin.png"},
+}
+-- Match the accent colors in Audio Modeling's instrument artwork.
+local swam_track_colors={}
+for _,group in ipairs({
+ {0x62DBFF, "Alto Flute", "Bass Flute", "Flute", "Piccolo", "VariFlute"},
+ {0xFFA800, "Alto Sax", "Baritone Sax", "Soprano Sax", "Tenor Sax"},
+ {0x746FFF, "Alto Trombone", "Bass Trombone", "Double Bass Trombone", "Tenor Bass Trombone", "Tenor Trombone"},
+ {0x3EFF7F, "Bass Clarinet", "Clarinet", "Viola Section", "Viola"},
+ {0xF7446D, "Bass Tuba", "Euphonium", "French Horn Bb", "French Horn F", "Tuba Eb"},
+ {0xFB6666, "Bassoon", "Contrabassoon", "Double Bass Section", "Double Bass", "English Horn", "Oboe"},
+ {0xECAD2B, "Cello Section", "Cello"},
+ {0xC93AF6, "Flugelhorn Eb", "Flugelhorn", "Piccolo Trumpet", "Trumpet C", "Trumpet"},
+ {0x00FFC9, "Violin Section", "Violin"},
+}) do
+ for i=2,#group do swam_track_colors[group[i]:lower()]=group[1] end
+end
+local function set_swam_track_appearance(track,name)
+ local color=swam_track_colors[name:lower()]
+ if color then
+  r.SetTrackColor(track,r.ColorToNative((color>>16)&255,(color>>8)&255,color&255))
+ end
+ local key=name:lower()
+ local root=r.GetResourcePath().."/Data/track_icons/"
+ local icon="midi.png"
+ for _,entry in ipairs(swam_track_icons) do
+  if key:find(entry[1],1,true) then
+   if r.file_exists(root..entry[2]) then icon=entry[2]
+   elseif entry[3] and r.file_exists(root..entry[3]) then icon=entry[3] end
+   break
+  end
+ end
+ if r.file_exists(root..icon) then
+  r.GetSetMediaTrackInfo_String(track,"P_ICON",root..icon,true)
+ end
 end
 local function auto_name(t)
  local found,raw_names=nil,{}
@@ -266,7 +331,11 @@ local function sync_patch(t)
  local instrument,patch,guid=instrument_info(t)
  if not instrument then auto_name(t); return "" end
  local current=track_string(t,"P_NAME")
- if track_string(t,"P_EXT:MAPPA_MANUAL_VERIFIED")==current and current~="" then return instrument end
+ if track_string(t,"P_EXT:MAPPA_MANUAL_VERIFIED")==current and current~="" then
+  local same=track_string(t,"P_EXT:MAPPA_PATCH_FX_GUID")==guid
+  if same and (not patch or track_string(t,"P_EXT:MAPPA_HOST_AT_CAPTURE")==patch) then return instrument end
+  track_string(t,"P_EXT:MAPPA_MANUAL_VERIFIED","")
+ end
  local pending=track_string(t,"P_EXT:MAPPA_PENDING_PATCH")
  if pending~="" then
   if patch and compact_patch(patch,instrument):lower()==compact_patch(pending,instrument):lower() then
@@ -326,13 +395,17 @@ local function committed_overlaps(project,track,first,last,tag_key)
  return false
 end
 local function write_cue(_,project,track,time,kind,value,label,fx,checkpoint)
- pending_cues[#pending_cues+1]={project,track,time,kind,value,label,fx,checkpoint}
+ pending_cues[#pending_cues+1]={project,track,time,kind,value,label,fx,checkpoint,ghost.active and r.GetPlayState()==1}
  return true
 end
-local function flush_cues()
+local function flush_cues(force)
  if #pending_cues==0 then return end
- local batch=pending_cues
- pending_cues={}
+ local batch,waiting={},{}
+ for _,cue in ipairs(pending_cues) do
+  local queue=cue[9] and not force and r.GetPlayStateEx(cue[1])~=0 and waiting or batch
+  queue[#queue+1]=cue
+ end
+ pending_cues=waiting
  local failed=0
  local playable_loops={}
  for index,cue in ipairs(batch) do
@@ -371,102 +444,14 @@ local function flush_cues()
   r.ShowMessageBox(("%d timeline cues could not be saved."):format(failed),"Frank Mappa Automation Record",0)
  end
 end
-r.atexit(function() transport_cleanup(); flush_cues() end)
-local samples=dofile(script_dir.."Frank_Mappa_samples.lua")(r,write_cue)
+r.atexit(function() transport_cleanup(); flush_cues(true) end)
+local perf_find
+local samples=dofile(script_dir.."Frank_Mappa_samples.lua")(r,write_cue,ghost,function() return perf_find() end)
 local function build_samples()
  local error_message=samples.create()
  if error_message then r.ShowMessageBox(error_message,"Samples from Hell",0) end
 end
-local function prepare()
- local request=r.gmem_read(3)
- if r.GetPlayState() & 4 ~= 0 then r.ShowMessageBox("Stop recording first.","Mappa",0); return end
- local function mapper(t)
-  for i=0,r.TrackFX_GetCount(t)-1 do
-   local _,name=r.TrackFX_GetFXName(t,i,"")
-   local _,original=r.TrackFX_GetNamedConfigParm(t,i,"original_name")
-   local _,ident=r.TrackFX_GetNamedConfigParm(t,i,"fx_ident")
-   local key=((name or "").." "..(original or "").." "..(ident or "")):lower():gsub("[^%w]","")
-   if is_mappa_fx(key) and r.TrackFX_GetEnabled(t,i) then return i end
-  end
-  return -1
- end
- local tr=r.GetSelectedTrack(0,0)
- local fx=tr and mapper(tr) or -1
- if fx<0 or r.CountSelectedTracks(0)~=1 then
-  local matches={}
-  for i=0,r.CountTracks(0)-1 do local t=r.GetTrack(0,i); local f=mapper(t); if f>=0 then matches[#matches+1]={t,f} end end
-  if #matches~=1 then r.ShowMessageBox("Select one track containing Mappa 5.7.7. Found "..#matches.." eligible tracks in project.","Mappa",0); return end
-  tr,fx=matches[1][1],matches[1][2]
-  -- A unique eligible instance is unambiguous; do not interrupt the browser.
-  if request~=3 then
-   local _,name=r.GetTrackName(tr, ""); name=type(name)=="string" and name or "Selected track"
-   if r.ShowMessageBox("Use Mappa on track: "..name.."?","Mappa 5.7.7",1)~=1 then return end
-  end
- end
- if request==6 then
-  if r.GetPlayState()~=0 then r.ShowMessageBox("Stop REAPER before export.","Mappa",0); return end
-  local n=math.floor(r.gmem_read(16)); local len=r.gmem_read(17); local volume=r.gmem_read(18)
-  if n<1 or n>65536 or len<=0 then return end
-  local events,targets={},{}
-  for i=0,n-1 do local t=r.gmem_read(2000+i*3); local m=math.floor(r.gmem_read(2001+i*3)); local d=math.floor(r.gmem_read(2002+i*3)); local ch=(m&15)+1; events[ch]=events[ch] or {}; table.insert(events[ch],{t,m,d,i}) end
-  for i=0,r.GetTrackNumSends(tr,0)-1 do local flags=math.floor(r.GetTrackSendInfo_Value(tr,0,i,"I_MIDIFLAGS")); local ch=flags&31; local dest=r.GetTrackSendInfo_Value(tr,0,i,"P_DESTTRACK"); if events[ch] and dest and dest~=tr and r.GetTrackSendInfo_Value(tr,0,i,"I_SRCCHAN")==-1 then targets[ch]=targets[ch] or {}; table.insert(targets[ch],{dest,(flags>>5)&31}) end end
-  for ch in pairs(events) do
-   if not targets[ch] then r.ShowMessageBox("Missing MIDI destination for channel "..ch,"Mappa",0); return end
-   for _, target in ipairs(targets[ch]) do
-    if r.GetMediaTrackInfo_Value(target[1],"I_RECARM")==0 then
-     r.ShowMessageBox("Arm the destination tracks before exporting the loop.","Mappa",0); return
-    end
-   end
-  end
-  if r.ShowMessageBox("Export one loop at the edit cursor to instrument tracks? Existing items are retained.","Mappa",1)~=1 then return end
-  local start=r.TimeMap2_timeToQN(0,r.GetCursorPosition()); r.Undo_BeginBlock()
-  for ch,list in pairs(events) do
-   table.sort(list,function(a,b) if a[1]==b[1] then return a[4]<b[4] end return a[1]<b[1] end)
-   for _,target in ipairs(targets[ch]) do
-    local item=r.CreateNewMIDIItemInProj(target[1],start,start+len,true); local take=item and r.GetActiveTake(item)
-    if take then
-     local held={}; local out=target[2]>0 and target[2]-1 or ch-1
-     local function ppq(t) return r.MIDI_GetPPQPosFromProjQN(take,start+t) end
-     for _,e in ipairs(list) do
-      local kind=e[2]&240
-      local pitch,value=e[3]&127,(e[3]>>8)&127
-      local t=math.max(0,math.min(len,e[1]))
-      if kind==144 and value>0 then
-       held[pitch]=held[pitch] or {}
-       table.insert(held[pitch],{t,value})
-      elseif kind==128 or kind==144 then
-       local q=held[pitch]
-       if q and #q>0 then
-        local a=table.remove(q,1)
-        if volume>0 then
-         r.MIDI_InsertNote(take,false,false,ppq(a[1]),ppq(math.min(len,math.max(t,a[1]+0.00001))),out,pitch,math.max(1,math.floor(a[2]*volume/100)),true)
-        end
-       end
-      elseif kind>=160 and kind<=224 and volume>0 then
-       r.MIDI_InsertCC(take,false,false,ppq(t),kind,out,pitch,value)
-      end
-     end
-     for pitch,q in pairs(held) do for _,a in ipairs(q) do if volume>0 and a[1]<len then r.MIDI_InsertNote(take,false,false,ppq(a[1]),ppq(len),out,pitch,math.max(1,math.floor(a[2]*volume/100)),true) end end end
-     r.MIDI_Sort(take); r.GetSetMediaItemTakeInfo_String(take,"P_NAME","Mappa loop",true)
-    end
-   end
-  end
-  r.Undo_EndBlock("Mappa: export loop MIDI",-1);r.UpdateArrange();return
- end
- if request==4 or request==5 or request==7 then
-  if r.GetPlayState()~=0 then r.ShowMessageBox("Stop transport before changing automation mode.","Mappa",0); return end
-  finish_auto()
-  if request==4 then
-   r.ShowMessageBox("Normal REAPER Record captures performance automatically when all destinations are armed.","Mappa",0)
-  else
-   r.SetTrackAutomationMode(tr,request==7 and 0 or 1)
-  end
-  r.TrackList_AdjustWindows(false); r.UpdateArrange()
-  return
- end
- if request==3 then
-  if not r.EnumInstalledFX then r.ShowMessageBox("This REAPER version cannot enumerate installed FX.","Mappa",0); return end
-  local vendor,choice=math.floor(r.gmem_read(5)),math.floor(r.gmem_read(6))
+local function inventory579(vendor)
   local pool,seen={},{}
   local skipped_poly_swam=false
   local i=0
@@ -480,10 +465,12 @@ local function prepare()
    if match and is_poly_swam_vst3 then skipped_poly_swam=true end
    -- Keep the crash-associated VST3 out of preset probes and ensembles.
    if priority and match and not is_poly_swam_vst3 then
-    local label=name:gsub("^[^:]+:%s*", ""):gsub("%s*%(%d+ out%)%s*$", "")
+    local label=name:gsub("^[^:]+:%s*", ""):gsub("%s*%(%d+ out%)%s*$", ""):gsub("%s*%(%d+%->%d+ch%)%s*$","")
+    label=label:gsub("%(Universal Audio %(UADx%)%)$","(Universal Audio)")
     local maker=label:match("%(([^()]*)%)%s*$")
     if maker then label=label:gsub("%s*%([^()]*%)%s*$", "") end
     maker=maker or "Other / Unknown"
+    if maker=="Steinberg Media Technologies" then maker="Steinberg" end
     if low:find("swam",1,true) then maker="SWAM"
     elseif low:find("arturia",1,true) then maker="Arturia"
     elseif low:find("omnisphere",1,true) or low:find("keyscape",1,true) or low:find("spectrasonics",1,true) then maker="Spectrasonics"
@@ -502,21 +489,182 @@ local function prepare()
    if a.priority~=b.priority then return a.priority>b.priority end
    return a.name:lower()<b.name:lower()
   end)
+  return pool,skipped_poly_swam
+end
+local panel579
+local function prepare()
+ local request=r.gmem_read(3)
+ if r.GetPlayState() & 4 ~= 0 then r.ShowMessageBox("Stop recording first.","Mappa",0); return end
+ local function mapper(t)
+  for i=0,r.TrackFX_GetCount(t)-1 do
+   local _,name=r.TrackFX_GetFXName(t,i,"")
+   local _,original=r.TrackFX_GetNamedConfigParm(t,i,"original_name")
+   local _,ident=r.TrackFX_GetNamedConfigParm(t,i,"fx_ident")
+   local key=((name or "").." "..(original or "").." "..(ident or "")):lower():gsub("[^%w]","")
+   if is_mappa_fx(key) and r.TrackFX_GetEnabled(t,i) then return i end
+  end
+  return -1
+ end
+ local tr=r.GetSelectedTrack(0,0)
+ local fx=tr and mapper(tr) or -1
+ if fx<0 or r.CountSelectedTracks(0)~=1 then
+  local matches={}
+  for i=0,r.CountTracks(0)-1 do local t=r.GetTrack(0,i); local f=mapper(t); if f>=0 then matches[#matches+1]={t,f} end end
+  if #matches~=1 then r.ShowMessageBox("Select one track containing Mappa 5.8.0. Found "..#matches.." eligible tracks in project.","Mappa",0); return end
+  tr,fx=matches[1][1],matches[1][2]
+  -- A unique eligible instance is unambiguous; do not interrupt the browser.
+  if request~=3 then
+   local _,name=r.GetTrackName(tr, ""); name=type(name)=="string" and name or "Selected track"
+   if r.ShowMessageBox("Use Mappa on track: "..name.."?","Mappa 5.8.0",1)~=1 then return end
+  end
+ end
+ if request==6 then
+  if r.GetPlayState()~=0 then r.ShowMessageBox("Stop REAPER before export.","Mappa",0); return end
+  local n=math.floor(r.gmem_read(16)); local len=r.gmem_read(17); local volume=r.gmem_read(18)
+  if n<1 or n>65536 or len<=0 then return end
+  local events,targets,unarmed={},{},{}
+  for i=0,n-1 do local t=r.gmem_read(2000+i*3); local m=math.floor(r.gmem_read(2001+i*3)); local d=math.floor(r.gmem_read(2002+i*3)); local ch=(m&15)+1; events[ch]=events[ch] or {}; table.insert(events[ch],{t,m,d,i}) end
+  for i=0,r.GetTrackNumSends(tr,0)-1 do
+   local flags=math.floor(r.GetTrackSendInfo_Value(tr,0,i,"I_MIDIFLAGS"))
+   local ch=flags&31
+   local dest=r.GetTrackSendInfo_Value(tr,0,i,"P_DESTTRACK")
+   if events[ch] and dest and dest~=tr and r.GetTrackSendInfo_Value(tr,0,i,"I_SRCCHAN")==-1
+     and r.GetTrackSendInfo_Value(tr,0,i,"B_MUTE")==0 then
+    targets[ch]=targets[ch] or {}
+    if r.GetMediaTrackInfo_Value(dest,"I_RECARM")~=0 then
+     table.insert(targets[ch],{dest,(flags>>5)&31})
+    else
+     unarmed[dest]=true
+    end
+   end
+  end
+  for ch in pairs(events) do
+   if not targets[ch] then r.ShowMessageBox("Missing active MIDI destination for channel "..ch,"Mappa",0); return end
+  end
+  guard.report(unarmed)
+  local replacing=guard.mode==3
+  if not replacing and r.ShowMessageBox("Export one loop at the edit cursor to instrument tracks? Existing items are retained.","Mappa",1)~=1 then return end
+  local start=r.TimeMap2_timeToQN(0,r.GetCursorPosition())
+  local first,last=r.TimeMap2_QNToTime(0,start),r.TimeMap2_QNToTime(0,start+len)
+  local skipped,originals,created,failed={},{},{},{}
+  for channel,routes in pairs(targets) do
+   for i=#routes,1,-1 do
+    local track=routes[i][1]
+    if replacing then originals[track]=guard.replacement_items(track,first,last) end
+    if (replacing and not originals[track]) or (not replacing and not guard.allowed(track,first,last)) then
+     skipped[track]=true
+     table.remove(routes,i)
+    end
+   end
+   if #routes==0 then targets[channel]=nil end
+  end
+  guard.end_replacement()
+  guard.report(skipped)
+  if not next(targets) then return end
+  r.Undo_BeginBlock()
+  for ch,list in pairs(events) do
+   table.sort(list,function(a,b) if a[1]==b[1] then return a[4]<b[4] end return a[1]<b[1] end)
+   for _,target in ipairs(targets[ch] or {}) do
+    local track=target[1]
+    local item=r.CreateNewMIDIItemInProj(track,start,start+len,true)
+    if item then
+     created[track]=created[track] or {}
+     table.insert(created[track],item)
+    end
+    local take=item and r.GetActiveTake(item)
+    local note_count=0
+    local function insert_note(...)
+     if r.MIDI_InsertNote(take,...) then note_count=note_count+1 else failed[track]=true end
+    end
+    if take then
+     r.SetMediaItemInfo_Value(item,"I_MIXFLAG",1)
+     local held={}; local out=target[2]>0 and target[2]-1 or ch-1
+     local function ppq(t) return r.MIDI_GetPPQPosFromProjQN(take,start+t) end
+     for _,e in ipairs(list) do
+      local kind=e[2]&240
+      local pitch,value=e[3]&127,(e[3]>>8)&127
+      local t=math.max(0,math.min(len,e[1]))
+      if kind==144 and value>0 then
+       held[pitch]=held[pitch] or {}
+       table.insert(held[pitch],{t,value})
+      elseif kind==128 or kind==144 then
+       local q=held[pitch]
+       if q and #q>0 then
+        local a=table.remove(q,1)
+        if volume>0 then
+         insert_note(false,false,ppq(a[1]),ppq(math.min(len,math.max(t,a[1]+0.00001))),out,pitch,math.max(1,math.floor(a[2]*volume/100)),true)
+        end
+       end
+      elseif kind>=160 and kind<=224 and volume>0 then
+       if not r.MIDI_InsertCC(take,false,false,ppq(t),kind,out,pitch,value) then failed[track]=true end
+      end
+     end
+     for pitch,q in pairs(held) do for _,a in ipairs(q) do if volume>0 and a[1]<len then insert_note(false,false,ppq(a[1]),ppq(len),out,pitch,math.max(1,math.floor(a[2]*volume/100)),true) end end end
+     if replacing and note_count==0 then failed[track]=true end
+     r.MIDI_Sort(take); r.GetSetMediaItemTakeInfo_String(take,"P_NAME","Mappa loop",true)
+    else
+     failed[track]=true
+    end
+   end
+  end
+  for track,items in pairs(originals) do
+   if not failed[track] then
+    local muted={}
+    for _,item in ipairs(items) do
+     if not r.SetMediaItemInfo_Value(item,"B_MUTE",1) then
+      failed[track]=true
+      for _,old in ipairs(muted) do r.SetMediaItemInfo_Value(old,"B_MUTE",0) end
+      break
+     end
+     muted[#muted+1]=item
+    end
+   end
+  end
+  for track in pairs(failed) do
+   for _,item in ipairs(created[track] or {}) do r.DeleteTrackMediaItem(track,item) end
+  end
+  r.Undo_EndBlock(replacing and "Mappa: replace with Looper MIDI" or "Mappa: export loop MIDI",-1)
+  r.UpdateArrange()
+  guard.report(failed)
+  return
+ end
+ if request==4 or request==5 or request==7 then
+  if r.GetPlayState()~=0 then r.ShowMessageBox("Stop transport before changing automation mode.","Mappa",0); return end
+  finish_auto()
+  if request==4 then
+   r.ShowMessageBox("Normal REAPER Record captures performance automatically when all destinations are armed.","Mappa",0)
+  else
+   r.SetTrackAutomationMode(tr,request==7 and 0 or 1)
+  end
+  r.TrackList_AdjustWindows(false); r.UpdateArrange()
+  return
+ end
+ if request==3 then
+  if not r.EnumInstalledFX then r.ShowMessageBox("This REAPER version cannot enumerate installed FX.","Mappa",0); return end
+  local vendor,choice=math.floor(r.gmem_read(5)),math.floor(r.gmem_read(6))
+  local pool,skipped_poly_swam=inventory579(vendor)
   local skipped_notice="PolySWAM VST3 is excluded from Mappa instrument loading after a native crash."
   if #pool==0 and skipped_poly_swam then r.ShowMessageBox(skipped_notice,"Mappa",0); return end
   local preferred, unique={},{}
   for _,v in ipairs(pool) do if not unique[v.key] then preferred[#preferred+1]=v; unique[v.key]=true end end
   local plan={}
   local occupied,free,existing_mask={},{},0
+  local last_instrument
   for i=0,r.GetTrackNumSends(tr,0)-1 do
    local flags=math.floor(r.GetTrackSendInfo_Value(tr,0,i,"I_MIDIFLAGS")); local ch=flags&31
-   if ch<1 or ch>16 or (flags&1023)~=(ch|32) or r.GetTrackSendInfo_Value(tr,0,i,"I_SRCCHAN")~=-1 or occupied[ch] then r.ShowMessageBox("Existing nonstandard MIDI send; no changes made.","Mappa",0); return end
-   occupied[ch]=true; existing_mask=existing_mask|(1<<(ch-1))
+   if not samples.routing.is_sampler_send(tr,i) then
+    if ch<1 or ch>16 or (flags&1023)~=(ch|32) or r.GetTrackSendInfo_Value(tr,0,i,"I_SRCCHAN")~=-1 or occupied[ch] then r.ShowMessageBox("Existing nonstandard MIDI send; no changes made.","Mappa",0); return end
+    occupied[ch]=true; existing_mask=existing_mask|(1<<(ch-1))
+    local target=r.GetTrackSendInfo_Value(tr,0,i,"P_DESTTRACK")
+    if target and (not last_instrument or r.GetMediaTrackInfo_Value(target,"IP_TRACKNUMBER")>r.GetMediaTrackInfo_Value(last_instrument,"IP_TRACKNUMBER")) then
+     last_instrument=target
+    end
+   end
   end
   for ch=1,16 do if not occupied[ch] then free[#free+1]=ch end end
   local auto_record=r.gmem_read(7)==1
   local function find(term)
-   for _,v in ipairs(preferred) do if v.low:find(term,1,true) then return v end end
+   for _,v in ipairs(preferred) do if v.maker=="SWAM" and v.low:find(term,1,true) then return v end end
   end
   local presets={{"violin","violin","viola","cello"},{"trumpet","french horn","trombone","tuba"},{"flute","oboe","clarinet","bassoon","french horn"},{"soprano sax","alto sax","tenor sax","baritone sax"}}
   local function swam_preset(index)
@@ -531,12 +679,21 @@ local function prepare()
    end
    return entries
   end
-  if choice==99 then
-   if #pool==0 then
-    r.Undo_BeginBlock(); build_samples(); r.Undo_EndBlock("Mappa: create sample decks",-1)
-    r.ShowMessageBox("No matching installed MIDI instruments found.","Mappa",0)
-    return
+  if choice==98 then
+   local batch=panel579.loading
+   if not batch or batch.owner~=tr or batch.fx~=fx or batch.project~=r.EnumProjects(-1,"") or #batch<1 or #batch>16 or r.GetPlayState()~=0 then return end
+   local installed={}
+   for _,v in ipairs(pool) do installed[v.name]=v end
+   free={}
+   for i,entry in ipairs(batch) do
+    local ch=entry.channel
+    if ch<1 or ch>16 or occupied[ch] or not installed[entry.name] then
+     r.ShowMessageBox("Slot "..ch.." is occupied or its instrument is unavailable. No tracks created.","Frank Mappa",0);return
+    end
+    occupied[ch]=true;free[i]=ch;plan[i]=installed[entry.name]
    end
+   panel579.loading=nil
+  elseif choice==99 then
    local n=0; local special
    table.sort(pool,function(a,b) if a.label:lower()~=b.label:lower() then return a.label:lower()<b.label:lower() end; if a.priority~=b.priority then return a.priority>b.priority end; return a.name<b.name end)
    local px,py=r.GetExtState(browser_section,"InstrumentBrowserPosition"):match("^(-?%d+),(-?%d+)$")
@@ -545,7 +702,7 @@ local function prepare()
     local l,t,rr,b=r.my_getViewport(px,py,px+900,py+680,px,py,px+900,py+680,true)
     if l and rr and (px+100<l or px>rr-100 or py<t or py>b-50) then px,py=l+30,t+30 end
    end
-   if px and py then gfx.init("Mappa 5.7.7 - Load Instruments",900,680,0,px,py) else gfx.init("Mappa 5.7.7 - Load Instruments",900,680,0) end
+   if px and py then gfx.init("Mappa 5.8.0 - Load Instruments",900,680,0,px,py) else gfx.init("Mappa 5.8.0 - Load Instruments",900,680,0) end
    browser_open=true
    local function clean(v) return v:gsub("[|<>#!]"," ") end
    local browser_format=r.GetExtState(browser_section,"BrowserFormat")
@@ -554,7 +711,7 @@ local function prepare()
    local function is_favorite(action)
     return action.favorite_key and r.GetExtState(browser_section,action.favorite_key)=="1"
    end
-   local function menu(items,format_controls,actions)
+   local function menu(items,format_controls,actions,primary_index)
     local previous=gfx.mouse_cap & 1
     local rows,leaf={},0
     for _,raw in ipairs(items) do
@@ -562,7 +719,15 @@ local function prepare()
      if not heading then leaf=leaf+1 end
      rows[#rows+1]={label=raw:gsub("^[<>#!]+", ""), heading=heading, disabled=raw:sub(1,1)=="#", index=leaf}
     end
-    local offset=0
+    local offset,focus=0,0
+    local function move_focus(direction)
+     if focus==0 and direction<0 then focus=1 end
+     for _=1,#rows do
+      focus=(focus-1+direction)%#rows+1
+      if not rows[focus].heading and not rows[focus].disabled then return end
+     end
+     focus=0
+    end
     gfx.mouse_wheel=0
     while true do
      local key=gfx.getchar()
@@ -571,11 +736,18 @@ local function prepare()
      local top=format_controls and 106 or 70
      local visible=math.max(1,math.floor((gfx.h-top-22)/32))
      local limit=math.max(0,#rows-visible)
+     if key==30064 or key==1685026670 then
+      move_focus(key==30064 and -1 or 1)
+      if focus>0 and focus<=offset then offset=focus-1
+      elseif focus>offset+visible then offset=focus-visible end
+     elseif key==13 and focus>0 then
+      return rows[focus].index
+     end
      if gfx.mouse_wheel~=0 then offset=offset-math.floor(gfx.mouse_wheel/120)*3; gfx.mouse_wheel=0 end
      offset=math.max(0,math.min(limit,offset))
      gfx.set(0.08,0.11,0.15,1); gfx.rect(0,0,gfx.w,gfx.h,1)
      gfx.setfont(1,"Arial",26); gfx.set(0.94,0.77,0.39,1); gfx.x=16; gfx.y=10; gfx.drawstr("LOAD INSTRUMENTS")
-     gfx.setfont(1,"Arial",18); gfx.x=16; gfx.y=43; gfx.drawstr("Selected: "..#plan.." / 16   |   Scroll to browse")
+     gfx.setfont(1,"Arial",18); gfx.x=16; gfx.y=43; gfx.drawstr("Selected: "..#plan.." / "..#free.." available channels")
      local down=gfx.mouse_cap & 1
      local click=down==1 and previous==0
      if format_controls then
@@ -601,11 +773,28 @@ local function prepare()
        local action=not row.heading and actions and actions[row.index]
        local star=type(action)=="table" and action.favorite_key
        local star_x=gfx.w-74
-       local hover=gfx.mouse_x>=12 and gfx.mouse_x<gfx.w-40 and gfx.mouse_y>=y and gfx.mouse_y<y+31
-       if row.heading then gfx.set(0.25,0.22,0.15,1) elseif hover then gfx.set(0.22,0.32,0.42,1) else gfx.set(0.14,0.19,0.25,1) end
-       gfx.rect(12,y,gfx.w-52,31,1)
-       if row.heading then gfx.set(0.94,0.77,0.39,1) elseif row.disabled then gfx.set(0.5,0.5,0.5,1) else gfx.set(0.9,0.92,0.95,1) end
-       gfx.x=20; gfx.y=y+6; gfx.drawstr(row.label,0,star and star_x-4 or gfx.w-44,y+31)
+       local focused=offset+j==focus
+       local primary=not row.heading and not row.disabled and row.index==primary_index
+       local width=gfx.w-52
+       if primary then
+        gfx.setfont(1,"Arial",18,string.byte("b"))
+        width=math.min(width,gfx.measurestr(row.label)+24)
+       end
+       local hover=gfx.mouse_x>=12 and gfx.mouse_x<12+width and gfx.mouse_y>=y and gfx.mouse_y<y+31
+       if primary then
+        if hover or focused then gfx.set(0.49,1,0.63,1) else gfx.set(0.25,0.92,0.44,1) end
+       elseif row.heading then gfx.set(0.25,0.22,0.15,1)
+       elseif hover or focused then gfx.set(0.22,0.32,0.42,1)
+       else gfx.set(0.14,0.19,0.25,1) end
+       gfx.rect(12,y,width,31,1)
+       if primary then
+        if focused then gfx.set(0.04,0.22,0.10,1); gfx.rect(12,y,width,31,0) end
+        gfx.set(0.03,0.14,0.07,1)
+       elseif row.heading then gfx.set(0.94,0.77,0.39,1)
+       elseif row.disabled then gfx.set(0.5,0.5,0.5,1)
+       else gfx.set(0.9,0.92,0.95,1) end
+       gfx.x=primary and 24 or 20; gfx.y=y+6; gfx.drawstr(row.label,0,star and star_x-4 or gfx.w-44,y+31)
+       if primary then gfx.setfont(1,"Arial",18) end
        if star then
         local saved=is_favorite(action)
         gfx.set(0.94,0.77,0.39,1); gfx.x=star_x; gfx.y=y+5; gfx.drawstr(saved and "★" or "☆")
@@ -636,227 +825,135 @@ local function prepare()
      groups[maker][#groups[maker]+1]=v
     end
     table.sort(vendors)
-    local formats={"VST3","AU","Auto"}
-    local function preference(maker)
-     local f=r.GetExtState(browser_section,"EnsembleFormat:"..maker)
-     return (f=="VST3" or f=="AU" or f=="Auto") and f or "Auto"
-    end
-    local function format_group(maker,f)
-     local group,seen={},{}
-     for _,v in ipairs(f=="Auto" and preferred or groups[maker]) do
-      if v.maker==maker and (f=="Auto" or v.format==f) and not seen[v.key] then
-       group[#group+1]=v; seen[v.key]=true
-      end
-     end
-     return group
-    end
-    for ch=1,math.max(1,#free) do
+    local function quantity(title, maximum, default)
+     if maximum<1 then return end
      while true do
-     local items,actions={},{}
-     local function leaf(label,action) items[#items+1]=label; actions[#actions+1]=action end
-     leaf("Finish ensemble ("..#plan.." instruments)","finish")
-     if #plan==0 then leaf("Create sample decks only","samples") end
-     leaf("Cancel","cancel")
-     if skipped_poly_swam then leaf("#"..skipped_notice,false) end
-     if ch==1 then
-      leaf("Prepare for recording: "..(auto_record and "ON" or "OFF"),"toggle")
-      leaf("Preset Library: Export / Import / Verify","library")
-      leaf("Preset Library: Backup Now","backup")
-      leaf("Build empty instrument tracks","build")
-      leaf("Set instruments for recording","record")
-     end
-     local favorite_count=0
-     for _,maker in ipairs(vendors) do
-      if not favorites_only then items[#items+1]=">"..clean(maker) end
-      if maker=="SWAM" then
-       for index,label in ipairs({"String quartet","Brass quartet","Woodwind quintet","Saxophone quartet"}) do
-        local cfg={fixed_swam=index,favorite_key="LoaderFavorite:SWAM:"..index}
-        if not favorites_only or is_favorite(cfg) then
-         leaf(favorites_only and "SWAM - "..label or label,cfg)
-         favorite_count=favorite_count+1
-        end
-       end
-      end
-      local format=browser_format
-      for _,count in ipairs({4,5,16,0}) do
-       local label=({[4]="Random Quartet (4)",[5]="Random Quintet (5)",[16]="Random 16",[0]="Random custom count"})[count]
-       for _,f in ipairs(favorites_only and {"AU","VST2","VST3","Auto"} or {format}) do
-        local cfg={random_count=count,format=f,favorite_key="LoaderFavorite:Random:"..maker..":"..f..":"..count}
-        if not favorites_only or is_favorite(cfg) then
-         cfg.group=format_group(maker,f)
-         leaf(favorites_only and clean(maker.." - "..label.." ("..f..")") or label,cfg)
-         favorite_count=favorite_count+1
-        end
-       end
-      end
-      local filtered=format_group(maker,format)
-      if favorites_only then
-       for _,v in ipairs(groups[maker]) do
-        v.favorite_key="LoaderFavorite:FX:"..v.name
-        if is_favorite(v) then leaf(clean(v.label.." ("..v.format..")"),v); favorite_count=favorite_count+1 end
-       end
-      else
-       for _,v in ipairs(filtered) do
-        v.favorite_key="LoaderFavorite:FX:"..v.name
-        leaf(clean(v.label),v)
-       end
-      end
-     end
-     if favorites_only and favorite_count==0 then leaf("#No available favorites. Star an option under All instruments.",false) end
-     local pick=menu(items,true,actions); local v=actions[pick]
-     if pick==-1 then
-      -- Rebuild list with the selected format.
-     else
-     if not v or v=="cancel" then plan={}; return end
-     if v=="finish" then n=#plan; return end
-     if type(v)=="string" then special=v; return end
-     if #free==0 then r.ShowMessageBox("All 16 channels are occupied.","Mappa",0); plan={}; return end
-     if v.fixed_swam then
-      local entries=swam_preset(v.fixed_swam)
-      if not entries then plan={}; return end
-      if #plan+#entries>#free then r.ShowMessageBox("Ensemble exceeds remaining channels. No changes made.","Mappa",0); plan={}; return end
-      for _,entry in ipairs(entries) do plan[#plan+1]=entry end
-      n=#plan; return
-     end
-     if v.random_count~=nil then
-      if #v.group==0 then r.ShowMessageBox("No installed instruments in format "..v.format..". Choose another format.","Mappa",0); plan={}; return end
-      local count=v.random_count
-      if count==0 then
-       local accepted,value=r.GetUserInputs("Random ensemble",1,"Instrument count (1-16)","16")
-       count=accepted and tonumber(value) or nil
-       if not count or count%1~=0 or count<1 or count>16 then plan={}; return end
-      end
-      if #plan+count>#free then r.ShowMessageBox("Random ensemble exceeds remaining channels. No changes made.","Mappa",0); plan={}; return end
-      local shuffled={table.unpack(v.group)}
-      for k=#shuffled,2,-1 do local j=math.random(k); shuffled[k],shuffled[j]=shuffled[j],shuffled[k] end
-      for k=1,count do plan[#plan+1]=shuffled[(k-1)%#shuffled+1] end
-      n=#plan; return
-     end
-     local entry={name=v.name,low=v.low,label=v.label,maker=v.maker}
-     if r.GetPlayState()~=0 then r.ShowMessageBox("Stop transport before scanning presets.","Mappa",0); plan={}; return end
-     local idx=r.CountTracks(0); r.InsertTrackAtIndex(idx,true); local temp=r.GetTrack(0,idx)
-     if not temp then plan={}; return end
-     local success,result=pcall(function()
-      r.SetMediaTrackInfo_Value(temp,"B_MUTE",1); r.SetMediaTrackInfo_Value(temp,"I_RECARM",0)
-      local fx=r.TrackFX_AddByName(temp,v.name,false,-1)
-      if fx<0 then return false end
-      local _,count=r.TrackFX_GetPresetIndex(temp,fx)
-      local patches={"Default / current patch"}; local choices={{}}
-      local function add(label, spec) patches[#patches+1]=clean(spec.catalog and (compact_patch(spec.catalog,v.label)..(spec.saved and " [Saved]" or " [Capture once]")) or compact_patch(label,v.label)); choices[#choices+1]=spec end
-      for k=0,(count or 0)-1 do
-       if r.TrackFX_SetPresetByIndex(temp,fx,k) then
-        local got,label=r.TrackFX_GetPreset(temp,fx,"")
-        if got and label~="" and not generic_patch(label) then add(label,{preset=k,patch=label}) end
-       end
-      end
-      -- Host-compatible preset files only. Never interpret proprietary vendor databases.
-      local home=os.getenv("HOME") or ""
-      local roots={home.."/Library/Audio/Presets", "/Library/Audio/Presets", home.."/Library/Audio/Plug-Ins/VST3 Presets", "/Library/Audio/Plug-Ins/VST3 Presets", r.GetResourcePath().."/presets"}
-      local function norm(x) return x:lower():gsub("[^%w]","") end
-      local target=norm(v.label); local found={}; local visited=0
-      local function scan(path,depth,matched)
-       if depth>5 or visited>5000 then return end
-       visited=visited+1
-       local i=0
-       while true do
-        local f=r.EnumerateFiles(path,i); if not f then break end; i=i+1
-        if (matched or norm(f):find(target,1,true)) and f:lower():match("%.vstpreset$") and v.priority==4 then
-         local full=path.."/"..f
-         if not found[full] then found[full]=true; add("File: "..f:gsub("%.[^.]+$",""),{preset_file=full,patch=f:gsub("%.[^.]+$","")}) end
-        end
-       end
-       i=0
-       while true do
-        local d=r.EnumerateSubdirectories(path,i); if not d then break end; i=i+1
-        scan(path.."/"..d,depth+1,matched or norm(d)==target)
-       end
-      end
-      if target~="" and home~="" then for _,root in ipairs(roots) do scan(root,0,false) end end
-      if v.maker=="Arturia" then
-       local catalog=arturia_catalog(v)
-       local known={}; for _,name in ipairs(saved_catalog(v)) do known[name]=true end
-       if #catalog==0 then
-        local ok,root=r.GetUserInputs("Arturia preset folder (optional)",1,"Full Presets folder path,extrawidth=220","")
-        if ok and root~="" then r.SetExtState("FrankMappa","ArturiaPresetRoot",root,true); catalog=arturia_catalog(v) end
-       end
-       local already={}; for k=2,#choices do if choices[k].patch then already[compact_patch(choices[k].patch,v.label):lower()]=true end end
-       for _,p in ipairs(catalog) do if not known[p.name] and not already[compact_patch(p.name,v.label):lower()] then add(compact_patch(p.name,v.label).." [Capture once]",{catalog=p.name,patch=p.name}); already[compact_patch(p.name,v.label):lower()]=true end end
-      end
-      local learned={}
-      for _,name in ipairs(saved_catalog(v)) do
-       learned[name]=true
-       add(compact_patch(name,v.label).." [Saved]",{catalog=name,patch=name,saved=true})
-      end
-      local loadable={}
-      for k=2,#choices do if not choices[k].catalog or choices[k].saved then loadable[#loadable+1]=choices[k] end end
-      local random_count=#choices
-      if #loadable>0 then add("Random available preset",{random=true}) end
-      add("Enter REAPER preset name or full .vstpreset path",{manual=true})
-      add("Learn a sound from the instrument browser",{learn=true})
-      if next(learned) then add("Reverify a saved patch",{reverify=true}) end
-      if random_count==1 then patches[#patches+1]="#No automatically discovered patches; save a REAPER preset first" end
-      local unique_patches,unique_choices,patch_index={patches[1]},{choices[1]},{}
-      for k=2,#choices do
-       local spec=choices[k]; local key=spec.patch and compact_patch(spec.patch,v.label):lower()
-       local old=key and patch_index[key]
-       if not old then
-        unique_patches[#unique_patches+1]=patches[k]; unique_choices[#unique_choices+1]=spec
-        if key then patch_index[key]=#unique_choices end
-       elseif spec.saved then unique_patches[old]=patches[k]; unique_choices[old]=spec end
-      end
-      patches,choices=unique_patches,unique_choices
-      local selected=menu(patches)
-      if selected<1 or not choices[selected] then return false end
-      local p=choices[selected]
-      if p.random then p=loadable[math.random(#loadable)] end
-      if p.reverify then
-       local saved=saved_catalog(v); local index=menu(saved)
-       if not saved[index] then return false end
-       p={catalog=saved[index],patch=saved[index],reverify=true}
-      end
-      if p.learn then
-       local ok,value=r.GetUserInputs("Learn instrument sound",1,"Exact patch or kit name,extrawidth=220","")
-       if not ok or value:match("^%s*$") then return false end
-       p={catalog=value,patch=value}
-      end
-      if p.manual then
-       local ok,value=r.GetUserInputs("Preset name or file",1,"Preset name or full path,extrawidth=220","")
-       if not ok or value=="" then return false end
-       p={preset_file=value,patch=value}
-      end
-      if p.preset_file and not r.TrackFX_SetPreset(temp,fx,p.preset_file) then
-       if r.ShowMessageBox("REAPER could not load this preset. Create the instrument track anyway for manual selection?","Mappa",1)~=1 then return false end
-       p={catalog=p.patch,patch=p.patch}
-      end
-      -- Prefer a previously captured state even when selected through a host preset or typed name.
-      if p.patch and not p.reverify then
-       local exact,match,ambiguous
-       for _,name in ipairs(saved_catalog(v)) do
-        if name==p.patch then exact=name end
-        if compact_patch(name,v.label):lower()==compact_patch(p.patch,v.label):lower() then
-         if match and match~=name then ambiguous=true end; match=name
-        end
-       end
-       local saved=exact or (not ambiguous and match)
-       if saved then p={catalog=saved,patch=saved,saved=true} end
-      end
-      entry.reverify=p.reverify; entry.catalog=p.catalog; entry.preset=p.preset; entry.preset_file=p.preset_file; entry.patch=p.patch
-      return true
-     end)
-     r.DeleteTrack(temp)
-     if not success then error(result) end
-     if not result then plan={}; return end
-     plan[#plan+1]=entry
-     if #plan<#free then
-      local next_step=menu({"Create tracks now ("..#plan.." selected)","Add another instrument","Cancel ensemble"})
-      if next_step==1 then n=#plan; return end
-      if next_step~=2 then plan={}; return end
-     end
-     break
-     end
+      local accepted,value=r.GetUserInputs(title,1,"Quantity (1-"..maximum..")",tostring(default))
+      if not accepted then return end
+      local count=tonumber(value)
+      if count and count%1==0 and count>=1 and count<=maximum then return count end
+      r.ShowMessageBox("Enter a whole number from 1 to "..maximum..".","Mappa",0)
      end
     end
-    n=#plan
+    local function add_entries(entries)
+     if #plan+#entries>#free then
+      r.ShowMessageBox("This selection exceeds the remaining MIDI channels.","Mappa",0)
+      return
+     end
+     for _,entry in ipairs(entries) do plan[#plan+1]=entry end
+    end
+    local function browse()
+     while true do
+      local items,actions={"Back"},{false}
+      if skipped_poly_swam then items[#items+1]="#"..skipped_notice; actions[#actions+1]=false end
+      local function leaf(label,action)
+       items[#items+1]=label
+       actions[#actions+1]=action
+      end
+      for _,maker in ipairs(vendors) do
+       if not favorites_only then items[#items+1]=">"..clean(maker) end
+       local entries={}
+       for _,entry in ipairs(browser_format=="Auto" and preferred or groups[maker]) do
+        if entry.maker==maker and (browser_format=="Auto" or entry.format==browser_format) then
+         entries[#entries+1]=entry
+        end
+       end
+       if maker=="SWAM" then
+        for index,label in ipairs({"String quartet","Brass quartet","Woodwind quintet","Saxophone quartet"}) do
+         local action={swam_preset=index,favorite_key="LoaderFavorite:SWAM:"..index}
+         if not favorites_only or is_favorite(action) then leaf("SWAM · "..label,action) end
+        end
+        local function random_option(label, key, candidates, default_count)
+         if #candidates==0 then return end
+         local action={random_entries=candidates,random_default=default_count,
+          favorite_key="LoaderFavorite:Random:SWAM:"..browser_format..":"..key}
+         if not favorites_only or is_favorite(action) then leaf(label,action) end
+        end
+        local strings,woodwinds={},{}
+        for _,entry in ipairs(entries) do
+         local name=entry.label:lower()
+         if name:find("violin",1,true) or name:find("viola",1,true)
+           or name:find("cello",1,true) or name:find("double bass",1,true) then
+          strings[#strings+1]=entry
+         end
+         if name:find("flute",1,true) or name:find("piccolo",1,true)
+           or name:find("clarinet",1,true) or name:find("oboe",1,true)
+           or name:find("bassoon",1,true) or name:find("sax",1,true)
+           or name:find("english horn",1,true) then woodwinds[#woodwinds+1]=entry end
+        end
+        random_option("SWAM · Random strings","strings",strings,4)
+        random_option("SWAM · Random woodwinds","woodwinds",woodwinds,5)
+        random_option("SWAM · Random 16 / choose count","16",entries,16)
+       end
+       for _,entry in ipairs(favorites_only and groups[maker] or entries) do
+        entry.favorite_key="LoaderFavorite:FX:"..entry.name
+        if not favorites_only or is_favorite(entry) then
+         leaf(clean(entry.label)..(favorites_only and " ("..entry.format..")" or ""),entry)
+        end
+       end
+      end
+      if #actions==(skipped_poly_swam and 2 or 1) then leaf("#No instruments in this view",false) end
+      local pick=menu(items,true,actions)
+      if pick~=-1 then return actions[pick] end
+     end
+    end
+    while true do
+     local remaining=#free-#plan
+     local items={
+      #plan>0 and "Finished" or "#Finished",
+      remaining>0 and "Add Instrument" or "#All available channels are assigned",
+      #plan>0 and "Remove last instrument" or "#Remove last instrument",
+      "Setup options",
+      "Cancel",
+     }
+     for i,entry in ipairs(plan) do
+      items[#items+1]="#Channel "..free[i].."  ·  "..clean(entry.label or entry.name)
+     end
+     local pick=menu(items,false,nil,1)
+     if pick==0 or pick==5 then return end
+     if pick==1 then n=#plan; return end
+     if pick==3 then table.remove(plan) end
+     if pick==4 then
+      local option=menu({
+       "Back",
+       "Prepare for recording: "..(auto_record and "ON" or "OFF"),
+       "Build empty instrument tracks",
+       "Set instruments for recording",
+       "Create sample decks only",
+       "Preset Library: Export / Import / Verify",
+       "Preset Library: Backup Now",
+      })
+      if option==2 then
+       auto_record=not auto_record
+       r.TrackFX_SetParam(tr,fx,18,auto_record and 1 or 0)
+      elseif option==3 then
+       local count=quantity("Build empty instrument tracks",16,math.max(1,math.min(16,math.floor(r.gmem_read(4)))))
+       if count then r.gmem_write(4,count); special="build"; return end
+      elseif option>=4 and option<=7 then
+       special=({"record","samples","library","backup"})[option-3]
+       return
+      end
+     end
+     if pick==2 then
+      local entry=browse()
+      if entry and entry.swam_preset then
+       local entries=swam_preset(entry.swam_preset)
+       if entries then add_entries(entries) end
+      elseif entry and entry.random_entries then
+       local count=quantity("Random SWAM instruments",remaining,math.min(entry.random_default,remaining))
+       if count then
+        local shuffled={table.unpack(entry.random_entries)}
+        for k=#shuffled,2,-1 do
+         local j=math.random(k); shuffled[k],shuffled[j]=shuffled[j],shuffled[k]
+        end
+        for k=1,count do plan[#plan+1]=shuffled[(k-1)%#shuffled+1] end
+       end
+      elseif entry then
+       local count=remaining==1 and 1 or quantity("Add "..entry.label,remaining,1)
+       if count then for _=1,count do plan[#plan+1]=entry end end
+      end
+     end
+    end
    end)
    close_browser()
    if not ok then error(err) end
@@ -866,8 +963,7 @@ local function prepare()
     end
     if special=="library" then library_manager(); return end
     if special=="backup" then local ok,msg=backup_library(); r.ShowMessageBox(msg,"Mappa backup",0); return end
-    if special=="toggle" then r.TrackFX_SetParam(tr,fx,18,auto_record and 0 or 1); return end
-    r.gmem_write(3,special=="build" and 1 or 2); prepare()
+     r.gmem_write(3,special=="build" and 1 or 2); prepare()
     return
    end
    if #plan==0 or #plan~=n then return end
@@ -886,17 +982,22 @@ local function prepare()
   end
   if #plan>#free then r.ShowMessageBox("Not enough free MIDI channels.","Mappa",0); return end
   local names={}; for ch,v in ipairs(plan) do names[ch]=free[ch]..": "..v.name..(v.patch and " / "..v.patch or "") end
-  if r.ShowMessageBox((auto_record and "Create and arm this ensemble for MIDI output recording? " or "Create this ensemble for live use? ").."Host presets are applied where available. Unverified catalog presets open the instrument for manual selection.\n"..table.concat(names,"\n"),"Mappa 5.7.7",1)~=1 then return end
+  if choice~=98 and choice~=99 and r.ShowMessageBox((auto_record and "Create and arm this ensemble for MIDI output recording? " or "Create this ensemble for live use? ").."Host presets are applied where available. Unverified catalog presets open the instrument for manual selection.\n"..table.concat(names,"\n"),"Mappa 5.8.0",1)~=1 then return end
   r.Undo_BeginBlock(); local mask=existing_mask; local failures={}; local record_failures={}; local armed=0; local pending_sounds={}
   for slot,v in ipairs(plan) do
    local ch=free[slot]
-   local idx=r.CountTracks(0); r.InsertTrackAtIndex(idx,true); local t=r.GetTrack(0,idx)
+   local count=r.CountTracks(0)
+   local idx=last_instrument and math.floor(r.GetMediaTrackInfo_Value(last_instrument,"IP_TRACKNUMBER")) or count
+   r.InsertTrackAtIndex(idx,true)
+   local t=r.CountTracks(0)>count and r.GetTrack(0,idx)
    if t then
-    r.GetSetMediaTrackInfo_String(t,"P_NAME",swam_name(v.name) or v.label or v.name,true)
+    local swam=swam_name(v.name)
+    r.GetSetMediaTrackInfo_String(t,"P_NAME",swam or v.label or v.name,true)
     r.SetMediaTrackInfo_Value(t,"I_RECINPUT",-1); r.SetMediaTrackInfo_Value(t,"I_RECARM",0); r.SetMediaTrackInfo_Value(t,"I_RECMON",1)
     local f=r.TrackFX_AddByName(t,v.name,false,-1)
     local send=-1; if f>=0 then
-     if swam_name(v.name) and not v.preset and not v.preset_file and not v.catalog then track_string(t,"P_EXT:MAPPA_SWAM_ENSEMBLE","1") end
+     if swam or v.maker=="SWAM" then set_swam_track_appearance(t,swam or v.label or v.name) end
+     if swam and not v.preset and not v.preset_file and not v.catalog then track_string(t,"P_EXT:MAPPA_SWAM_ENSEMBLE","1") end
      if v.preset or v.preset_file then
       if (v.preset_file and r.TrackFX_SetPreset(t,f,v.preset_file)) or (v.preset and r.TrackFX_SetPresetByIndex(t,f,v.preset)) then
        local got,label=r.TrackFX_GetPreset(t,f,"")
@@ -956,8 +1057,10 @@ local function prepare()
      track_string(t,"P_EXT:MAPPA_PATCH_FX_GUID",r.TrackFX_GetFXGUID(t,f) or "")
      send=r.CreateTrackSend(tr,t)
     end
-    if send>=0 and r.SetTrackSendInfo_Value(tr,0,send,"I_SRCCHAN",-1) and r.SetTrackSendInfo_Value(tr,0,send,"I_MIDIFLAGS",ch|32) then
+    if send>=0 and r.SetTrackSendInfo_Value(tr,0,send,"I_SRCCHAN",-1) and r.SetTrackSendInfo_Value(tr,0,send,"I_MIDIFLAGS",ch|32|(samples.routing.installed(tr) and (1<<14) or 0)) then
      mask=mask|(1<<(ch-1))
+     last_instrument=t
+     if choice==98 then panel579.built(ch) end
      if auto_record then
       r.SetMediaTrackInfo_Value(t,"I_RECMODE",4); r.SetMediaTrackInfo_Value(t,"I_RECMODE_FLAGS",(math.floor(r.GetMediaTrackInfo_Value(t,"I_RECMODE_FLAGS")) & ~3) | 1)
       r.SetMediaTrackInfo_Value(t,"I_RECARM",1)
@@ -1018,6 +1121,7 @@ local function prepare()
   end
   r.Undo_BeginBlock(); build_samples(); r.Undo_EndBlock("Mappa: create sample decks",-1)
   r.TrackList_AdjustWindows(false); r.UpdateArrange()
+  if choice==98 and not panel579.after then panel579.after=free[1] end
   r.ShowMessageBox("Ensemble build finished. Failed: "..#failures.."\n"..table.concat(failures,"\n")..(auto_record and "\nVerified recording-ready tracks: "..armed.."\nRecording setup failures: "..#record_failures.." "..table.concat(record_failures,", ").."\nManually check MIDI out > Merge with MIDI buses before recording." or "\nLive mode: tracks not armed. Use Load Instruments > Set Instruments for Recording later."),"Mappa",0); return
  end
  if r.gmem_read(3)==1 then
@@ -1030,7 +1134,7 @@ local function prepare()
    occupied[ch]=true
   end
   local missing=0; for ch=1,n do if not occupied[ch] then missing=missing+1 end end
-  if r.ShowMessageBox("Create "..missing.." missing MIDI-only instrument tracks and enable channels 1–"..n.."? Existing tracks remain untouched.","Mappa 5.7.7",1)~=1 then return end
+  if r.ShowMessageBox("Create "..missing.." missing MIDI-only instrument tracks and enable channels 1–"..n.."? Existing tracks remain untouched.","Mappa 5.8.0",1)~=1 then return end
   r.Undo_BeginBlock(); local mask=0; local failed=0
   for ch=1,n do
    if not occupied[ch] then
@@ -1060,7 +1164,7 @@ local function prepare()
  end
  if #targets==0 then r.ShowMessageBox("No direct MIDI-only, single-source-channel sends found.","Mappa",0); return end
  local names={}; for _,t in ipairs(targets) do local _,n=r.GetTrackName(t, ""); names[#names+1]=n end
- if r.ShowMessageBox("Prepare these tracks for MIDI output recording?\n"..table.concat(names,"\n"),"Mappa 5.7.7",1)~=1 then return end
+ if r.ShowMessageBox("Prepare these tracks for MIDI output recording?\n"..table.concat(names,"\n"),"Mappa 5.8.0",1)~=1 then return end
  r.Undo_BeginBlock()
  for _,t in ipairs(targets) do r.SetMediaTrackInfo_Value(t,"I_RECINPUT",-1); r.SetMediaTrackInfo_Value(t,"I_RECMODE",4); r.SetMediaTrackInfo_Value(t,"I_RECMODE_FLAGS",(math.floor(r.GetMediaTrackInfo_Value(t,"I_RECMODE_FLAGS")) & ~3) | 1); r.SetMediaTrackInfo_Value(t,"I_RECMON",1) end
  local failures={}
@@ -1070,6 +1174,7 @@ local function prepare()
 end
 -- Publish labels only when exactly one enabled Mappa exists in the current project.
 local last_scan=-1
+local range_routes=dofile(script_dir.."Frank_Mappa_range.lua")(r,dofile(script_dir.."Frank_Mappa_range_catalog.lua"))
 local function sync_names()
  local now=r.time_precise(); if now-last_scan<0.25 then return end; last_scan=now
  local tr,count=nil,0
@@ -1082,13 +1187,15 @@ local function sync_names()
   end
  end
  r.gmem_write(9,0)
- if count~=1 then return end
- local names,targets,instruments={},{},{}
+ if count~=1 then range_routes.disable(); return end
+ local empty_destinations=true
+ local names,targets,instruments,ambiguous={},{},{},{}
  for i=0,r.GetTrackNumSends(tr,0)-1 do
   local flags=math.floor(r.GetTrackSendInfo_Value(tr,0,i,"I_MIDIFLAGS")); local ch=flags&31
   local dest=r.GetTrackSendInfo_Value(tr,0,i,"P_DESTTRACK")
   if ch>=1 and ch<=16 and dest and dest~=tr then
-   if targets[ch] and targets[ch]~=dest then names[ch]="Multiple"; instruments[ch]="" else
+   if r.CountTrackMediaItems(dest)>0 then empty_destinations=false end
+   if targets[ch] and targets[ch]~=dest then names[ch]="Multiple"; instruments[ch]=""; ambiguous[ch]=true else
     instruments[ch]=sync_patch(dest)
     local _,name=r.GetTrackName(dest, ""); names[ch]=name or ""; targets[ch]=dest
    end
@@ -1100,37 +1207,27 @@ local function sync_names()
   local instrument=(instruments[ch] or ""):gsub("[^ -~]","?"):sub(1,47)
   for j=0,47 do r.gmem_write(1124+(ch-1)*48+j,instrument:byte(j+1) or 0) end
  end
+ r.gmem_write(1299985,empty_destinations and 1 or 0)
+ range_routes.publish(targets,ambiguous)
  r.gmem_write(9,1)
 end
 -- Open the local owner's manual in the system PDF viewer.
-local function open_manual()
- local directory=r.GetResourcePath().."/Data/Frank-Mappa/"
- local path=directory.."Frank Mappa 5.7.7 Private Manual Draft.pdf"
- local file=io.open(path,"rb")
- if not file then
-  path=directory.."Owners-Manual.pdf"
-  file=io.open(path,"rb")
+local function open_manual(tab)
+ local key="FrankMappa580Help"
+ local now=r.time_precise()
+ local last=tonumber(r.GetExtState(key,"heartbeat")) or -100
+ r.SetExtState(key,"section",tostring(math.floor(tab)),false)
+ r.SetExtState(key,"request",tostring(now),false)
+ if now-last>1 then
+  local action=r.AddRemoveReaScript(true,0,script_dir.."Frank_Mappa_manual.lua",true)
+  if action~=0 then r.Main_OnCommand(action,0) else r.ShowMessageBox("Reinstall the Frank Mappa scripts.","Manual unavailable",0) end
  end
- if not file then
-  r.ShowMessageBox("Manual missing. Reinstall Frank Mappa 5.7.7.\n"..path,"Frank Mappa Manual",0)
-  return
- end
- file:close()
- if r.GetOS():match("OSX") or r.GetOS():match("macOS") then
-  r.ExecProcess("/usr/bin/open '"..path:gsub("'","'\"'\"'").."'",-1)
- elseif r.CF_ShellExecute then r.CF_ShellExecute(path)
- else r.ShowMessageBox(path,"Frank Mappa Manual",0) end
 end
-local looper_pass,looper_clear_project,perf_find
+local looper_pass,looper_clear_project
 local function finish_looper_pass()
  if not looper_pass then return end
  local pass=looper_pass
  looper_pass=nil
- for _,item in ipairs(pass.muted) do
-  if r.ValidatePtr2(pass.project,item,"MediaItem*") then
-   r.SetMediaItemInfo_Value(item,"B_MUTE",0)
-  end
- end
  if pass.started then
   for track in pairs(pass.tracks) do
    if r.ValidatePtr2(pass.project,track,"MediaTrack*") then
@@ -1146,12 +1243,11 @@ local function finish_looper_pass()
  end
  r.UpdateArrange()
 end
-local function begin_looper_pass()
+local function begin_looper_pass(position)
  local project=r.EnumProjects(-1,"")
  local ok,source=pcall(perf_find)
- if not ok then return end
+ if not ok then error(source) end
  local tracks={[source]=true}
- looper_pass={project=project,tracks=tracks,before={},muted={},started=false,deadline=r.time_precise()+10}
  for i=0,r.GetTrackNumSends(source,0)-1 do
   local ch=math.floor(r.GetTrackSendInfo_Value(source,0,i,"I_MIDIFLAGS"))&31
   local dest=r.GetTrackSendInfo_Value(source,0,i,"P_DESTTRACK")
@@ -1159,18 +1255,15 @@ local function begin_looper_pass()
    if r.GetMediaTrackInfo_Value(dest,"I_RECARM")~=0 then tracks[dest]=true end
   end
  end
+ tracks=guard.begin(tracks,position)
+ if not next(tracks) then return false end
+ looper_pass={project=project,tracks=tracks,before={},started=false,deadline=r.time_precise()+2}
  for track in pairs(tracks) do
   for i=0,r.CountTrackMediaItems(track)-1 do
-   local item=r.GetTrackMediaItem(track,i)
-   looper_pass.before[item]=true
-   local take=r.GetActiveTake(item)
-   if take and r.TakeIsMIDI(take) and r.GetMediaItemInfo_Value(item,"B_MUTE")==0
-    and r.SetMediaItemInfo_Value(item,"B_MUTE",1) then
-    looper_pass.muted[#looper_pass.muted+1]=item
-   end
+   looper_pass.before[r.GetTrackMediaItem(track,i)]=true
   end
  end
- r.UpdateArrange()
+ return true
 end
 local function clear_looper_items(project)
  local items={}
@@ -1205,15 +1298,18 @@ local function transport_command(c)
   pos=r.TimeMap2_beatsToTime(0,0,measure)
   r.SetEditCurPos(pos,false,false)
  end
+ local record=false
+ if c==1 and (state&4)==0 then
+  finish_looper_pass()
+  record=begin_looper_pass(pos)
+ end
  local sequence=r.gmem_read(19)+1
  r.gmem_write(24,r.TimeMap2_timeToQN(0,pos))
  r.gmem_write(25,running and -1 or sequence)
  r.gmem_write(20,c)
  r.gmem_write(19,sequence)
  if c==1 and (state&4)==0 then
-  finish_looper_pass()
-  begin_looper_pass()
-  r.CSurf_OnRecord()
+  if record then r.CSurf_OnRecord() elseif not running then r.OnPlayButton() end
  elseif c==2 and not running then
   r.OnPlayButton()
  end
@@ -1238,16 +1334,39 @@ perf_find=function()
    if is_mappa_fx(((n or "")..(o or "")..(id or "")):lower():gsub("[^%w]","")) and r.TrackFX_GetEnabled(t,j) then found[#found+1]={t,j} end
   end
  end
- if #found~=1 then error("Use exactly one enabled Mappa 5.7.7 instance.") end
+ if #found~=1 then error("Use exactly one enabled Mappa 5.8.0 instance.") end
  return found[1][1],found[1][2]
 end
 local record_inventory,change_record_arm=dofile(script_dir.."Frank_Mappa_record_targets.lua")(r,samples.decks)
 local printed_playback,toggle_playback=dofile(script_dir.."Frank_Mappa_playback_mode.lua")(r,samples.decks)
-local control_tick=dofile(script_dir.."Frank_Mappa_5.6.1_control.lua")(r,perf_find,samples.command,write_cue,
- record_inventory,change_record_arm,printed_playback,toggle_playback)
 -- Native recording drafts preserve the exact performance heard during audition.
 local replay, replay_request = nil, r.gmem_read(42)
 r.gmem_write(43,0)
+local function replay_status(source)
+ if replay then
+  if r.EnumProjects(-1,"")~=replay.project then return 5 end
+  if replay.state=="running" then return 1 end
+  if r.GetPlayState()~=0 then return 7 end
+  for item in pairs(replay.drafts) do
+   if r.ValidatePtr2(replay.project,item,"MediaItem*") then
+    local take=r.GetActiveTake(item)
+    if take and r.TakeIsMIDI(take) then return 2 end
+   end
+  end
+  return 4
+ end
+ if r.GetPlayState()~=0 or r.gmem_read(31)==1 then return 6 end
+ if source and r.CountSelectedMediaItems(0)==1 then
+  local item=r.GetSelectedMediaItem(0,0)
+  local take=r.GetActiveTake(item)
+  if r.GetMediaItemTrack(item)==source and take and r.TakeIsMIDI(take)
+   and r.GetMediaItemInfo_Value(item,"D_LENGTH")>0 then return 3 end
+ end
+ return 0
+end
+panel579=dofile(script_dir.."Frank_Mappa_panel.lua")(r,gfx,samples,perf_find,inventory579,instrument_info,track_string,dofile(script_dir.."Frank_Mappa_controllers.lua"))
+local control_tick=dofile(script_dir.."Frank_Mappa_5.6.1_control.lua")(r,perf_find,samples.command,write_cue,
+ record_inventory,change_record_arm,printed_playback,toggle_playback,ghost,guard,touch,replay_status,panel579)
 local function collect_replay_items(pass)
  local items={}
  for track in pairs(pass.targets) do
@@ -1291,7 +1410,6 @@ local function finish_replay(pass,keep_draft)
   r.gmem_write(43,2)
  else
   set_replay_mutes(pass,drafts,1)
-  set_replay_mutes(pass,pass.old)
   replay=nil
   r.gmem_write(43,0)
  end
@@ -1302,7 +1420,6 @@ local function cancel_replay()
  if not pass then return end
  if pass.state=="draft" then
   set_replay_mutes(pass,pass.drafts,1)
-  set_replay_mutes(pass,pass.old)
   replay=nil
   r.gmem_write(43,0)
   r.UpdateArrange()
@@ -1330,7 +1447,7 @@ local function start_replay()
  local stop=start+r.GetMediaItemInfo_Value(item,"D_LENGTH")
  if stop<=start then error("The source item is empty.") end
  local pass={project=r.EnumProjects(-1,""), source=source, stop=stop,
-  cursor=r.GetCursorPosition(), targets={}, before={}, old={}, source_items={}, track_settings={}}
+  cursor=r.GetCursorPosition(), targets={}, before={}, source_items={}, track_settings={}}
  for i=0,r.GetTrackNumSends(source,0)-1 do
   local track=r.GetTrackSendInfo_Value(source,0,i,"P_DESTTRACK")
   local ch=math.floor(r.GetTrackSendInfo_Value(source,0,i,"I_MIDIFLAGS"))&31
@@ -1340,6 +1457,13 @@ local function start_replay()
    and r.GetMediaTrackInfo_Value(track,"I_RECARM")~=0 then pass.targets[track]=true end
  end
  if not next(pass.targets) then error("Arm at least one instrument destination before re-performing.") end
+ local skipped={}
+ for track in pairs(pass.targets) do
+  if guard.overlaps(track,start,math.huge) then skipped[track]=true end
+ end
+ for track in pairs(skipped) do pass.targets[track]=nil end
+ guard.report(skipped)
+ if not next(pass.targets) then return end
  for track in pairs(pass.targets) do
   if r.GetMediaTrackInfo_Value(track,"B_MUTE")~=0
    or r.GetMediaTrackInfo_Value(track,"I_RECINPUT")~=-1
@@ -1351,15 +1475,6 @@ local function start_replay()
   for i=0,r.CountTrackMediaItems(track)-1 do
    local old=r.GetTrackMediaItem(track,i)
    pass.before[old]=true
-   local pos=r.GetMediaItemInfo_Value(old,"D_POSITION")
-   local tail=pos+r.GetMediaItemInfo_Value(old,"D_LENGTH")
-   local muted=r.GetMediaItemInfo_Value(old,"B_MUTE")
-   if muted==0 and pos<stop-0.001 and tail>start+0.001 then
-    if pos<start-0.03 or tail>stop+0.25 then
-     error("A destination item crosses the source range. Split it at the range boundaries before re-performing.")
-    end
-    pass.old[old]=muted
-   end
   end
  end
  for i=0,r.CountTrackMediaItems(source)-1 do
@@ -1388,7 +1503,6 @@ local function start_replay()
  r.SetMediaTrackInfo_Value(source,"I_RECMON",0)
  set_replay_mutes(pass,pass.source_items,1)
  r.SetMediaItemInfo_Value(item,"B_MUTE",0)
- set_replay_mutes(pass,pass.old,1)
  r.GetSetRepeatEx(pass.project,0)
  r.SetEditCurPos2(pass.project,start,false,false)
  r.gmem_write(43,1)
@@ -1441,6 +1555,7 @@ end
 local last_mappa_window
 local arrangement_items={}
 local function arrangement(c)
+ if guard.mode==3 then error("Replace applies to Looper Export.") end
  if r.GetPlayState()~=0 or r.gmem_read(31)==1 then error("Stop transport and capture first.") end
  local t=perf_find()
  if c==11 then
@@ -1451,6 +1566,7 @@ local function arrangement(c)
   local ok,path=r.GetUserFileNameForRead("","Import MIDI performance","mid")
   if not ok then return end
   if not path:lower():match("%.midi?$") then error("Choose a .mid or .midi file.") end
+  if not guard.allowed(t,r.GetCursorPosition(),math.huge) then guard.report({[t]=true}); return end
   local before={}; for i=0,r.CountTrackMediaItems(t)-1 do before[r.GetTrackMediaItem(t,i)]=true end
   r.Undo_BeginBlock(); r.SetOnlyTrackSelected(t); r.InsertMedia(path,0)
   for i=0,r.CountTrackMediaItems(t)-1 do local a=r.GetTrackMediaItem(t,i); if not before[a] then arrangement_items[#arrangement_items+1]=a end end
@@ -1462,6 +1578,7 @@ local function arrangement(c)
  if r.GetMediaItemTrack(src)==t then error("Item is already on Mappa; use Record All to process it.") end
  local start=r.GetMediaItemInfo_Value(src,"D_POSITION"); local len=r.GetMediaItemInfo_Value(src,"D_LENGTH")
  if r.GetMediaItemInfo_Value(src,"B_LOOPSRC")==1 then error("Glue the selected MIDI item first to flatten loop repetitions.") end
+ if not guard.allowed(t,start,start+len) then guard.report({[t]=true}); return end
  local ok,raw=r.MIDI_GetAllEvts(take,""); if not ok then error("Cannot read MIDI events.") end
  r.Undo_BeginBlock(); local item=r.CreateNewMIDIItemInProj(t,start,start+len,false); local dest=r.GetActiveTake(item)
  local pos,ppq=1,0
@@ -1530,10 +1647,11 @@ local function perf_command(c)
   r.UpdateArrange(); return
  end
  if perf_playback then error("Return to live engines before committing.") end
+ if guard.mode==3 then error("Replace applies to Looper Export. Select Protect or Overdub to commit a capture.") end
  local n=math.floor(r.gmem_read(32)); local start=r.gmem_read(33); local len=r.gmem_read(34)
  if n<1 or n>180000 or len<=0 then error("No completed performance capture.") end
  if r.gmem_read(35)==1 then if r.ShowMessageBox("Capture buffer filled; commit partial performance?","Mappa",1)~=1 then return end end
- local names={"Solo / expression","Looper","Ostinato","Sequencer"}; local events={}; local held={}; local raw={}
+ local names={"Solo / expression","Looper","Legacy channel data","Sequencer"}; local events={}; local held={}; local raw={}
  for i=0,n-1 do local b=210000+i*4; raw[#raw+1]={r.gmem_read(b),math.floor(r.gmem_read(b+1)),math.floor(r.gmem_read(b+2)),math.floor(r.gmem_read(b+3)),i} end
  table.sort(raw,function(a,b) return a[1]==b[1] and a[5]<b[5] or a[1]<b[1] end)
  local function add(tag,ch,e) events[tag]=events[tag] or {}; events[tag][ch]=events[tag][ch] or {}; table.insert(events[tag][ch],e) end
@@ -1546,8 +1664,11 @@ local function perf_command(c)
   end
  end
  for _,a in pairs(held) do if a[1]<len then add(a[3],a[4],{a[1],len,a[5],a[2]}) end end
- local wanted=c==2 and 0 or c-2; local jobs={}
- for tag,channels in pairs(events) do if (wanted==0 or wanted==tag) and not perf_done[tag] then
+ local wanted=c==2 and 0 or c-2; local jobs,skipped={},{}
+ local first,last=r.TimeMap2_QNToTime(0,start),r.TimeMap2_QNToTime(0,start+len)
+ for tag,channels in pairs(events) do if (wanted==0 or wanted==tag) then
+  local committed=perf_done[tag] or {}
+  perf_done[tag]=committed
   for ch,list in pairs(channels) do
    if not perf_routes[ch] then for _,e in ipairs(list) do if #e==4 then error("Missing captured destination for channel "..ch) end end end
    for _,target in ipairs(perf_routes[ch] or {}) do
@@ -1555,21 +1676,29 @@ local function perf_command(c)
     if r.GetMediaTrackInfo_Value(target[1],"I_RECARM")==0 then
      error("A captured destination is disarmed. Arm it before committing this capture.")
     end
-    jobs[#jobs+1]={tag,ch,list,target}
+    if not committed[target] or not r.ValidatePtr2(perf_project,committed[target],"MediaItem*") then
+     if guard.allowed(target[1],first,last) then
+      jobs[#jobs+1]={tag,ch,list,target}
+     else
+      skipped[target[1]]=true
+     end
+    end
    end
   end
  end end
- if #jobs==0 then error("No uncommitted events for this selection.") end
+ guard.report(skipped)
+ if #jobs==0 then return end
  r.Undo_BeginBlock()
  for _,job in ipairs(jobs) do
   local tag,ch,list,target=table.unpack(job); local item=r.CreateNewMIDIItemInProj(target[1],start,start+len,true); local take=item and r.GetActiveTake(item)
   if take then
+   r.SetMediaItemInfo_Value(item,"I_MIXFLAG",1)
    local out=target[2]>0 and target[2]-1 or ch-1
    local function ppq(t) return r.MIDI_GetPPQPosFromProjQN(take,start+math.max(0,math.min(len,t))) end
    for _,e in ipairs(list) do if #e==4 then if e[1]<len then r.MIDI_InsertNote(take,false,false,ppq(e[1]),ppq(e[2]),out,e[3],e[4],true) end else
     local k=e[2]&240; local d=e[3]; local msg=string.char(k|out,d&127); if k~=192 and k~=208 then msg=msg..string.char((d>>8)&127) end; r.MIDI_InsertEvt(take,false,false,ppq(e[1]),msg,true)
    end end
-   r.MIDI_Sort(take); r.GetSetMediaItemTakeInfo_String(take,"P_NAME","Mappa performance - "..names[tag],true); r.SetMediaItemInfo_Value(item,"B_MUTE",1); perf_items[#perf_items+1]=item; perf_done[tag]=true
+   r.MIDI_Sort(take); r.GetSetMediaItemTakeInfo_String(take,"P_NAME","Mappa performance - "..names[tag],true); r.SetMediaItemInfo_Value(item,"B_MUTE",1); perf_items[#perf_items+1]=item; perf_done[tag][target]=item
   end
  end
  r.Undo_EndBlock("Mappa performance MIDI commit",-1); r.UpdateArrange()
@@ -1606,20 +1735,61 @@ local function native_transport()
   if replay then error("Finish or discard the re-performance draft first.") end
   if c==1 then r.Main_OnCommand(40042,0)
   elseif c==2 then r.Main_OnCommand(40043,0)
-  elseif c==3 then r.Main_OnCommand(1013,0)
+  elseif c==3 then
+   local state=r.GetPlayState()
+   if (state&4)~=0 then
+    r.Main_OnCommand(1013,0)
+   else
+    local position=(state&1)~=0 and r.GetPlayPosition() or r.GetCursorPosition()
+    if guard.mode==4 then
+     touch.begin(perf_find(),position)
+     r.Main_OnCommand(1013,0)
+    elseif guard.mode==2 and state==0 then
+     local armed=pcall(function() touch.begin(perf_find(),position,"overdub") end)
+     if armed or next(guard.begin(nil,position)) then r.Main_OnCommand(1013,0) end
+    elseif next(guard.begin(nil,position)) then r.Main_OnCommand(1013,0) end
+   end
   elseif c==4 then r.OnPlayButton()
   elseif c==5 then r.Main_OnCommand(1068,0)
-  elseif c==6 then r.OnStopButton()
+  elseif c==6 then guard.end_replacement(); r.OnStopButton()
   elseif c==7 then r.OnPauseButton() end
  end
  r.gmem_write(54,r.GetPlayState()); r.gmem_write(55,r.GetSetRepeat(-1))
 end
 local function tick()
+ if not welcome_saved and r.gmem_read(1299990)==1 then
+  r.SetExtState("FrankMappa","QuickStartDismissed","1",true)
+  welcome_saved=true
+ end
+ local touch_ok,touch_error=pcall(touch.tick)
+ if not touch_ok then
+  touch.abort()
+  if r.GetPlayState()&4~=0 then r.OnStopButton() end
+  r.ShowMessageBox(tostring(touch_error),"Frank Mappa Touch Replace",0)
+ end
+ guard.tick()
+ local change=r.gmem_read(1000741)
+ if guard.request~=nil and change~=guard.request and r.GetPlayState()==0 then
+  guard.toggle()
+ end
+ guard.request=change
  sync_names()
- samples.tick()
  control_tick()
+ panel579.tick(browser_task or browser_open)
+ if r.gmem_read(1299983)==1 then
+  r.gmem_write(1299983,0)
+  local ok,err=pcall(dofile,script_dir.."Frank_Mappa_Mix_Setup.lua")
+  if not ok then r.MB(tostring(err),"Mix Setup",0) end
+ end
+ if r.gmem_read(1299986)==1 then
+  r.gmem_write(1299986,0)
+  if r.GetPlayState()==0 and pcall(perf_find) then
+   r.Undo_BeginBlock();build_samples();r.Undo_EndBlock("Frank Mappa: create sample decks",-1)
+  end
+ end
+ samples.tick()
  local native_ok,native_err=pcall(native_transport)
- if not native_ok then r.ShowMessageBox(tostring(native_err),"Mappa native transport",0) end
+ if not native_ok then touch.abort(); guard.restore(); r.ShowMessageBox(tostring(native_err),"Mappa native transport",0) end
  local ok,error_message=pcall(replay_tick)
  if not ok then
   if replay and replay.state=="running" then cancel_replay() end
@@ -1627,12 +1797,26 @@ local function tick()
  end
  local pos=(r.GetPlayState()&7)~=0 and r.GetPlayPosition() or r.GetCursorPosition()
  publish_meter_map(pos)
- local measure=tonumber(r.format_timestr_pos(pos,"",2):match("^%s*([+-]?%d+)"))
- if not measure then
-  local _,index=r.TimeMap2_timeToBeats(0,pos)
-  measure=(index or 0)+1
+ -- Header telemetry is independent of the Stream Deck snapshot and uses the host ruler.
+ do
+  local measure,beat=r.format_timestr_pos(pos,"",2):match("^%s*([+-]?%d+)%.(%d+)")
+  if not measure then
+   local within,index=r.TimeMap2_timeToBeats(0,pos)
+   measure=(index or 0)+1
+   beat=math.floor(within or 0)+1
+  end
+  local numerator,denominator,bpm=r.TimeMap_GetTimeSigAtTime(0,pos)
+  r.gmem_write(40,tonumber(measure))
+  r.gmem_write(1101050,tonumber(beat))
+  r.gmem_write(1101051,pos+r.GetProjectTimeOffset(0,false))
+  r.gmem_write(1101052,numerator)
+  r.gmem_write(1101053,denominator)
+  r.gmem_write(1101054,bpm)
+  -- Use the same time map and denominator as the ruler, including tempo ramps and seeks.
+  local within,index=r.TimeMap2_timeToBeats(0,pos)
+  local beat_start=r.TimeMap2_beatsToTime(0,math.floor(within+0.000000001),index)
+  r.gmem_write(1101055,math.max(0,pos-beat_start))
  end
- r.gmem_write(40,measure)
  local pc=r.gmem_read(38); if pc~=perf_last then perf_last=pc; local ok,err=pcall(perf_command,math.floor(r.gmem_read(37))); if not ok then r.ShowMessageBox(tostring(err),"Mappa performance",0) end end
  if looper_pass then
   local state=r.GetPlayStateEx(looper_pass.project)
@@ -1649,10 +1833,15 @@ local function tick()
  if transport~=last_transport then
   last_transport=transport
   local ok,err=pcall(transport_command,r.gmem_read(14))
-  if not ok then r.ShowMessageBox(tostring(err),"Mappa transport",0) end
+  if not ok then guard.restore(); r.ShowMessageBox(tostring(err),"Mappa transport",0) end
  end
  local info=r.gmem_read(10)
- if info~=last_info then last_info=info; open_manual() end
+ if info~=last_info then
+  last_info=info
+  local requested=r.gmem_read(1101040)
+  r.gmem_write(1101040,0)
+  open_manual(requested>0 and requested-1 or r.gmem_read(65))
+ end
  if r.time_precise()>=next_info_poll then
   next_info_poll=r.time_precise()+2
   pcall(remember_fx_window)

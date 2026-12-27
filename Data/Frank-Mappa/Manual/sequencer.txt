@@ -1,0 +1,9 @@
+Sequencer
+#Play a pattern
+Enable Sequence and hold two or three notes. Choose Up, Down, Up Down, Played Order, Random or Chord. Adjust Division for speed. Gate sets how much of each step sounds. Turn Seq Hold off when testing releases.
+#Time and pitch
+Choose Straight, Dotted or Tuplet. Set how many notes fit into the chosen span. Nested ratios further subdivide the pulse. Use Sync and the host meter for project timing. Try a simple straight division before combining ratios.
+#Constrain notes
+Set Key and Scale, then enable sequence scale processing. Adjust Transpose in small steps. Check the output range. Use Global Solo for a separate lead. Note View and Live Score help check the rhythm and voices.
+#Develop the pattern
+Open SEQ RHYTHM for beat masks, rests and chance. Turn its Rhythm switch off to hear the underlying sequence. Disable Sequence and release held notes before changing engines.

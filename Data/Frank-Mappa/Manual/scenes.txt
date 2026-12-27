@@ -1,0 +1,9 @@
+Scenes
+#Store a setup
+Choose one of 16 banks. Each bank has eight slots. Name an unused slot, then press its Save key. Change an audible setting, release the keys and press Recall for that slot. Check the Matrix and voicing.
+#Control it from MIDI
+Set Recall CC for direct selection or Next CC for stepping through stored scenes. Choose controls unused by the instruments. Check the entry channel, program and CC value before sending changes to external devices.
+#Understand the boundary
+A scene can remember routing, mapping, scale settings and Matrix assignments. Loaded plug-in state, sample files, printed audio and individual device presets also depend on the REAPER project. Save both the scene and project.
+#Test recall
+Reopen the project and compare the same few notes. Try a transport seek before a show. Release keys and pedal before complex changes. Check automation and deck assignments if a recall sounds different.

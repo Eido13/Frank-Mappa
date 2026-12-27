@@ -1,0 +1,9 @@
+Harmony
+#Build a voicing
+Start at Voices 1. Set the project key and scale, raise the voice count and choose a chord type. Compare Above with Below. Try a diatonic type first. Chromatic and random types can move outside the selected scale.
+#Distribute the parts
+Same Channel keeps the notes together. Spread routes voices across available channels. Fixed Voices assigns a part to a destination with a fallback when needed. Check that every intended channel has a receiving instrument.
+#Shape the performance
+Use the performance mode to choose Mappa, Chord or Split. In Split, set the dividing note and test on both sides. Adjust inversion, voice cap and spread time. Hold sustains voices. Release it before testing a new configuration.
+#Watch the result
+Live Score shows the notes. Choose a part or All. Use the mixer to balance sections. For one-key chord shapes, switch to Single Note Chords. Returning to Harmony can restore different musical settings.

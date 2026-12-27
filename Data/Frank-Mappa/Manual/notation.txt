@@ -1,0 +1,9 @@
+Notation
+#Read a performance
+Enable Score. Choose Capture for current performance data or Items for project material. Play a few notes or position the cursor over a populated section. Select All or focus one channel to reduce clutter.
+#Set the view
+Adjust Measures, Key and Rhythm. Compare Auto, Straight and Swing for the same passage. Key affects the spelling you see. Use the channel keys to check which instrument carries a line.
+#Inspect a part
+Use the part controls to focus, audition or solo where available. Return to All when finished. Harmony and Sequencer can show Live Score alongside their own controls. A blank staff may have no events in the current window.
+#Check before sharing
+This is a performance view. Verify complex tuplets, enharmonic spelling, held notes and timing against the MIDI editor. Keep the original MIDI and project for detailed editing.

@@ -1,0 +1,9 @@
+Live performance
+#Rehearse a small setup
+Start with one instrument, add a second route, then bring in a deck. Check the channel labels, disabled keys, levels and note releases at each step. Keep a known-good project copy for comparison.
+#Use the surface
+The four rows of nine keys change with the active tab. ENC MODE changes the six dials. A press can confirm or toggle. A turn changes a value. Read the strip above each dial before using it. Blank keys have no current assignment.
+#Balance the sound
+Check Solo, Sequencer, Looper, Hold and Master. Monitor instrument levels as well as the MIDI mix. Test sustain pedal up and down. Avoid making large routing changes while notes are held.
+#Recover during rehearsal
+Release keys and pedals. Stop the Looper and sample decks, then use General > Panic. Check the keyboard target, monitor state and selected solo. Save a diagnostic copy before changing routing.

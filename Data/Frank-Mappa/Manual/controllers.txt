@@ -1,0 +1,9 @@
+Controllers and routing
+#Choose one input first
+Enable the MIDI input in REAPER preferences. In General > MIDI Controller choose the device. Verify its activity and deselect unwanted inputs. After a disconnect, reconnect and refresh. Avoid monitoring a second copy of the same input.
+#Route an external instrument track
+Create a MIDI-only send from the Frank Mappa track. Disable audio on that send and route one source channel to channel 1 of the destination instrument. Repeat with different source channels. Keep each destination unambiguous.
+#Optional hardware
+For Stream Deck + XL on macOS, install the matching .streamDeckPlugin from Data/Frank-Mappa/StreamDeck and choose the 5.8.0 profile. Press dials to switch or confirm and turn to adjust. On screen, click, drag vertically or use the wheel.
+#SSL UF8 and SWAM
+Back up your Rea-Sixty maps. Under FX Learn choose Import. Select the matching AU or VST3 file from Data/Frank-Mappa/UF8. Select the SWAM track, then use Fine + Plug-in on Layer 1. For Frank Mappa choose Rea-Sixty under MIDI Controller. Hardware verification is pending.

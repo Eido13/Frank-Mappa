@@ -1,0 +1,9 @@
+Matrix Layers
+#Keep a sound under the line
+In Matrix, cycle ENC MODE to Matrix Layers. Turn a dial to browse instruments 1 to 16 and D1 to D6. Press to pin. The label confirms the assignment. Six slots are available.
+#Listen for the difference
+Pin a piano, then enable flute and viola in the rotating pool. Play four short notes. The piano follows each note and the other two alternate. Pinned destinations leave the rotating pool. A deck needs a loaded sound and suitable key range.
+#Change a layer
+Turning previews another choice. Press to confirm. A destination already assigned to a different slot cannot be duplicated. Press the current choice to release its pin. Release held notes before checking the new distribution.
+#Recall the setup
+Store a scene, change the pins and recall it. Check each dial and the next note. Return to Decks to adjust sample levels or Mixer for broader levels. Saving a scene does not package external instruments or recordings.

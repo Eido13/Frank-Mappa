@@ -1,0 +1,9 @@
+Mapping
+#Select the method
+Legacy uses the regular distribution. Ranges filters by pitch and velocity. Custom maps individual input notes to destinations. Use one channel and a short scale first. Switch back to Legacy to isolate a mapping problem.
+#Define a zone
+Choose the map channel and set the low and high note limits. Then narrow the velocity window. Test just below, inside and above each boundary. Check transpose and tuning on the receiving instrument.
+#Edit a note or controller
+In Custom, select the input pitch and edit its destination and output pitch. CC Transform maps an incoming controller to an output message. Set the output range and curve. Avoid feeding the result back into the input.
+#Save and check
+Use Edit Mapping for details. Store a scene and verify it with the same pitches and velocities. A silent key may be outside all active ranges. Check channel enables, reserved voices and the input filter.

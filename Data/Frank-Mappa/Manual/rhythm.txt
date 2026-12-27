@@ -1,0 +1,9 @@
+Sequencer rhythm
+#Give a phrase space
+Open SEQ RHYTHM and enable Rhythm. Choose All, Odd or Even, then toggle individual beats. Use Beats to reach later beats. Edit Bar chooses the current bar in a pattern of up to eight bars.
+#Place rests
+Use the step keys to change Play to Rest. Steps moves the visible window. A rest silences that step even if its beat is enabled. With a simple straight pattern, try removing just the second step and listen again.
+#Add variation
+Chance controls the probability of sounding. Density shapes generated rests. Generate creates a new set, Lock protects it against regeneration and Evolve allows the generated pattern to change. Set chance to 100 for repeatable checks.
+#Recover
+Reset restores the rhythm settings. Check Division, Tuplet Notes and In Time Of if the step count surprises you. Save the project to keep the pattern and reopen a copy before relying on it live.

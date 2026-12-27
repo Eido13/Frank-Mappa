@@ -1,0 +1,9 @@
+Looper
+#Capture a phrase
+Start on an empty project copy. Set Bars to one or two. With Sync on, use the REAPER transport and play through the downbeat. With Sync off, choose the loop meter and use Rec. Listen for the return of your first note.
+#Overdub and edit
+Play starts the stored loop. Dub adds a pass, which can wait for the boundary. Stop ends playback. Use Undo and Redo to compare passes. Save a copy before Clear. Manual length closes at a musical boundary.
+#Change the feel
+Choose a quantize grid and strength, then toggle Quantize. Compare reverse and forward at half, normal and double speed. Return to normal forward playback for overdubbing. Loop volume balances against the current input.
+#Keep a take
+Use Export MIDI on a stopped loop. Review destination arms and existing items first. New captures can store seek anchors. Older captures may lack them. Check starts in the middle of a bar, repeats and reopened projects.

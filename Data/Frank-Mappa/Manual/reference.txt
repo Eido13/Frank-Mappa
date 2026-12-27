@@ -1,0 +1,9 @@
+Beta notes and credits
+#Keep a fallback
+This public beta is under heavy development. Test on a project copy. Channel Lock is reserved in this build. Verify older automation and instrument settings before committing edits. Full transport recall and physical controller coverage remain incomplete.
+#What is included
+The package contains the MIDI JSFX, supporting effects, scripts, help topics, illustrated PDF and optional macOS companion. It contains no instruments, commercial sample content or personal hardware mappings. Install the instruments you intend to use.
+#Credits from Edo
+I designed Frank Mappa as a musician, artist and composer. ChatGPT wrote the code. I play and test each build, report issues and work through changes. Frank Acklin's Rea-Sixty and ORC and Doc Shadrach's tools inspire me and are part of my own setup.
+#Notation and support
+The notation symbols use Bravura by Steinberg Media Technologies under the SIL Open Font License. See Symbols-OFL.txt. Feedback is welcome at github.com/Eido13/Frank-Mappa/issues and forum.cockos.com/showthread.php?t=313263.

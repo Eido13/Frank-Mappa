@@ -1,0 +1,9 @@
+Troubleshooting
+#No sound or missing parts
+Play the instrument directly. Check monitoring, track mute, FX order, output and recorded items. Check Keyboard Matrix, Live playback and your sends. Existing recorded parts on routed tracks can suppress a second performance. Disable solo, mapping and range filters one at a time.
+#Helper offline or Manual missing
+If an older FX name persists, use F5 in the FX browser and verify the version in the open window. Restart REAPER and run setup once. Use one enabled Frank Mappa in the project. Check Scripts/Frank Mappa/MIDI and Data/Frank-Mappa/Manual. If files are missing, reinstall the complete package. Owners-Manual.pdf can be opened directly.
+#Sample or device missing
+Stop transport, check duplicate deck tags and verify the WAV path. Check the project Media folder after a move. Reconnect the input, refresh the list and check REAPER MIDI preferences. Hardware and external plug-ins are optional.
+#Report a problem
+Include REAPER and OS versions, installation method, tab, exact steps, expected result and what happened. Share only cleared material. Use GitHub Issues or reply to the original REAPER thread linked from the README.

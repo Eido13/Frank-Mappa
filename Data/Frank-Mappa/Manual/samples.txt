@@ -1,0 +1,9 @@
+Samples from Hell
+#Create the bank
+Stop REAPER. On General choose Create Decks. Six tracks appear. Existing valid decks are reused. Return here and select a deck. In Sampler choose Load WAV and use your own recording. No sample library is included.
+#Audition and mix
+Use the deck key to start or stop it. Select changes the edit target. Mute, Deck Solo and Master Stop affect playback. Check volume and pan. Cycle pages for effect, level and pan controls. Lower the level before changing speed or effects.
+#Choose how to play
+Keyboard Sampler plays the selected sound directly. Keyboard Matrix distributes notes. In Matrix choose Decks and click the required dials. Reserve MIDI buses 15 and 16 for these sends. A custom all-bus send may block automatic setup.
+#Shape and reset
+Compare speed, pitch, formant, glitch, chaos and drive. Use Freeze, Loop and Reverse deliberately. Deck FX Reset acts on one sound. FX Active and the page controls change what you hear. Open Editor for detailed keyboard and loop settings.
