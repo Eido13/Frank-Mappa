@@ -1,4 +1,6 @@
-# Frank Mappa 5.8.0 Public Beta
+# Frank Mappa 5.8.1 Public Beta
+
+This documentation update corrects Eido’s name in the manual and credits. The instrument and Stream Deck profile still display 5.8.0.
 
 I’m Eido, a musician, artist and composer. Frank Mappa is my idea, and I designed how it works musically. ChatGPT wrote the code. I spend a lot of time at the keyboard playing and testing each build, reporting what goes wrong and working with ChatGPT to refine the next version.
 
