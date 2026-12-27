@@ -1,6 +1,6 @@
 # Frank Mappa 5.8.0 Public Beta
 
-I’m Edo, a musician, artist and composer. Frank Mappa is my idea, and I designed how it works musically. ChatGPT wrote the code. I spend a lot of time at the keyboard playing and testing each build, reporting what goes wrong and working with ChatGPT to refine the next version.
+I’m Eido, a musician, artist and composer. Frank Mappa is my idea, and I designed how it works musically. ChatGPT wrote the code. I spend a lot of time at the keyboard playing and testing each build, reporting what goes wrong and working with ChatGPT to refine the next version.
 
 I understand why people have concerns about AI, and I’m sorry if I gave the impression that I wrote the code myself. For me, having help turning a musical idea into a working instrument has been a godsend. ChatGPT helped me develop the software. When I sit down to play, I choose the harmony and play the music.
 
