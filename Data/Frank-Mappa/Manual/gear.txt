@@ -1,0 +1,9 @@
+Studio credits and alternatives
+#Designed around Audio Modeling SWAM
+Eido built the playing workflow around SWAM orchestral instruments. Other MIDI instruments can take the same channel assignments. ReaSynth is a quick routing test, with its own sound and expression controls.
+#Doc Shadrach
+Thank you for The Analog Molecule Deluxe and The Hot Summer Plus. Native stereo buses keep the grouping available without console processing.
+#Frank Acklin
+Thank you for Rea-Sixty and ORC. The on-screen controls and REAPER mixer work without a hardware surface. For interface monitoring, use your own interface mixer.
+#Eido's studio
+Studiologic SL88, Elgato Stream Deck + XL, Solid State Logic UF8, RME TotalMix FX, Reason Rack, MIDI Guitar 3 and SWAM. All are optional. See the Studio credits and alternatives page in the PDF for substitutes.

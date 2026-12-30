@@ -230,11 +230,11 @@ return function(r,field,section,message)
    local pluginOn=selected[guitar] and mg and di and not problem
    local linked=pluginOn and mg:match("^AU:")
    local portOn=portName and (linked or selected[portName]) and not problem
-   key(30,mg and "MIDI Guitar 3\nPlug-in" or "MG3\nMissing",(mg or selected[guitar]) and function()toggle(guitar)end or nil,pluginOn)
-   key(31,portName and "MIDI Guitar\nPort" or "MG3 Port\nOffline",portName and not linked and function()toggle(portName)end or nil,portOn)
+   if mg or selected[guitar] then key(30,mg and "MIDI Guitar 3\nPlug-in" or "MG3\nMissing",(mg or selected[guitar]) and function()toggle(guitar)end or nil,pluginOn) end
+   if portName or selected[portName or ""] then key(31,portName and "MIDI Guitar\nPort" or "MG3 Port\nOffline",portName and not linked and function()toggle(portName)end or nil,portOn) end
    key(32,"Disconnect\nAll",function()toggle(nil)end)
-   key(33,"Control\nSurfaces",function()open("Surfaces")end)
-   key(34,"Guitar\nAudio",function()open("Guitar Audio")end)
+   if settings>0 or selected[surface] then key(33,"Control\nSurfaces",function()open("Surfaces")end) end
+   if mg or selected[guitar] then key(34,"Guitar\nAudio",function()open("Guitar Audio")end) end
    dial(0,"MIDI inputs",count)
    dial(1,"Rea-Sixty CC",selected[surface] and (settings>0 and virtual and "ON" or "Offline") or "OFF")
    dial(2,"Guitar audio",di and r.GetInputChannelName(di) or "Choose")

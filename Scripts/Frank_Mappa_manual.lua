@@ -3,7 +3,7 @@ local r=reaper
 local root=r.GetResourcePath().."/Data/Frank-Mappa/"
 local file=root.."Manual/"
 local request="FrankMappa580Help"
-local names={"general","harmony","sequencer","record","looper","mapping","scenes","notation","matrix","samples","chords","layers","ostinato","start","setup","trouble","performance","editor","controllers","rhythm","capture","reference"}
+local names={"general","harmony","sequencer","record","looper","mapping","scenes","notation","matrix","samples","chords","layers","ostinato","start","setup","trouble","performance","editor","controllers","rhythm","capture","reference","browser","gear"}
 local function wanted() return tonumber(r.GetExtState(request,"section")) or 0 end
 local page=-1
 local y,last,content,rows,limit,open=0,0,nil,{},0,false
@@ -48,7 +48,7 @@ local function display()
  end
  limit=math.max(0,lineY+y-gfx.h+65)
  gfx.set(.08,.16,.23,1);gfx.rect(0,0,gfx.w,92);gfx.rect(0,gfx.h-55,gfx.w,55)
- gfx.set(.36,.91,.8,1);text(14,true);paint(32,16,"FRANK MAPPA     /     5.8.0    PUBLIC BETA")
+ gfx.set(.36,.91,.8,1);text(14,true);paint(32,16,"FRANK MAPPA     /     5.9.0    PUBLIC BETA")
  gfx.set(1,1,1,1);text(26,true);paint(32,43,content)
  if limit>0 then gfx.set(.4,.78,.73,1);gfx.rect(gfx.w-9,96+(gfx.h-200)*y/limit,4,44) end
  text(16,true)

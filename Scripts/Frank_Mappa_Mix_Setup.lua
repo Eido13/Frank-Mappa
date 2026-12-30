@@ -1,5 +1,6 @@
 -- Optional Frank Mappa Mix Setup. Selected stereo tracks only.
-local r=reaper
+local base=debug.getinfo(1,"S").source:sub(2):match("^(.+[/\\])")
+local r=dofile(base.."Frank_Mappa_Tukan.lua").wrap(reaper)
 local function check(ok,msg) if not ok then error(msg,0) end return ok end
 local function name(t) return select(2,r.GetTrackName(t)) end
 local function norm(s) return s:lower():gsub('[^%w]+',' '):match('^%s*(.-)%s*$') end
@@ -104,11 +105,17 @@ local function plan(fresh)
  for i=0,100000 do
   local ok,n=r.EnumInstalledFX(i)
   if not ok then break end
+  if n=="JS: Red Lexikan S2 (Tukan)" then a.reverb=n end
+  if n=="JS: Bus Comp S2 (Tukan)" then a.tukbus=n end
   for _,tag in ipairs({M,H}) do if n:find('JS: The '..tag,1,true)==1 then seen[tag]=true end end
  end
- check(seen[M] and seen[H],'Install The Analog Molecule Deluxe and The Hot Summer Plus separately. No changes made.')
+ a.native=not (seen[M] and seen[H])
  a.text=table.concat(lines,'\n')..'\n\nRoute these tracks through new buses and 2 Buss. Add The Analog Molecule Deluxe and The Hot Summer Plus. Existing effects and levels stay in place. Work on a copy. Apply?'
  if fresh then a.text=table.concat(lines,'\n')..'\n\nSTART FRESH on a new project copy. Reset selected faders and pans, suspend pan automation and replace the listed FX and sends with new buses and Doc Shadrach processing. Existing buses and master FX remain. Media is shared. Create copy and apply?' end
+ if a.native then
+  check(not fresh,"Start Fresh requires both console effects. Choose Yes for native stereo buses with your current FX.")
+  a.text=table.concat(lines,'\n')..'\n\nUse REAPER stereo group buses and 2 Buss. Keep existing FX and levels. '..(a.tukbus and 'Add a bypassed Tukan Bus Comp S2 to each new group bus. Enable it when ready.' or 'No console plug-ins will be inserted.')..(a.reverb and ' Add a wet Red Lexikan S2 hall return with group sends at -24 dB.' or '')..' Apply?'
+ end
  return a
 end
 local function center(t)
@@ -156,6 +163,33 @@ local function build(a)
   check(set(t,'B_MAINSEND',0),'Direct output change failed')
  end
  local m=add('2 Buss')
+ if a.native then
+  for _,b in ipairs(a.list) do b.t=add(b.label..' Bus')
+   if a.tukbus then
+    local fx=r.TrackFX_AddByName(b.t,a.tukbus,false,-1)
+    check(fx>=0,'Tukan compressor unavailable')
+    r.TrackFX_SetEnabled(b.t,fx,false)
+    check(not r.TrackFX_GetEnabled(b.t,fx),'Cannot bypass Tukan compressor')
+   end
+   send(b.t,m,0) end
+  if a.reverb then
+   local room=add('Tukan Hall')
+   local fx=r.TrackFX_AddByName(room,a.reverb,false,-1)
+   check(fx>=0,'Red Lexikan S2 unavailable')
+   for _,def in ipairs({{0,'Algorithm',3},{1,'Dry Mix',0},{22,'Wet Solo',1}}) do
+    local index,key,value=table.unpack(def)
+    local _,label=r.TrackFX_GetParamName(room,fx,index,'')
+    check(label:find(key,1,true) and r.TrackFX_SetParam(room,fx,index,value) and math.abs(r.TrackFX_GetParam(room,fx,index)-value)<.001,'Check Red Lexikan S2 '..key)
+   end
+   send(room,m,0)
+   for _,b in ipairs(a.list) do
+    local j=r.CreateTrackSend(b.t,room);check(j>=0,'Room send failed')
+    for k,v in pairs({I_SRCCHAN=0,I_DSTCHAN=0,I_SENDMODE=0,I_MIDIFLAGS=31,D_VOL=10^(-24/20),D_PAN=0,B_MUTE=0}) do check(r.SetTrackSendInfo_Value(b.t,0,j,k,v),'Room routing failed') end
+   end
+  end
+  for _,u in ipairs(a.sources)do send(u.t,u.b.t,0) end
+  return
+ end
  local nc=2+2*#a.list
  check(set(m,'I_NCHAN',nc),'Channel setup failed')
  local h=place(m,H,0)

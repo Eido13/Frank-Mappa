@@ -5,6 +5,11 @@ https://raw.githubusercontent.com/Eido13/Frank-Mappa/main/index.xml
 #Install the ZIP instead
 Extract the installation ZIP. In REAPER choose Options > Show REAPER resource path. Merge Effects, Scripts and Data into that folder. Keep the subfolders intact. Restart REAPER. Use one installation method per resource folder.
 #Start the helper
-In Actions > Show action list, run Frank_Mappa_5.6.1_setup.lua once per session. If missing, choose New action > Load ReaScript and select it under Scripts/Frank Mappa/MIDI. The old filename keeps existing shortcuts working.
+Run Frank_Mappa_5.6.1_setup.lua from Actions once per session. If absent, use New action > Load ReaScript under Scripts/Frank Mappa/MIDI. Its filename protects old shortcuts. The first run lists available tools. No drivers or add-ons are installed.
 #Update safely
 Back up the project and media. Synchronize packages, apply updates, restart REAPER and run setup. Keep the matching companion if you use hardware. Open a project copy and check sends, automation and scenes before saving.
+#Add instruments later
+Install and activate the instrument, then check the REAPER FX browser. Choose General > Load Instruments > System Check > Rescan. Existing tracks stay unchanged. Flex Rack prefers Reason Rack when listed and uses Tukan when Reason is absent, then ReaSynth. Without SWAM, choose another MIDI instrument. Import matching UF8 maps separately. See Add instruments later in the PDF.
+#Free Tukan Studios collection
+Accept the first-run ReaPack offer to install all packages and future additions. Check the transaction report, restart REAPER and rescan. For manual installation, import this address in ReaPack and install Tukan packages.
+https://raw.githubusercontent.com/TukanStudios/TUKAN_STUDIOS_PLUGINS/main/index2.xml

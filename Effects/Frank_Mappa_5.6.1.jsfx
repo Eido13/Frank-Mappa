@@ -1,5 +1,5 @@
-desc:Frank Mappa 5.8.0
-version:5.8.0
+desc:Frank Mappa 5.9.0
+version:5.9.0
 tags:MIDI routing
 filename:0,Frank_Mappa_Symbols.png
 filename:1,Frank_Mappa_Emblem.png
@@ -1362,7 +1362,7 @@ function global_note(k,p,velocity,o) local(v,q,n,mask,compatible,slot,delays) (
  slider9==25 ? tone_pos=(tone_pos+1)%12;
  );
  mask=global_mask&(65535-mh_mask);
- range_valid ? (
+ range_valid && !patch_audition ? (
   compatible=mask; v=0;
   loop(16,q=global_pitches[k*16+v]; q>=0 ? compatible&=range_mask(q); v+=1;);
   mask=compatible;
@@ -2938,7 +2938,7 @@ function keyboard_matrix_event(offset) (
  !mapmode && !(slider13==2 && d1>=slider14) &&
  !(arp_enabled && seq_scale_on && global_ch<0 && !seq_locked) &&
  (!cl_active || cl_root<0);
- !layer_blocked && kind==144 && d2>0 ? layer_on(k,d2,offset);
+ !patch_audition && !layer_blocked && kind==144 && d2>0 ? layer_on(k,d2,offset);
  layer_blocked ? 0 :
  stepcc && kind==176 && d1==stepcc ? (d2>=64 && !stepheld ? (j=1;loop(128,scene_request==0 && scenevalid[(sceneidx+j)%128]?scene_request=(sceneidx+j)%128+1;j+=1;););stepheld=d2>=64;) :
  scenecc && kind==176 && d1==scenecc ? (scenevalid[d2]?scene_request=d2+1;) :
@@ -3371,7 +3371,9 @@ l_capture_enabled=1;
 // Temporary live keyboard audition. Leave Matrix routing and saved Solo choices intact.
 (ui_matrix || ui_page!=1 || score_live!=1 || !score_channel) ? score_solo=0;
 score_prev_audition=score_audition;
-score_audition=score_solo ? score_channel : 0;
+patch_audition=!ui_matrix && ui_page==0 && !(play_state&7) && gmem[2]==1 && gmem[1312000]>0 && gmem[1312005]==0 && abs(time_precise()-gmem[1312051])<0.75 ? floor(gmem[1312050]) : 0;
+patch_audition<1 || patch_audition>16 ? patch_audition=0;
+score_audition=patch_audition ? patch_audition : score_solo ? score_channel : 0;
 gmem[1235043]=score_audition;
 edit_page && (ui_matrix || (edit_page==7?5:edit_page)!=ui_page) ? edit_page=0;
 edit_page ? edit_publish();
@@ -4271,7 +4273,7 @@ function ui_reference_keys(page) (
 );
 function ui_open_manual(section,x,y) (
  gmem[2]==1 ? (gmem[1101040]=(section==1 && edit_page==1?10:section==8 && gmem[1310000]==1?11:section)+1;gmem[10]+=1;) : (
-  gfx_x=x;gfx_y=y;ui_menu("Start 5.8.0 recording helper from Actions to open manual");
+  gfx_x=x;gfx_y=y;ui_menu("Start 5.9.0 recording helper from Actions to open manual");
  );
  gclick=0;
 );
@@ -4417,7 +4419,7 @@ welcome_block ? (ui_mx=-1000;ui_my=-1000;ui_rawy=-1000;mouse_wheel=0;);
  bgrow=0;loop(930,gfx_set(0.035+0.025*(1-bgrow/930),0.05+0.025*(1-bgrow/930),0.075+0.035*(1-bgrow/930),1);gfx_rect(0,bgrow,760,1);bgrow+=1;);
 gfx_set(0.48,0.84,0.95,1); gfx_rect(12,12,736,2);
 gfx_setfont(1,"Avenir Next",23,'b'); gfx_x=190; gfx_y=24; (ui_text_begin();gfx_drawstr("Frank Mappa");ui_text_end());
-gfx_setfont(1,"Avenir Next",12); gfx_set(0.62,0.72,0.80,1); gfx_x=192; gfx_y=55; (ui_text_begin();gfx_drawstr("5.8.0");ui_text_end());
+gfx_setfont(1,"Avenir Next",12); gfx_set(0.62,0.72,0.80,1); gfx_x=192; gfx_y=55; (ui_text_begin();gfx_drawstr("5.9.0");ui_text_end());
 welcome_button ? gfx_set(0.13,0.34,0.37,1) : gfx_set(0.09,0.22,0.26,1);
 ui_button(365,25,153,37);gfx_set(0.45,0.97,0.86,1);
 gfx_setfont(1,"Avenir Next",17,'b');gfx_x=365;gfx_y=25;gfx_drawstr("Quick Start",5,518,62);

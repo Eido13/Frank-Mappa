@@ -1,9 +1,9 @@
 General
 #Build an ensemble
-Open Load Instruments. Choose a maker, plug-in and format. Set Start and Copies, then Add to Plan. Review the slots and choose Build Ensemble. Quickies proposes sounds. Use Patches to audition and Capture Patch to name a sound.
+In Load Instruments choose a maker and instrument. Audition with knob 1 and press it to keep a sound. Set Start and Copies, then Add to Plan. Review the slots before Build Ensemble. See Patch browser for native and numbered presets.
 #Prepare controls
 MIDI Controller selects the player. Create Decks adds missing sample tracks when stopped. Tap Tempo follows your taps. ENC MODE changes the dials. Panic releases notes. Manual opens help.
-#Mix Setup with Doc Shadrach FX
-Install The Analog Molecule Deluxe and The Hot Summer Plus separately. Back up and stop. Select top-level stereo sources. Choose Mix Setup on screen or on the matching hardware. Review the bus plan. Yes keeps levels and FX, routing direct tracks through new group buses and 2 Buss. Cancel exits.
+#Choose a mix path
+Save a copy. Stop and select top-level stereo sources with direct outputs. Choose Mix Setup > Yes and review the plan. Native routing uses stereo group buses and 2 Buss. With both Doc Shadrach effects installed, the plan adds console processing. Cancel leaves the mix alone.
 #Start Fresh on an older mix
-Choose No, review removals and confirm to open a separate copy sharing the same media. Selected tracks lose listed audio FX and sends. Faders and pans reset and pan automation is suspended. Other tracks and master FX stay. Check levels before saving the copy. Complex routing can block setup.
+With both console effects installed, No offers Start Fresh on a separate copy. Check the removal list before confirming. It resets selected levels and pans and removes the listed effects and sends. Keep the original project and shared media.

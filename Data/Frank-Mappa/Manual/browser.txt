@@ -1,0 +1,13 @@
+Patch browser
+#Check your setup
+Choose General > Load Instruments > System Check. Rescan refreshes the list REAPER reports. If a plug-in is missing, scan in REAPER first. Detection cannot check licenses. Flex Rack tries Reason Rack when listed and uses Tukan when Reason is absent, then ReaSynth.
+#Tukan > Search Sounds
+Type part of a name, such as pad. Pick a result to audition. Clear Search returns to the instruments. POLY 24, December Synth and WTFM have named factory presets. Pads and POLY-G start with their default settings.
+#Audition before building
+Stop playback, monitor the Frank Mappa track and choose a free Start slot. Select a maker and instrument. A temporary track receives your playing. Turn knob 1 or drag vertically. Go to # jumps to a preset. The number is the host list position, not a MIDI program.
+#Keep or cancel
+Press knob 1 or click once without dragging. Set Copies and use Add to Plan, then Build Ensemble. Back cancels a temporary audition. Finish or cancel before saving or switching projects. On an existing destination, Patches edits that instrument directly.
+#If names or presets are missing
+With unnamed presets use the number and your ears. If the host lists none, choose Native Browser and pick a sound there. Use More Controls > Capture Patch to type a label. Toggle Audition off on the instrument list to plan default sounds directly.
+#Master Search
+Choose Build Matrix to review the 16 slots. Search across installed instruments, Tukan factory sounds and named host presets learned on confirmation. Turn dial 1 to audition, press to stage and turn dial 4 to filter families. Build Ensemble creates the tracks. Install ReaImGui for the optional list window.

@@ -2,7 +2,7 @@
 local function is_mappa_fx(key)
  return key:find("frankmappa561jsfx",1,true)
 end
--- Frank Mappa 5.8.0 recording helper
+-- Frank Mappa 5.9.0 recording helper
 -- Run host API calls on the main deferred Lua thread, not inside browser coroutines.
 local host_reaper,host_gfx=reaper,gfx
 local script_dir=debug.getinfo(1,"S").source:sub(2):match("^(.+[/\\])")
@@ -22,7 +22,8 @@ local function host_proxy(host)
   __newindex=function(_,key,value) host[key]=value end
  })
 end
-local r,gfx=host_proxy(host_reaper),host_proxy(host_gfx)
+local r,gfx=dofile(script_dir.."Frank_Mappa_Tukan.lua").wrap(host_proxy(host_reaper)),host_proxy(host_gfx)
+r.FM_Finder=dofile(script_dir.."Frank_Mappa_Finder.lua")
 r.gmem_attach("FrankMappa580")
 local _,_,section,cmd=r.get_action_context()
 if r.gmem_read(2)==1 then r.ShowMessageBox("Helper already running. Stop it from Actions before restarting.","Mappa",0); return end
@@ -460,6 +461,7 @@ local function inventory579(vendor)
    local low=name:lower()
    local format=low:match("^([^:]+):")
    local priority=({vst3i=4,aui=3,clapi=2,vsti=1,dxi=1,lv2i=1})[format]
+   if r.FM_Tukan.isInstrument(name) then priority=1;format="jsfx" end
    local match=vendor==4 or vendor==1 and low:find("swam",1,true) or vendor==2 and low:find("arturia",1,true) or vendor==3 and low:find("omnisphere",1,true)
    local is_poly_swam_vst3=format=="vst3i" and swam_name(name)=="Poly SWAM"
    if match and is_poly_swam_vst3 then skipped_poly_swam=true end
@@ -479,7 +481,7 @@ local function inventory579(vendor)
     elseif low:find("native instruments",1,true) or low:find("kontakt",1,true) then maker="Native Instruments"
     elseif low:find("dexibell",1,true) then maker="Dexibell" end
     local key=(maker.."/"..label):lower():gsub("%s+", " ")
-    local format_label=({vst3i="VST3",aui="AU",vsti="VST2",clapi="CLAP",dxi="DX",lv2i="LV2"})[format] or format
+    local format_label=({jsfx="JSFX",vst3i="VST3",aui="AU",vsti="VST2",clapi="CLAP",dxi="DX",lv2i="LV2"})[format] or format
     local entry={name=name,low=low,maker=maker,label=label,priority=priority,format=format_label,key=key}
     local format_key=key.."/"..format
     if not seen[format_key] then pool[#pool+1]=entry; seen[format_key]=true end
@@ -510,12 +512,12 @@ local function prepare()
  if fx<0 or r.CountSelectedTracks(0)~=1 then
   local matches={}
   for i=0,r.CountTracks(0)-1 do local t=r.GetTrack(0,i); local f=mapper(t); if f>=0 then matches[#matches+1]={t,f} end end
-  if #matches~=1 then r.ShowMessageBox("Select one track containing Mappa 5.8.0. Found "..#matches.." eligible tracks in project.","Mappa",0); return end
+  if #matches~=1 then r.ShowMessageBox("Select one track containing Mappa 5.9.0. Found "..#matches.." eligible tracks in project.","Mappa",0); return end
   tr,fx=matches[1][1],matches[1][2]
   -- A unique eligible instance is unambiguous; do not interrupt the browser.
   if request~=3 then
    local _,name=r.GetTrackName(tr, ""); name=type(name)=="string" and name or "Selected track"
-   if r.ShowMessageBox("Use Mappa on track: "..name.."?","Mappa 5.8.0",1)~=1 then return end
+   if r.ShowMessageBox("Use Mappa on track: "..name.."?","Mappa 5.9.0",1)~=1 then return end
   end
  end
  if request==6 then
@@ -690,7 +692,9 @@ local function prepare()
     if ch<1 or ch>16 or occupied[ch] or not installed[entry.name] then
      r.ShowMessageBox("Slot "..ch.." is occupied or its instrument is unavailable. No tracks created.","Frank Mappa",0);return
     end
-    occupied[ch]=true;free[i]=ch;plan[i]=installed[entry.name]
+    occupied[ch]=true;free[i]=ch
+    local v={};for k,val in pairs(installed[entry.name])do v[k]=val end
+    v.sound=entry.sound;v.title=entry.title;plan[i]=v
    end
    panel579.loading=nil
   elseif choice==99 then
@@ -702,7 +706,7 @@ local function prepare()
     local l,t,rr,b=r.my_getViewport(px,py,px+900,py+680,px,py,px+900,py+680,true)
     if l and rr and (px+100<l or px>rr-100 or py<t or py>b-50) then px,py=l+30,t+30 end
    end
-   if px and py then gfx.init("Mappa 5.8.0 - Load Instruments",900,680,0,px,py) else gfx.init("Mappa 5.8.0 - Load Instruments",900,680,0) end
+   if px and py then gfx.init("Mappa 5.9.0 - Load Instruments",900,680,0,px,py) else gfx.init("Mappa 5.9.0 - Load Instruments",900,680,0) end
    browser_open=true
    local function clean(v) return v:gsub("[|<>#!]"," ") end
    local browser_format=r.GetExtState(browser_section,"BrowserFormat")
@@ -959,7 +963,7 @@ local function prepare()
    if not ok then error(err) end
    if special then
     if special=="samples" then
-     r.Undo_BeginBlock(); build_samples(); r.Undo_EndBlock("Mappa: create sample decks",-1); return
+     if choice~=98 then r.Undo_BeginBlock(); build_samples(); r.Undo_EndBlock("Mappa: create sample decks",-1) end; return
     end
     if special=="library" then library_manager(); return end
     if special=="backup" then local ok,msg=backup_library(); r.ShowMessageBox(msg,"Mappa backup",0); return end
@@ -982,7 +986,7 @@ local function prepare()
   end
   if #plan>#free then r.ShowMessageBox("Not enough free MIDI channels.","Mappa",0); return end
   local names={}; for ch,v in ipairs(plan) do names[ch]=free[ch]..": "..v.name..(v.patch and " / "..v.patch or "") end
-  if choice~=98 and choice~=99 and r.ShowMessageBox((auto_record and "Create and arm this ensemble for MIDI output recording? " or "Create this ensemble for live use? ").."Host presets are applied where available. Unverified catalog presets open the instrument for manual selection.\n"..table.concat(names,"\n"),"Mappa 5.8.0",1)~=1 then return end
+  if choice~=98 and choice~=99 and r.ShowMessageBox((auto_record and "Create and arm this ensemble for MIDI output recording? " or "Create this ensemble for live use? ").."Host presets are applied where available. Unverified catalog presets open the instrument for manual selection.\n"..table.concat(names,"\n"),"Mappa 5.9.0",1)~=1 then return end
   r.Undo_BeginBlock(); local mask=existing_mask; local failures={}; local record_failures={}; local armed=0; local pending_sounds={}
   for slot,v in ipairs(plan) do
    local ch=free[slot]
@@ -994,7 +998,23 @@ local function prepare()
     local swam=swam_name(v.name)
     r.GetSetMediaTrackInfo_String(t,"P_NAME",swam or v.label or v.name,true)
     r.SetMediaTrackInfo_Value(t,"I_RECINPUT",-1); r.SetMediaTrackInfo_Value(t,"I_RECARM",0); r.SetMediaTrackInfo_Value(t,"I_RECMON",1)
-    local f=r.TrackFX_AddByName(t,v.name,false,-1)
+    local f=-1
+    if v.sound then
+     local ok,c=r.GetTrackStateChunk(t,"",false)
+     if ok then
+      local id=r.genGuid()
+      local piece=v.sound:gsub("FXID %b{}","FXID "..id,1)
+      if c:find("\n<FXCHAIN\n",1,true) then
+       c=c:gsub("(\n<FXCHAIN\n.-\n)(BYPASS )",function(prefix,b)return prefix..piece..b end,1)
+      else
+       c=c:gsub(">%s*$",function()return "<FXCHAIN\nSHOW 0\nLASTSEL 0\nDOCKED 0\n"..piece..">\n>\n" end)
+      end
+      if r.SetTrackStateChunk(t,c,false) and r.TrackFX_GetInstrument(t)==0 then
+       local _,actual=r.TrackFX_GetNamedConfigParm(t,0,"original_name")
+       if actual==v.name or select(2,r.TrackFX_GetFXName(t,0,""))==v.name then f=0 end
+      end
+     end
+    else f=r.TrackFX_AddByName(t,v.name,false,-1) end
     local send=-1; if f>=0 then
      if swam or v.maker=="SWAM" then set_swam_track_appearance(t,swam or v.label or v.name) end
      if swam and not v.preset and not v.preset_file and not v.catalog then track_string(t,"P_EXT:MAPPA_SWAM_ENSEMBLE","1") end
@@ -1052,6 +1072,11 @@ local function prepare()
        track_string(t,"P_NAME","Select: "..wanted); track_string(t,"P_EXT:MAPPA_PENDING_PATCH",v.catalog)
        -- Pending sound will be handled after routing is complete.
       end
+     end
+     if v.sound and v.title then
+      track_string(t,"P_NAME",v.title)
+      track_string(t,"P_EXT:MAPPA_MANUAL_VERIFIED",v.title)
+      track_string(t,"P_EXT:MAPPA_HOST_AT_CAPTURE",select(2,instrument_info(t)) or "")
      end
      track_string(t,"P_EXT:MAPPA_PATCH_AUTO_NAME",track_string(t,"P_NAME"))
      track_string(t,"P_EXT:MAPPA_PATCH_FX_GUID",r.TrackFX_GetFXGUID(t,f) or "")
@@ -1119,7 +1144,7 @@ local function prepare()
     end
    end
   end
-  r.Undo_BeginBlock(); build_samples(); r.Undo_EndBlock("Mappa: create sample decks",-1)
+  if choice~=98 then r.Undo_BeginBlock(); build_samples(); r.Undo_EndBlock("Mappa: create sample decks",-1) end
   r.TrackList_AdjustWindows(false); r.UpdateArrange()
   if choice==98 and not panel579.after then panel579.after=free[1] end
   r.ShowMessageBox("Ensemble build finished. Failed: "..#failures.."\n"..table.concat(failures,"\n")..(auto_record and "\nVerified recording-ready tracks: "..armed.."\nRecording setup failures: "..#record_failures.." "..table.concat(record_failures,", ").."\nManually check MIDI out > Merge with MIDI buses before recording." or "\nLive mode: tracks not armed. Use Load Instruments > Set Instruments for Recording later."),"Mappa",0); return
@@ -1134,7 +1159,7 @@ local function prepare()
    occupied[ch]=true
   end
   local missing=0; for ch=1,n do if not occupied[ch] then missing=missing+1 end end
-  if r.ShowMessageBox("Create "..missing.." missing MIDI-only instrument tracks and enable channels 1–"..n.."? Existing tracks remain untouched.","Mappa 5.8.0",1)~=1 then return end
+  if r.ShowMessageBox("Create "..missing.." missing MIDI-only instrument tracks and enable channels 1–"..n.."? Existing tracks remain untouched.","Mappa 5.9.0",1)~=1 then return end
   r.Undo_BeginBlock(); local mask=0; local failed=0
   for ch=1,n do
    if not occupied[ch] then
@@ -1164,7 +1189,7 @@ local function prepare()
  end
  if #targets==0 then r.ShowMessageBox("No direct MIDI-only, single-source-channel sends found.","Mappa",0); return end
  local names={}; for _,t in ipairs(targets) do local _,n=r.GetTrackName(t, ""); names[#names+1]=n end
- if r.ShowMessageBox("Prepare these tracks for MIDI output recording?\n"..table.concat(names,"\n"),"Mappa 5.8.0",1)~=1 then return end
+ if r.ShowMessageBox("Prepare these tracks for MIDI output recording?\n"..table.concat(names,"\n"),"Mappa 5.9.0",1)~=1 then return end
  r.Undo_BeginBlock()
  for _,t in ipairs(targets) do r.SetMediaTrackInfo_Value(t,"I_RECINPUT",-1); r.SetMediaTrackInfo_Value(t,"I_RECMODE",4); r.SetMediaTrackInfo_Value(t,"I_RECMODE_FLAGS",(math.floor(r.GetMediaTrackInfo_Value(t,"I_RECMODE_FLAGS")) & ~3) | 1); r.SetMediaTrackInfo_Value(t,"I_RECMON",1) end
  local failures={}
@@ -1334,7 +1359,7 @@ perf_find=function()
    if is_mappa_fx(((n or "")..(o or "")..(id or "")):lower():gsub("[^%w]","")) and r.TrackFX_GetEnabled(t,j) then found[#found+1]={t,j} end
   end
  end
- if #found~=1 then error("Use exactly one enabled Mappa 5.8.0 instance.") end
+ if #found~=1 then error("Use exactly one enabled Mappa 5.9.0 instance.") end
  return found[1][1],found[1][2]
 end
 local record_inventory,change_record_arm=dofile(script_dir.."Frank_Mappa_record_targets.lua")(r,samples.decks)
